@@ -1,0 +1,344 @@
+/* ==========================================================================
+   Tecnología Electrónica — hoja de estilos compartida del curso
+   Diseño tipo Tufte: legible, sobrio, imprimible. Todas las lecciones la usan.
+   ========================================================================== */
+
+:root {
+  --tinta:      #1a1a1a;
+  --tinta-soft: #3d3d3d;
+  --papel:      #fdfcf9;
+  --acento:     #1c3f75;   /* azul institucional UNDEF */
+  --acento-cl:  #e8eef7;
+  --rojo:       #a12828;   /* usado SOLO para avisos de errata de la fuente */
+  --verde:      #2a6a3a;
+  --ambar:      #8a6d1a;
+  --ambar-bg:   #fbf3d8;
+  --linea:      #d8d3c7;
+  --code-bg:    #f2efe8;
+}
+
+html { font-size: 18px; }
+
+body {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Georgia", serif;
+  color: var(--tinta);
+  background: var(--papel);
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.4rem 6rem;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- Encabezado de la lección ---- */
+.cabecera { border-bottom: 2px solid var(--acento); padding-bottom: 0.8rem; margin-bottom: 1.6rem; }
+.cabecera .unidad {
+  font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+  font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--acento); font-weight: 700; margin: 0 0 0.3rem;
+}
+h1 { font-size: 1.95rem; line-height: 1.15; margin: 0.2rem 0 0.4rem; font-weight: 700; }
+h2 {
+  font-size: 1.3rem; margin: 2.4rem 0 0.7rem; padding-top: 0.4rem;
+  border-top: 1px solid var(--linea); color: var(--acento);
+}
+h3 { font-size: 1.05rem; margin: 1.4rem 0 0.4rem; color: var(--tinta-soft); }
+
+p, li { font-size: 1rem; }
+a { color: var(--acento); text-decoration: none; border-bottom: 1px solid var(--acento-cl); }
+a:hover { border-bottom-color: var(--acento); }
+
+/* ---- La misión: por qué estudiás esto ---- */
+.mision {
+  font-style: italic; color: var(--tinta-soft);
+  border-left: 3px solid var(--acento); padding: 0.2rem 0 0.2rem 1rem; margin: 1.2rem 0;
+}
+
+/* ---- Preguntas del examen que cubre la lección ---- */
+.preguntas {
+  background: var(--acento-cl); border-radius: 6px; padding: 1rem 1.2rem 1rem 1.2rem; margin: 1.4rem 0;
+}
+.preguntas .rotulo {
+  font-family: -apple-system, system-ui, sans-serif; font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--acento); font-weight: 700;
+  display: block; margin-bottom: 0.5rem;
+}
+.preguntas ol { margin: 0; padding-left: 1.2rem; }
+.preguntas li { margin: 0.35rem 0; font-size: 0.94rem; }
+
+/* ---- Idea clave / recuadro destacado ---- */
+.clave {
+  background: var(--ambar-bg); border: 1px solid #e6d9a8; border-radius: 6px;
+  padding: 0.8rem 1.1rem; margin: 1.3rem 0;
+}
+.clave .rotulo { font-weight: 700; color: var(--ambar); font-size: 0.9rem; display:block; margin-bottom:0.3rem; }
+
+/* ---- "Memorizar" — lo que sí cae en el examen de memoria ---- */
+.memorizar { border: 2px dashed var(--acento); border-radius: 6px; padding: 0.8rem 1.1rem; margin: 1.3rem 0; background:#fff; }
+.memorizar .rotulo { font-weight:700; color: var(--acento); font-size:0.85rem; letter-spacing:0.05em; text-transform:uppercase; display:block; margin-bottom:0.4rem; }
+
+/* ---- Errata de la fuente (la cátedra imprimió algo mal) ---- */
+.errata { border-left: 3px solid var(--rojo); background: #fbf0f0; padding: 0.6rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
+.errata .rotulo { color: var(--rojo); font-weight: 700; }
+
+/* ---- Fórmulas ---- */
+.formula {
+  background: var(--code-bg); border-radius: 5px; padding: 0.5rem 0.9rem; margin: 0.8rem 0;
+  font-family: "Cambria Math", "Latin Modern Math", Georgia, serif; font-size: 1.08rem; text-align: center;
+}
+code { font-family: "SF Mono", "JetBrains Mono", Menlo, monospace; font-size: 0.86em; background: var(--code-bg); padding: 0.05em 0.35em; border-radius: 3px; }
+
+/* ---- Tablas ---- */
+table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; font-size: 0.9rem; }
+th, td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { font-family: -apple-system, system-ui, sans-serif; font-size: 0.76rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--acento); }
+tr:last-child td { border-bottom: 1px solid var(--acento); }
+
+/* ---- Figuras ASCII / diagramas ---- */
+.diagrama {
+  font-family: "SF Mono", "JetBrains Mono", Menlo, monospace; font-size: 0.8rem; line-height: 1.35;
+  background: var(--code-bg); border-radius: 6px; padding: 1rem; white-space: pre; overflow-x: auto; margin: 1.2rem 0;
+}
+figure { margin: 1.4rem 0; text-align: center; }
+figure svg { max-width: 100%; height: auto; }
+figcaption { font-size: 0.82rem; color: var(--tinta-soft); font-style: italic; margin-top: 0.5rem; }
+.svg-scroll { width: 100%; max-width: 100%; overflow-x: auto; }
+.svg-scroll:focus { outline: 2px solid var(--acento); outline-offset: 2px; border-radius: 4px; }
+.grafico-rejilla line { stroke: var(--linea); stroke-width: 1; }
+.grafico-marcas {
+  fill: var(--tinta-soft);
+  font: 10px -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+.grafico-resonancia {
+  stroke: var(--acento); stroke-width: 1.25; stroke-dasharray: 5 4;
+}
+.grafico-resonancia-texto {
+  fill: var(--acento);
+  font: 700 10px -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+
+/* ---- Curva B-H detallada ---- */
+.bh-eje { stroke: var(--tinta); stroke-width: 1.7; }
+.bh-eje-label {
+  fill: var(--tinta); font: italic 700 19px "Cambria Math", "Latin Modern Math", Georgia, serif;
+}
+.bh-eje-nota {
+  fill: var(--tinta-soft); font: 11px -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+.bh-guia { stroke: #91a7c5; stroke-width: 1; stroke-dasharray: 4 5; }
+.bh-loop {
+  fill: rgb(251 243 216 / 72%); stroke: var(--rojo); stroke-width: 4;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.bh-inicial {
+  fill: none; stroke: var(--verde); stroke-width: 3.5; stroke-dasharray: 10 7;
+  stroke-linecap: round;
+}
+.bh-inicial-label {
+  fill: var(--verde); font: 700 12px -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+.bh-tangente { stroke: var(--tinta); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.bh-callout-line { fill: none; stroke: var(--tinta); stroke-width: 1.2; }
+.bh-callout {
+  fill: var(--tinta); font: 700 12px -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+.bh-valor {
+  fill: var(--acento); font: 700 14px -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+.bh-area {
+  fill: var(--ambar); font: italic 11px -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+.bh-paso circle { fill: #d72727; stroke: #fff; stroke-width: 2; }
+.bh-paso text {
+  fill: #fff; font: 700 12px -apple-system, "Segoe UI", system-ui, sans-serif; text-anchor: middle;
+}
+.dominio-fondo { fill: #fff8dc; stroke: var(--tinta); stroke-width: 2; }
+.dominio-grilla { stroke: #c9b46a; stroke-width: 1; }
+.dominio-flecha {
+  stroke: var(--acento); stroke-width: 2.5; marker-end: url(#flecha-dominio);
+}
+.bh-dominio-numero {
+  fill: var(--tinta); font: 700 15px -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+.bh-correspondencia { fill: var(--acento-cl); stroke: #b8c8df; stroke-width: 1; }
+.bh-correspondencia-titulo {
+  fill: var(--acento); font: 700 15px "Cambria Math", "Latin Modern Math", Georgia, serif;
+}
+.bh-correspondencia-nota {
+  fill: var(--tinta-soft); font: 10px -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+.secuencia-dominios {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem;
+  margin: -0.35rem 0 1.4rem; padding: 0; list-style: none; counter-reset: paso-bh;
+}
+.secuencia-dominios li {
+  counter-increment: paso-bh; position: relative; margin: 0;
+  background: #fff; border: 1px solid var(--linea); border-left: 3px solid var(--rojo);
+  border-radius: 6px; padding: 0.65rem 0.7rem 0.65rem 2.25rem;
+  font-size: 0.82rem; line-height: 1.4;
+}
+.secuencia-dominios li::before {
+  content: counter(paso-bh); position: absolute; left: 0.65rem; top: 0.65rem;
+  display: grid; place-items: center; width: 1.15rem; height: 1.15rem; border-radius: 50%;
+  background: var(--rojo); color: #fff;
+  font: 700 0.7rem -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+
+/* ---- Circuitos vectoriales ---- */
+.circuito-equivalente {
+  background: #fff; border: 1px solid var(--linea); border-radius: 10px;
+  padding: 0.75rem 0.75rem 0.85rem; box-shadow: 0 4px 18px rgb(28 63 117 / 8%);
+}
+.circuito-equivalente svg { display: block; width: 100%; }
+.circuito-zona { fill: #f8fafc; stroke: #b8c8df; stroke-width: 1.5; }
+.circuito-zona-serie { fill: #fbf7e9; stroke: #d8c989; }
+.circuito-zona-titulo {
+  fill: var(--acento); font: 700 12px -apple-system, "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.06em;
+}
+.circuito-cable, .circuito-componente {
+  fill: none; stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+}
+.circuito-r, .circuito-esr { stroke: var(--rojo); }
+.circuito-l, .circuito-ls { stroke: var(--acento); }
+.circuito-c { stroke: var(--verde); stroke-width: 4; }
+.circuito-opcional {
+  fill: none; stroke: var(--ambar); stroke-width: 2.5; stroke-linecap: round;
+  stroke-linejoin: round; stroke-dasharray: 7 5;
+}
+.circuito-nodo { fill: var(--acento); }
+.circuito-nodo-secundario { fill: var(--ambar); }
+.circuito-terminal { fill: #fff; stroke: var(--tinta); stroke-width: 3; }
+.circuito-etiqueta {
+  fill: var(--tinta); font: 700 16px -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+.circuito-etiqueta-opcional { fill: var(--ambar); font-size: 13px; }
+.circuito-terminal-texto {
+  fill: var(--tinta-soft); font: 700 11px -apple-system, "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.05em;
+}
+.circuito-guia { stroke: #98a0aa; stroke-width: 1.5; stroke-dasharray: 3 4; }
+.lectura-circuito {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem;
+  margin: -0.35rem 0 1.4rem; padding: 0; list-style: none; counter-reset: paso-circuito;
+}
+.lectura-circuito li {
+  counter-increment: paso-circuito; position: relative; margin: 0;
+  border-top: 3px solid var(--acento); background: var(--acento-cl);
+  border-radius: 0 0 6px 6px; padding: 0.7rem 0.7rem 0.7rem 2.35rem;
+  font-size: 0.82rem; line-height: 1.42;
+}
+.lectura-circuito li::before {
+  content: counter(paso-circuito); position: absolute; left: 0.7rem; top: 0.7rem;
+  display: grid; place-items: center; width: 1.2rem; height: 1.2rem; border-radius: 50%;
+  background: var(--acento); color: #fff; font: 700 0.72rem -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+
+/* ---- Leyenda del circuito y matriz de aplicación ---- */
+.mapa-elementos {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem;
+  margin: 1.2rem 0 1.5rem;
+}
+.elemento-circuito {
+  --elemento-color: var(--acento);
+  border: 1px solid var(--linea); border-top: 4px solid var(--elemento-color);
+  border-radius: 7px; background: #fff; padding: 0.8rem 0.9rem;
+  box-shadow: 0 3px 12px rgb(28 63 117 / 6%);
+}
+.elemento-circuito h3 {
+  display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.45rem;
+  color: var(--elemento-color); font-size: 0.94rem; line-height: 1.25;
+}
+.elemento-circuito p { margin: 0; font-size: 0.84rem; line-height: 1.48; }
+.elemento-numero, .matriz-numero {
+  display: inline-grid; place-items: center; flex: 0 0 auto;
+  width: 1.35rem; height: 1.35rem; border-radius: 50%;
+  background: var(--elemento-color, var(--acento)); color: #fff;
+  font: 700 0.76rem -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+.elemento-r, .elemento-esr { --elemento-color: var(--rojo); }
+.elemento-l, .elemento-ls { --elemento-color: var(--acento); }
+.elemento-c { --elemento-color: var(--verde); }
+.elemento-rpfe { --elemento-color: var(--ambar); }
+.tabla-scroll {
+  overflow-x: auto; margin: 0.7rem 0 1.3rem;
+  border: 1px solid var(--linea); border-radius: 7px; background: #fff;
+}
+.tabla-scroll:focus { outline: 2px solid var(--acento); outline-offset: 2px; }
+.matriz-equivalente { min-width: 42rem; margin: 0; font-size: 0.82rem; }
+.matriz-equivalente th, .matriz-equivalente td { padding: 0.58rem 0.65rem; }
+.matriz-equivalente thead th { background: var(--acento-cl); }
+.matriz-equivalente tbody th {
+  min-width: 6.2rem; color: var(--acento); white-space: nowrap;
+  font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+.matriz-numero { --elemento-color: var(--acento); margin-right: 0.3rem; }
+.estado-cero, .estado-absorbido {
+  display: inline-block; border-radius: 999px; padding: 0.08rem 0.42rem;
+  font: 700 0.7rem -apple-system, "Segoe UI", system-ui, sans-serif;
+  white-space: nowrap;
+}
+.estado-cero { color: var(--tinta-soft); background: var(--code-bg); }
+.estado-absorbido { color: var(--ambar); background: var(--ambar-bg); }
+
+@media (max-width: 700px) {
+  table { display: block; max-width: 100%; overflow-x: auto; }
+  figure { min-width: 0; }
+  .lectura-circuito { grid-template-columns: 1fr; }
+  .mapa-elementos { grid-template-columns: 1fr; }
+  .figura-construccion .svg-scroll svg { min-width: 43rem; max-width: none; }
+  .figura-histeresis .svg-scroll svg { min-width: 54rem; max-width: none; }
+  .figura-filtro-linea .svg-scroll svg { min-width: 56rem; max-width: none; }
+  .secuencia-dominios { grid-template-columns: 1fr; }
+}
+
+/* ---- Citas a la fuente ---- */
+.cita { font-size: 0.8rem; color: var(--tinta-soft); }
+sup.cita a { border: none; color: var(--acento); }
+
+/* ---- Autoevaluación (quiz) ---- */
+.quiz { border: 1px solid var(--linea); border-radius: 8px; padding: 1.2rem 1.3rem; margin: 1.6rem 0; background: #fff; }
+.quiz h3 { margin-top: 0; color: var(--acento); }
+.quiz .q { margin: 1.2rem 0; }
+.quiz .q > p { font-weight: 600; margin: 0 0 0.6rem; }
+.quiz .opt {
+  display: block; width: 100%; text-align: left; margin: 0.35rem 0; padding: 0.55rem 0.8rem;
+  border: 1px solid var(--linea); border-radius: 5px; background: var(--papel); cursor: pointer;
+  font-family: inherit; font-size: 0.95rem; color: var(--tinta); transition: background 0.12s, border-color 0.12s;
+}
+.quiz .opt:hover { border-color: var(--acento); background: var(--acento-cl); }
+.quiz .opt.correcta { border-color: var(--verde); background: #e7f3ea; }
+.quiz .opt.incorrecta { border-color: var(--rojo); background: #fbeaea; }
+.quiz .fb { font-size: 0.9rem; margin: 0.5rem 0 0; padding: 0.6rem 0.8rem; border-radius: 5px; display: none; }
+.quiz .fb.ok  { display: block; background: #e7f3ea; color: var(--verde); }
+.quiz .fb.mal { display: block; background: #fbeaea; color: var(--rojo); }
+.quiz .fb.reveal { display:block; background: var(--ambar-bg); color: var(--ambar); }
+
+/* ---- Recordatorio: preguntá al profe (el agente) ---- */
+.profe {
+  border-top: 1px solid var(--linea); margin-top: 2.5rem; padding-top: 1rem;
+  font-size: 0.92rem; color: var(--tinta-soft);
+}
+.profe strong { color: var(--acento); }
+
+/* ---- Navegación entre lecciones ---- */
+.nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; font-size: 0.9rem; }
+.nav a { flex: 1; }
+.nav .der { text-align: right; }
+
+/* ---- Fuente primaria recomendada ---- */
+.fuente { background: var(--acento-cl); border-radius: 6px; padding: 0.8rem 1.1rem; margin: 1.4rem 0; font-size: 0.92rem; }
+.fuente .rotulo { font-weight: 700; color: var(--acento); display: block; margin-bottom: 0.3rem; }
+
+@media print {
+  body { max-width: 100%; padding: 0; font-size: 11pt; }
+  .quiz .opt { cursor: default; }
+  .profe, .nav { page-break-inside: avoid; }
+  .circuito-equivalente { box-shadow: none; page-break-inside: avoid; }
+  .lectura-circuito { page-break-inside: avoid; }
+  .elemento-circuito { box-shadow: none; break-inside: avoid; }
+  .tabla-scroll { overflow: visible; }
+  .matriz-equivalente { min-width: 0; font-size: 8.5pt; }
+  .figura-histeresis, .secuencia-dominios { break-inside: avoid; }
+  a { color: var(--tinta); border: none; }
+}

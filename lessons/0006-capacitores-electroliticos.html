@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 · Capacitores electrolíticos — Tecnología Electrónica</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <p class="unidad">Unidad 4 · Lección 6 de 14</p>
+  <h1>Capacitores electrolíticos: familias, electrolitos y vida útil</h1>
+</header>
+
+<p class="mision">Acá dejás de comparar dieléctricos sólidos (cerámica, película) y entrás a un mundo distinto:
+el cátodo se hace con <strong>iones</strong>, no con metal sólido. Esa sola diferencia explica por qué
+estos capacitores envejecen, por qué hay tres "sabores" (húmedo, MnO₂, polímero) y por qué elegís uno
+u otro según la vida útil que necesitás. Pensalo como memoria RAM vs. SSD vs. disco rígido: mismo objetivo,
+compromisos distintos.</p>
+
+<div class="preguntas">
+  <span class="rotulo">Preguntas del final que cubre esta lección (sección 6)</span>
+  <ol>
+    <li>Según el material de sus electrodos, ¿cuáles son las tres grandes familias de capacitores electrolíticos y cómo es por dentro cada una?</li>
+    <li>Mencioná 3 tipos de electrolito utilizados en los electrolíticos.</li>
+    <li>¿Qué diferencia, en cuanto a vida útil, a los electrolíticos de electrolito húmedo respecto de los demás tipos, y cómo depende de su temperatura de trabajo?</li>
+    <li>Considerando el electrolito de MnO₂, el de polímero y el húmedo, ¿cuál presenta mejores prestaciones generales?</li>
+  </ol>
+</div>
+
+<h2>1 · Tres familias, según el metal del ánodo</h2>
+
+<p>Todo electrolítico tiene la misma lógica interna: un ánodo metálico cubierto por un óxido finísimo
+(ese óxido <em>es</em> el dieléctrico) y un cátodo que se conecta a ese óxido a través de un
+<strong>electrolito</strong> —un conductor iónico, no electrónico<sup class="cita"><a href="#f1">[U4·3]</a></sup>.
+La familia la define el metal del ánodo <sup class="cita"><a href="#f1">[U4·7, 12]</a></sup>:</p>
+
+<table>
+  <thead><tr><th>Familia</th><th>Ánodo</th><th>Óxido (dieléctrico)</th><th>Perfil</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Aluminio</strong></td><td>lámina atacada químicamente (foil), alta pureza</td><td>Al₂O₃</td><td>más económico, mayor capacitancia y tensión</td></tr>
+    <tr><td><strong>Tantalio</strong></td><td>polvo sinterizado (pellet poroso)</td><td>Ta₂O₅</td><td>más chico y más confiable</td></tr>
+    <tr><td><strong>Niobio</strong></td><td>polvo sinterizado (igual que tantalio)</td><td>Nb₂O₅</td><td>parecido a tantalio, más barato, mínima cuota de mercado</td></tr>
+  </tbody>
+</table>
+
+<p>La diferencia constructiva es clave para el oral: el aluminio se fabrica <strong>atacando
+electroquímicamente una lámina</strong> para volverla porosa y ganar área efectiva; tantalio y niobio se
+fabrican <strong>sinterizando polvo metálico</strong> alrededor de un alambre, formando un pellet esponjoso
+con área interna enorme <sup class="cita"><a href="#f1">[U4·15, 25, 36]</a></sup>. En ambos casos el truco es el
+mismo que ya viste en <code>C = ε·A/d</code>: más área rugosa (A) y óxido más fino (d) = más capacitancia en
+menos volumen.</p>
+
+<figure class="figura-construccion">
+<div class="svg-scroll" role="region" aria-label="Diagrama constructivo desplazable" tabindex="0">
+<svg viewBox="0 0 780 260" role="img" aria-labelledby="titulo-construccion-electroliticos descripcion-construccion-electroliticos">
+  <title id="titulo-construccion-electroliticos">Comparación constructiva de electrolíticos de aluminio y de tantalio o niobio</title>
+  <desc id="descripcion-construccion-electroliticos">
+    A la izquierda se muestran las capas arrolladas de un capacitor de aluminio húmedo. A la derecha,
+    un pellet poroso sinterizado de tantalio o niobio con alambre positivo, óxido dieléctrico,
+    electrolito de dióxido de manganeso o polímero y contacto negativo de grafito y plata.
+  </desc>
+  <!-- Aluminio: rollo -->
+  <text x="150" y="24" font-size="13" fill="#1c3f75" text-anchor="middle" font-weight="bold">Aluminio (húmedo) — arrollado</text>
+  <g transform="translate(40,40)">
+    <rect x="0" y="0" width="220" height="140" rx="10" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+    <!-- capas -->
+    <rect x="14" y="14" width="192" height="18" fill="#c9c9c9"/>
+    <rect x="14" y="34" width="192" height="6" fill="#a12828"/>
+    <rect x="14" y="42" width="192" height="18" fill="#f2efe8"/>
+    <rect x="14" y="62" width="192" height="18" fill="#c9c9c9"/>
+    <rect x="14" y="82" width="192" height="18" fill="#f2efe8"/>
+    <rect x="14" y="102" width="192" height="18" fill="#c9c9c9"/>
+    <text x="110" y="27" font-size="9.5" text-anchor="middle">ánodo Al (rugoso)</text>
+    <text x="110" y="55" font-size="9.5" text-anchor="middle">papel + electrolito</text>
+    <text x="110" y="75" font-size="9.5" text-anchor="middle">cátodo Al (rugoso)</text>
+    <text x="110" y="95" font-size="9.5" text-anchor="middle">papel + electrolito</text>
+    <text x="110" y="115" font-size="9.5" text-anchor="middle">ánodo Al (rugoso)</text>
+    <text x="110" y="132" font-size="9" fill="#a12828" text-anchor="middle">línea roja = Al₂O₃ (óxido, dieléctrico)</text>
+  </g>
+  <!-- Tantalio: pellet -->
+  <text x="555" y="24" font-size="13" fill="#1c3f75" text-anchor="middle" font-weight="bold">Tantalio / Niobio — pellet sinterizado</text>
+  <g transform="translate(410,45)">
+    <circle cx="70" cy="60" r="62" fill="#e8eef7" stroke="#1a1a1a" stroke-width="1.5"/>
+    <circle cx="70" cy="60" r="46" fill="#c9c9c9" stroke="#1a1a1a" stroke-width="1"/>
+    <circle cx="70" cy="60" r="46" fill="none" stroke="#a12828" stroke-width="2"/>
+    <circle cx="70" cy="60" r="14" fill="#8a8a8a"/>
+    <line x1="70" y1="60" x2="70" y2="-6" stroke="#1a1a1a" stroke-width="3"/>
+    <text x="70" y="-10" font-size="10.5" text-anchor="middle">alambre (+)</text>
+    <text x="70" y="63" font-size="9" text-anchor="middle" fill="#fff">Ta/Nb</text>
+    <line x1="125" y1="28" x2="152" y2="28" stroke="#1a1a1a" stroke-width="1"/>
+    <line x1="114" y1="43" x2="152" y2="43" stroke="#a12828" stroke-width="1"/>
+    <line x1="114" y1="58" x2="152" y2="58" stroke="#707070" stroke-width="1"/>
+    <line x1="103" y1="73" x2="152" y2="73" stroke="#1a1a1a" stroke-width="1"/>
+    <text x="158" y="31" font-size="11">grafito + plata (−)</text>
+    <text x="158" y="46" font-size="11" fill="#a12828">Ta₂O₅ / Nb₂O₅ (óxido dieléctrico)</text>
+    <text x="158" y="61" font-size="11">MnO₂ o polímero (electrolito)</text>
+    <text x="158" y="76" font-size="11">pellet poroso (ánodo)</text>
+  </g>
+</svg>
+</div>
+<figcaption>Aluminio: lámina rugosa + papel embebido en electrolito, todo arrollado. Tantalio/niobio: pellet de polvo
+sinterizado, con el óxido creciendo sobre cada grano y los poros rellenos de electrolito.</figcaption>
+</figure>
+
+<div class="clave">
+  <span class="rotulo">Para no confundirte en el oral</span>
+  El aluminio es <em>lámina</em> (foil) atacada; tantalio y niobio son <em>polvo sinterizado</em> (pellet).
+  Es la diferencia constructiva más preguntable de esta sección <sup class="cita"><a href="#f1">[U4·12]</a></sup>.
+</div>
+
+<h2>2 · Tres tipos de electrolito</h2>
+
+<p>Dentro de cualquiera de las tres familias, el electrolito (lo que hace de "cátodo iónico") puede ser de
+tres tipos <sup class="cita"><a href="#f1">[U4·13, 48]</a></sup>:</p>
+
+<table>
+  <thead><tr><th>Electrolito</th><th>Naturaleza</th><th>Conductividad</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Húmedo (no sólido)</strong></td><td>líquido: orgánico (glicol/bórax, GBL/DMF) o acuoso</td><td>la más baja de las tres</td></tr>
+    <tr><td><strong>MnO₂ sólido</strong></td><td>óxido de manganeso sólido, impregnado por pirólisis</td><td>media</td></tr>
+    <tr><td><strong>Polímero conductor sólido</strong></td><td>polímero tipo PEDOT o polipirrol</td><td>varios órdenes por encima del húmedo</td></tr>
+  </tbody>
+</table>
+
+<p>Hay una cuarta variante que combina dos de estas: el <strong>polímero híbrido</strong>, que junta
+polímero conductor con electrolito líquido para sumar ventajas de ambos <sup class="cita"><a href="#f1">[U4·24]</a></sup>.
+Si te preguntan "3 tipos", contestá húmedo, MnO₂ y polímero; el híbrido es la mezcla, no un cuarto tipo puro.</p>
+
+<h2>3 · Vida útil: el talón de Aquiles del húmedo</h2>
+
+<p>Acá está la diferencia central de la pregunta 3. El electrolito húmedo es <strong>líquido</strong>, y todo
+líquido dentro de un encapsulado sellado tiene un problema que los sólidos (MnO₂, polímero) no tienen:
+<strong>se evapora con el tiempo</strong> <sup class="cita"><a href="#f1">[U4·39]</a></sup>. Esa evaporación es
+el mecanismo de envejecimiento propio y exclusivo de los electrolíticos húmedos (aluminio y tantalio húmedos);
+los electrolitos sólidos no dependen de un líquido volátil y por eso no envejecen por esta vía.</p>
+
+<p>La evaporación se acelera con la temperatura, así que la vida útil de un húmedo se especifica siempre
+como un par <em>(horas, temperatura de carcasa)</em>, por ejemplo "2000 h a 105 °C" <sup class="cita"><a href="#f1">[U4·40]</a></sup>.
+La relación es la <strong>regla de los 10 °C</strong>: cada 10 °C menos de temperatura de trabajo,
+la vida esperada se <em>duplica</em>.</p>
+
+<div class="memorizar">
+  <span class="rotulo">Fórmula a memorizar</span>
+  <div class="formula">L = L₀ · 2<sup>(T₀−T)/10</sup></div>
+  L: vida esperada · L₀: vida de hoja de datos a T₀ · T₀: temperatura máxima especificada · T: temperatura real de carcasa.
+</div>
+
+<div class="clave">
+  <span class="rotulo">Ejercicio resuelto</span>
+  Un capacitor húmedo tiene L₀ = 2000 h a T₀ = 105 °C. Si trabaja con la carcasa a 65 °C:
+  <div class="formula">L = 2000 · 2<sup>(105−65)/10</sup> = 2000 · 2⁴ = 32 000 h</div>
+  Eso son casi 3,6 años funcionando 24 h/día, u 11 años a 8 h/día <sup class="cita"><a href="#f1">[U4·42]</a></sup>.
+  Bajar 40 °C la temperatura de trabajo multiplicó la vida por 16.
+</div>
+
+<p>Consecuencia práctica: en un húmedo, el "fin de vida" no es una falla instantánea sin aviso, sino una
+<strong>degradación progresiva</strong> —capacitancia que cae, ESR e impedancia que suben— hasta cruzar el
+límite de hoja de datos <sup class="cita"><a href="#f1">[U4·41, 43]</a></sup>. Los sólidos, al no perder
+electrolito por evaporación, no tienen ese reloj corriendo de la misma forma.</p>
+
+<h2>4 · MnO₂ vs. polímero vs. húmedo: ¿quién rinde mejor en general?</h2>
+
+<p>Comparando prestaciones generales —no en función de la frecuencia, sino como foto global de ESR,
+corriente de ripple admitida, fuga y estabilidad térmica— el orden que surge de las hojas de datos es
+bastante consistente <sup class="cita"><a href="#f1">[U4·49, 50, 57, 59, 60]</a></sup>:</p>
+
+<table>
+  <thead><tr><th>Electrolito</th><th>ESR</th><th>Ripple admitido</th><th>Corriente de fuga</th><th>Estabilidad térmica</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Polímero</strong></td><td>muy baja</td><td>alta</td><td>la más alta de las tres</td><td>muy buena en frío y calor</td></tr>
+    <tr><td><strong>MnO₂</strong></td><td>media</td><td>media</td><td>baja</td><td>buena</td></tr>
+    <tr><td><strong>Húmedo</strong></td><td>la más alta</td><td>la más baja</td><td>la más baja de las tres</td><td>se degrada fuerte en frío (el líquido pierde conductividad)</td></tr>
+  </tbody>
+</table>
+
+<div class="clave">
+  <span class="rotulo">Respuesta corta para el oral</span>
+  El <strong>polímero</strong> es el de mejores prestaciones eléctricas generales: ESR bajísima, soporta
+  mucho más ripple y es el más estable con la temperatura <sup class="cita"><a href="#f1">[U4·57, 59, 60]</a></sup>.
+  Paga ese rendimiento con <em>mayor corriente de fuga</em>, menor tensión/temperatura máxima de trabajo y
+  mayor costo. El húmedo es el opuesto: peor ESR y ripple, pero fuga mínima, mayor rango de tensión/capacitancia
+  y el más barato. El MnO₂ queda en el medio en casi todo.
+</div>
+
+<h2>Autoevaluación</h2>
+<div class="quiz">
+  <h3>Recuperá de memoria (sin volver a leer)</h3>
+
+  <div class="q" data-correcta="1">
+    <p>1. ¿Cuál de las tres familias fabrica su ánodo a partir de polvo metálico sinterizado, en vez de una lámina atacada?</p>
+    <button class="opt">La familia de aluminio, siempre</button>
+    <button class="opt">Las familias de tantalio y niobio</button>
+    <button class="opt">Ninguna: todas usan lámina atacada</button>
+    <div class="fb" data-for="ok">Correcto. Tantalio y niobio parten de polvo sinterizado en pellet; el aluminio usa lámina (foil) atacada.</div>
+    <div class="fb" data-for="mal">Son tantalio y niobio. El aluminio es el que usa lámina atacada, no polvo sinterizado.</div>
+  </div>
+
+  <div class="q" data-correcta="2">
+    <p>2. ¿Cuál de estas NO es una de las tres formas de electrolito de un capacitor electrolítico?</p>
+    <button class="opt">Electrolito líquido (húmedo)</button>
+    <button class="opt">Electrolito de polímero conductor sólido</button>
+    <button class="opt">Electrolito de mica prensada</button>
+    <div class="fb" data-for="ok">Exacto. La mica es un dieléctrico de capacitor no polarizado, no un electrolito. Las tres formas son húmedo, MnO₂ y polímero.</div>
+    <div class="fb" data-for="mal">Es "mica prensada": eso es dieléctrico de un capacitor no polarizado. Las tres formas reales son húmedo, MnO₂ y polímero.</div>
+  </div>
+
+  <div class="q" data-correcta="0">
+    <p>3. Un húmedo con L₀=2000 h a 105 °C trabaja con carcasa a 85 °C. ¿Cuánto dura aproximadamente?</p>
+    <button class="opt">Unas 8000 horas</button>
+    <button class="opt">Unas 2000 horas, sin cambios</button>
+    <button class="opt">Unas 32 000 horas</button>
+    <div class="fb" data-for="ok">Exacto. Son 20 °C menos que T₀ → exponente (105−85)/10=2 → L=2000·2²=8000 h.</div>
+    <div class="fb" data-for="mal">Son 8000 h: L=2000·2^((105−85)/10)=2000·2²=2000·4. La temperatura de trabajo siempre pesa en la fórmula.</div>
+  </div>
+</div>
+
+<div class="fuente">
+  <span class="rotulo">Fuente primaria recomendada</span>
+  Presentación de cátedra <em>Capacitores — Electrolíticos</em> (03 - U4), Prof. Ing. Juan M. Dominici,
+  J.T.P. Ing. Fernanda J. Zapata (F.I.E., Tecnología Electrónica 098R, 2026). Para familias y construcción,
+  páginas 7–38; para vida útil y regla de los 10 °C, páginas 39–46; para comparación de prestaciones,
+  páginas 47–61.
+</div>
+
+<p class="profe">
+  <strong>¿Algo no cierra?</strong> Preguntámelo — soy tu profe en esta materia. Puedo repasar de nuevo la
+  diferencia entre lámina atacada y pellet sinterizado, recalcular la regla de los 10 °C con otros datos, o
+  tomarte esto como si fuera el oral.
+</p>
+
+<nav class="nav">
+  <a class="izq" href="0005-capacitores-pelicula-plastica.html">← Anterior: Capacitores de película</a>
+  <a href="../reference/indice.html" style="text-align:center;">Índice</a>
+  <a class="der" href="0007-capacitores-electroquimicos.html">Siguiente: Capacitores electroquímicos →</a>
+</nav>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 · Curva B-H e histéresis magnética — Tecnología Electrónica</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <p class="unidad">Unidad 5 · Lección 8 de 14</p>
+  <h1>La curva B-H y el lazo de histéresis magnética</h1>
+</header>
+
+<p class="mision">Acá no hay integrales ni fórmulas raras: hay un <strong>gráfico</strong> que tenés que saber
+leer e interpretar, como un dashboard. Para un perfil de informática es más "análisis de una curva"
+que "cálculo". Entendé qué significa cada punto del lazo y por qué cambia de forma, y esta parte del
+final la tenés resuelta.</p>
+
+<div class="preguntas">
+  <span class="rotulo">Preguntas del final que cubre esta lección (sección 8, parte B-H)</span>
+  <ol>
+    <li>Dibujá una curva de histéresis e indicá el significado físico del par de puntos simétricos donde
+    cruza el eje vertical (magnetismo remanente Br) y del par donde cruza el eje horizontal (campo
+    coercitivo Hc).</li>
+    <li>Dos curvas de histéresis del mismo alto, una ancha y otra angosta: ¿cuál usarías para un imán
+    permanente y cuál para un inductor que trabaja en corriente alterna? Justificá.</li>
+    <li>¿Qué son las pérdidas por histéresis? ¿Qué característica de la curva las representa?</li>
+    <li>¿Qué es la curva de magnetización inicial?</li>
+    <li>¿Cómo se modifica la curva B-H de un material ferromagnético al aumentar su temperatura?</li>
+    <li>¿Cómo se modifica la curva B-H al aumentar su frecuencia de trabajo?</li>
+  </ol>
+</div>
+
+<h2>1 · El lazo de histéresis: Br y Hc</h2>
+
+<p>Si a un material ferromagnético lo excitás con un campo <strong>H</strong> que sube, baja, cruza por
+cero y vuelve a subir, el campo inducido <strong>B</strong> no repite el mismo camino de ida y de vuelta.
+Queda "atrasado" respecto de H — de ahí el nombre <em>histéresis</em> (del griego, "lo que llega
+después"). El gráfico de B en función de H dibuja un lazo cerrado en vez de una recta
+<sup class="cita"><a href="#f1">[U5·12–14]</a></sup>.</p>
+
+<figure class="figura-histeresis">
+<div class="svg-scroll" role="region" aria-label="Gráfico B-H detallado y desplazable" tabindex="0">
+<svg viewBox="0 0 960 600" role="img" aria-labelledby="titulo-bh-detallado descripcion-bh-detallado">
+  <title id="titulo-bh-detallado">Ciclo B-H completo con histéresis, magnetización inicial y dominios magnéticos</title>
+  <desc id="descripcion-bh-detallado">
+    Lazo B-H con seis estados. El material virgen parte del origen con dominios desordenados, recorre
+    la curva de magnetización inicial hasta la saturación positiva, conserva inducción remanente cuando
+    H vuelve a cero, cruza B igual a cero al aplicar el campo coercitivo y llega a saturación negativa.
+    También se muestran las pendientes de permeabilidad inicial y máxima.
+  </desc>
+
+  <defs>
+    <marker id="flecha-eje-bh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1a1a1a"/>
+    </marker>
+    <marker id="flecha-dominio" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1c3f75"/>
+    </marker>
+    <g id="dominio-base">
+      <circle cx="40" cy="40" r="36" class="dominio-fondo"/>
+      <line x1="40" y1="5" x2="40" y2="75" class="dominio-grilla"/>
+      <line x1="5" y1="40" x2="75" y2="40" class="dominio-grilla"/>
+    </g>
+    <g id="dominios-azar">
+      <use href="#dominio-base"/>
+      <line x1="14" y1="20" x2="28" y2="12" class="dominio-flecha"/>
+      <line x1="50" y1="17" x2="65" y2="27" class="dominio-flecha"/>
+      <line x1="18" y1="57" x2="12" y2="70" class="dominio-flecha"/>
+      <line x1="55" y1="62" x2="69" y2="54" class="dominio-flecha"/>
+    </g>
+    <g id="dominios-parcial">
+      <use href="#dominio-base"/>
+      <line x1="12" y1="20" x2="30" y2="20" class="dominio-flecha"/>
+      <line x1="48" y1="20" x2="67" y2="20" class="dominio-flecha"/>
+      <line x1="12" y1="60" x2="30" y2="55" class="dominio-flecha"/>
+      <line x1="48" y1="60" x2="67" y2="60" class="dominio-flecha"/>
+    </g>
+    <g id="dominios-positivos">
+      <use href="#dominio-base"/>
+      <line x1="11" y1="20" x2="31" y2="20" class="dominio-flecha"/>
+      <line x1="47" y1="20" x2="68" y2="20" class="dominio-flecha"/>
+      <line x1="11" y1="60" x2="31" y2="60" class="dominio-flecha"/>
+      <line x1="47" y1="60" x2="68" y2="60" class="dominio-flecha"/>
+    </g>
+    <g id="dominios-remanentes">
+      <use href="#dominio-base"/>
+      <line x1="11" y1="20" x2="31" y2="20" class="dominio-flecha"/>
+      <line x1="47" y1="20" x2="68" y2="20" class="dominio-flecha"/>
+      <line x1="11" y1="60" x2="31" y2="60" class="dominio-flecha"/>
+      <line x1="49" y1="64" x2="65" y2="54" class="dominio-flecha"/>
+    </g>
+    <g id="dominios-compensados">
+      <use href="#dominio-base"/>
+      <line x1="30" y1="20" x2="11" y2="20" class="dominio-flecha"/>
+      <line x1="47" y1="20" x2="68" y2="20" class="dominio-flecha"/>
+      <line x1="30" y1="60" x2="11" y2="60" class="dominio-flecha"/>
+      <line x1="47" y1="60" x2="68" y2="60" class="dominio-flecha"/>
+    </g>
+    <g id="dominios-negativos">
+      <use href="#dominio-base"/>
+      <line x1="31" y1="20" x2="11" y2="20" class="dominio-flecha"/>
+      <line x1="68" y1="20" x2="47" y2="20" class="dominio-flecha"/>
+      <line x1="31" y1="60" x2="11" y2="60" class="dominio-flecha"/>
+      <line x1="68" y1="60" x2="47" y2="60" class="dominio-flecha"/>
+    </g>
+  </defs>
+
+  <!-- Ejes: B se corresponde con flujo, H con corriente de excitación -->
+  <line x1="72" y1="300" x2="710" y2="300" class="bh-eje" marker-start="url(#flecha-eje-bh)" marker-end="url(#flecha-eje-bh)"/>
+  <line x1="390" y1="535" x2="390" y2="52" class="bh-eje" marker-start="url(#flecha-eje-bh)" marker-end="url(#flecha-eje-bh)"/>
+  <text x="717" y="306" class="bh-eje-label">H</text>
+  <text x="399" y="60" class="bh-eje-label">B</text>
+  <text x="716" y="327" class="bh-eje-nota">intensidad de campo</text>
+  <text x="403" y="78" class="bh-eje-nota">densidad de flujo</text>
+
+  <!-- Guías de los valores característicos -->
+  <line x1="305" y1="300" x2="305" y2="505" class="bh-guia"/>
+  <line x1="475" y1="300" x2="475" y2="505" class="bh-guia"/>
+  <line x1="108" y1="150" x2="390" y2="150" class="bh-guia"/>
+  <line x1="108" y1="450" x2="390" y2="450" class="bh-guia"/>
+
+  <!-- Lazo mayor: el área encerrada es la energía disipada por ciclo -->
+  <path class="bh-loop" d="M 670 90
+    C 610 80 485 100 390 150
+    C 335 180 335 255 305 300
+    C 265 365 165 470 100 490
+    C 165 500 300 470 390 450
+    C 445 420 445 345 475 300
+    C 515 235 610 110 670 90 Z"/>
+
+  <!-- Primera magnetización del material virgen -->
+  <path class="bh-inicial" d="M 390 300 C 420 296 450 270 485 225 C 530 165 580 100 670 90"/>
+  <text x="520" y="178" class="bh-inicial-label" transform="rotate(-43 520 178)">magnetización inicial</text>
+
+  <!-- Tangentes que definen permeabilidad inicial y máxima -->
+  <line x1="390" y1="300" x2="505" y2="269" class="bh-tangente"/>
+  <line x1="468" y1="274" x2="558" y2="118" class="bh-tangente"/>
+  <path d="M 716 186 L 560 156" class="bh-callout-line"/>
+  <path d="M 716 242 L 455 282" class="bh-callout-line"/>
+  <text x="724" y="181" class="bh-callout">μmáx · pendiente máxima</text>
+  <text x="724" y="237" class="bh-callout">μi · pendiente inicial</text>
+
+  <!-- Valores característicos -->
+  <text x="678" y="86" class="bh-valor">+Bs</text>
+  <text x="72" y="505" class="bh-valor">−Bs</text>
+  <text x="374" y="137" class="bh-valor" text-anchor="end">+Br</text>
+  <text x="374" y="468" class="bh-valor" text-anchor="end">−Br</text>
+  <text x="305" y="522" class="bh-valor" text-anchor="middle">−Hc</text>
+  <text x="475" y="522" class="bh-valor" text-anchor="middle">+Hc</text>
+  <text x="390" y="320" class="bh-area" text-anchor="middle">área = pérdidas/ciclo</text>
+
+  <!-- Seis estados del recorrido -->
+  <g class="bh-paso"><circle cx="390" cy="300" r="13"/><text x="390" y="305">1</text></g>
+  <g class="bh-paso"><circle cx="500" cy="205" r="13"/><text x="500" y="210">2</text></g>
+  <g class="bh-paso"><circle cx="650" cy="91" r="13"/><text x="650" y="96">3</text></g>
+  <g class="bh-paso"><circle cx="390" cy="150" r="13"/><text x="390" y="155">4</text></g>
+  <g class="bh-paso"><circle cx="305" cy="300" r="13"/><text x="305" y="305">5</text></g>
+  <g class="bh-paso"><circle cx="112" cy="488" r="13"/><text x="112" y="493">6</text></g>
+
+  <!-- Estado de los dominios en cada punto -->
+  <use href="#dominios-azar" transform="translate(875 360) scale(.78)"/>
+  <text x="948" y="397" class="bh-dominio-numero" text-anchor="end">1</text>
+  <use href="#dominios-parcial" transform="translate(875 215) scale(.78)"/>
+  <text x="948" y="252" class="bh-dominio-numero" text-anchor="end">2</text>
+  <use href="#dominios-positivos" transform="translate(875 70) scale(.78)"/>
+  <text x="948" y="107" class="bh-dominio-numero" text-anchor="end">3</text>
+  <use href="#dominios-remanentes" transform="translate(115 55) scale(.78)"/>
+  <text x="186" y="92" class="bh-dominio-numero">4</text>
+  <use href="#dominios-compensados" transform="translate(105 245) scale(.78)"/>
+  <text x="176" y="282" class="bh-dominio-numero">5</text>
+  <use href="#dominios-negativos" transform="translate(125 445) scale(.78)"/>
+  <text x="196" y="482" class="bh-dominio-numero">6</text>
+
+  <!-- Correspondencias electromagnéticas -->
+  <rect x="730" y="482" width="170" height="44" rx="6" class="bh-correspondencia"/>
+  <text x="815" y="500" class="bh-correspondencia-titulo" text-anchor="middle">H ↔ N·i/l</text>
+  <text x="815" y="516" class="bh-correspondencia-nota" text-anchor="middle">excitación / corriente</text>
+  <rect x="730" y="22" width="170" height="44" rx="6" class="bh-correspondencia"/>
+  <text x="815" y="40" class="bh-correspondencia-titulo" text-anchor="middle">B ↔ Φ/A</text>
+  <text x="815" y="56" class="bh-correspondencia-nota" text-anchor="middle">densidad de flujo</text>
+</svg>
+</div>
+<figcaption>El lazo rojo muestra el ciclo completo; la curva verde punteada es la magnetización inicial
+del material virgen. Los círculos numerados vinculan cada punto con la orientación de dominios. Los
+cruces con los ejes dan ±Br y ±Hc; los extremos son ±Bs; el área encerrada representa pérdidas por ciclo.</figcaption>
+</figure>
+
+<ol class="secuencia-dominios" aria-label="Secuencia de magnetización del material">
+  <li><strong>Material virgen:</strong> H=0, B=0 y dominios desordenados.</li>
+  <li><strong>Alineación:</strong> aumenta H y los dominios comienzan a orientarse.</li>
+  <li><strong>+Saturación:</strong> casi todos los dominios quedan alineados; B≈+Bs.</li>
+  <li><strong>Remanencia:</strong> al volver H a cero todavía queda B=+Br.</li>
+  <li><strong>Coercitividad:</strong> con H=−Hc las orientaciones se compensan y B vuelve a cero.</li>
+  <li><strong>−Saturación:</strong> un campo negativo intenso alinea los dominios en sentido opuesto.</li>
+</ol>
+
+<div class="clave">
+  <span class="rotulo">Los dos pares de puntos, en criollo</span>
+  <strong>±Br (cruce con el eje B, H=0):</strong> es el magnetismo que <em>queda</em> en el material
+  después de haberlo excitado y llevado la corriente a cero — por eso existen los imanes permanentes.<br>
+  <strong>±Hc (cruce con el eje H, B=0):</strong> es el campo <em>inverso</em> que hay que aplicar para
+  "borrar" ese magnetismo remanente y volver a B=0 — mide cuánto le cuesta al material desmagnetizarse
+  <sup class="cita"><a href="#f1">[U5·14]</a></sup>.
+</div>
+
+<h2>2 · Lazo ancho vs. angosto: elegir el material según el uso</h2>
+
+<p>El mismo material, o dos materiales distintos, pueden dar lazos de distinto ancho (distinto Hc) aunque
+lleguen a la misma inducción de saturación. Ese ancho no es un detalle estético: define para qué sirve
+cada uno <sup class="cita"><a href="#f1">[U5·17–18, 21]</a></sup>.</p>
+
+<figure>
+<svg viewBox="0 0 600 260" role="img" aria-label="Comparación de un lazo angosto para inductor de CA y un lazo ancho para imán permanente, ambos de igual altura">
+  <!-- eje comun de referencia (opcional, no se dibuja para simplificar, cada mini-grafico con sus propios ejes) -->
+  <!-- loop angosto -->
+  <line x1="60" y1="140" x2="240" y2="140" stroke="#1a1a1a" stroke-width="1.2"/>
+  <line x1="150" y1="240" x2="150" y2="40" stroke="#1a1a1a" stroke-width="1.2"/>
+  <path d="M 210 50
+           C 184 56 166 76 159 106
+           C 155 124 154 136 145 141
+           C 137 151 133 198 90 230
+           C 116 222 137 202 145 174
+           C 150 157 151 145 160 139
+           C 170 127 173 78 210 50 Z"
+        fill="#fbf3d8" stroke="#1c3f75" stroke-width="2.2"/>
+  <text x="150" y="255" font-size="12" fill="#1c3f75" text-anchor="middle" font-weight="bold">ANGOSTA</text>
+  <text x="150" y="20" font-size="11" fill="#3d3d3d" text-anchor="middle">Inductor en CA</text>
+  <!-- loop ancho -->
+  <line x1="360" y1="140" x2="560" y2="140" stroke="#1a1a1a" stroke-width="1.2"/>
+  <line x1="450" y1="240" x2="450" y2="40" stroke="#1a1a1a" stroke-width="1.2"/>
+  <path d="M 560 50
+           C 525 58 500 85 478 116
+           C 466 132 455 139 430 142
+           C 407 151 390 203 340 230
+           C 380 222 412 194 433 164
+           C 445 148 455 141 478 138
+           C 505 125 526 75 560 50 Z"
+        fill="#fbf3d8" stroke="#a12828" stroke-width="2.2"/>
+  <text x="232" y="134" font-size="9.5" fill="#3d3d3d">H</text>
+  <text x="157" y="48" font-size="9.5" fill="#3d3d3d">B</text>
+  <text x="552" y="134" font-size="9.5" fill="#3d3d3d">H</text>
+  <text x="457" y="48" font-size="9.5" fill="#3d3d3d">B</text>
+  <text x="450" y="255" font-size="12" fill="#a12828" text-anchor="middle" font-weight="bold">ANCHA</text>
+  <text x="450" y="20" font-size="11" fill="#3d3d3d" text-anchor="middle">Imán permanente</text>
+</svg>
+<figcaption>Misma inducción máxima (mismo alto) para las dos, pero distinto Hc: la angosta cuesta poco
+recorrer, la ancha necesita mucho campo inverso para desmagnetizarse.</figcaption>
+</figure>
+
+<div class="clave">
+  <span class="rotulo">¿Cuál elegís para cada cosa?</span>
+  <strong>Imán permanente → lazo ANCHO</strong> (alta Br y alto Hc): querés que el magnetismo quede
+  "pegado" y que cueste mucho campo externo borrarlo. Es justo la definición de un buen imán: alta
+  remanencia + alta coercitividad, difícil de desmagnetizar.<br>
+  <strong>Inductor que trabaja en CA → lazo ANGOSTO</strong> (bajo Hc): en corriente alterna el material
+  recorre el lazo completo muchas veces por segundo. Un lazo ancho recorrido a alta frecuencia significa
+  mucha energía disipada en cada vuelta; uno angosto minimiza esa pérdida
+  <sup class="cita"><a href="#f1">[U5·17–18]</a></sup>.
+</div>
+
+<h2>3 · Pérdidas por histéresis: el área del lazo</h2>
+
+<p>Cada vez que el material recorre el ciclo completo (una vuelta al lazo), consume energía en forma de
+calor para reorientar los dominios magnéticos. Esa energía disipada por ciclo es, literalmente, el
+<strong>área encerrada por el lazo de histéresis</strong>: a mayor área, mayores pérdidas
+<sup class="cita"><a href="#f1">[U5·21]</a></sup>. Por eso en un transformador o inductor de potencia se
+buscan materiales de lazo angosto (ej. Vitroperm), y se evitan los de lazo ancho y cuadrado (ej. Magnesil)
+salvo que lo que se necesite sea justamente mucha remanencia, como en un imán.</p>
+
+<div class="clave">
+  <span class="rotulo">Gancho para el oral</span>
+  Un imán permanente tiene un lazo de <em>gran</em> área (alto Hc y Br), pero eso NO son "pérdidas por
+  histéresis" en el sentido de calentamiento: en un imán no hay corriente circulando ni se lo está
+  excitando cíclicamente, así que el concepto de pérdida por ciclo no aplica. Las pérdidas por histéresis
+  son un problema de <em>bobinas e inductores excitados con corriente variable</em>, no de imanes
+  estáticos <sup class="cita"><a href="#f1">[U5·14]</a></sup>.
+</div>
+
+<h2>4 · La curva de magnetización inicial</h2>
+
+<p>Es la curva que describe un material <strong>virgen</strong> (que nunca fue magnetizado) la primera vez
+que se lo excita, partiendo de H=0, B=0. No es una de las dos ramas del lazo: es un camino único que va
+del origen hasta el punto de saturación Bs, y una vez que el material pasó por ahí, ya no vuelve a
+recorrerla — a partir de ese momento sigue las ramas del lazo de histéresis
+<sup class="cita"><a href="#f1">[U5·13, 23]</a></sup>.</p>
+
+<div class="clave">
+  <span class="rotulo">Ubicala en el gráfico detallado de la sección 1</span>
+  Es la <strong>línea verde punteada</strong> que parte del punto 1 (material virgen), pasa por el punto
+  2 y llega al punto 3 (+Bs). Las rectas negras punteadas muestran la pendiente inicial μi y la pendiente
+  máxima μmáx. Después de alcanzar la saturación, el material deja esa curva y recorre el lazo rojo.
+</div>
+
+<p>Sobre esa curva también se leen dos permeabilidades: la <strong>permeabilidad inicial μi</strong>
+(pendiente cerca del origen) y la <strong>permeabilidad máxima μmáx</strong> (pendiente en el tramo más
+empinado, la "rodilla" de la curva, antes de entrar en saturación).</p>
+
+<h2>5 · Qué le hacen la temperatura y la frecuencia a la curva B-H</h2>
+
+<p><strong>Con la temperatura:</strong> al calentarse el material, la agitación térmica desordena los
+dominios magnéticos y le cuesta más mantenerse alineado. El efecto directo es que <strong>baja el punto
+de saturación Bs</strong> — la curva medida a 100 °C satura a un B más bajo que la misma curva medida a
+25 °C, para el mismo H aplicado. Si la temperatura sigue subiendo hasta la <em>temperatura de Curie</em>,
+el material pierde sus propiedades ferromagnéticas por completo
+<sup class="cita"><a href="#f1">[U5·19, 32]</a></sup>.</p>
+
+<p><strong>Con la frecuencia:</strong> al trabajar el núcleo a mayor frecuencia, el lazo de histéresis se
+<strong>ensancha</strong> — aumenta su área. Y como el área es la pérdida por ciclo, más frecuencia
+significa más pérdida por histéresis (a lo que además se suman las pérdidas por corrientes de Foucault,
+que también crecen con la frecuencia) <sup class="cita"><a href="#f1">[U5·20]</a></sup>.</p>
+
+<div class="clave">
+  <span class="rotulo">Para no confundir las dos variables</span>
+  Temperatura → afecta la <em>altura</em> del lazo (baja Bs).<br>
+  Frecuencia → afecta el <em>ancho</em> del lazo (sube el área, o sea las pérdidas).<br>
+  Son ejes de análisis distintos: uno cambia cuánto satura, el otro cuánto disipa por vuelta.
+</div>
+
+<h2>Autoevaluación</h2>
+<div class="quiz">
+  <h3>Recuperá de memoria (sin volver a leer)</h3>
+
+  <div class="q" data-correcta="1">
+    <p>1. En el lazo de histéresis, ¿qué representa el punto donde la curva cruza el eje VERTICAL con H=0?</p>
+    <button class="opt">El campo coercitivo Hc, la corriente necesaria para saturar</button>
+    <button class="opt">El magnetismo remanente Br, el campo que queda al quitar la corriente</button>
+    <button class="opt">La permeabilidad máxima del material en ese punto</button>
+    <div class="fb" data-for="ok">Exacto. Br es lo que queda "pegado" en el material cuando H vuelve a cero.</div>
+    <div class="fb" data-for="mal">Es Br. El cruce con el eje vertical (H=0) es el magnetismo remanente; el coercitivo Hc está en el eje horizontal (B=0).</div>
+  </div>
+
+  <div class="q" data-correcta="1">
+    <p>2. Para un imán permanente, ¿qué tipo de lazo de histéresis conviene?</p>
+    <button class="opt">Uno angosto, de bajo Hc y bajas pérdidas por ciclo</button>
+    <button class="opt">Uno ancho, con alta Br y alto Hc</button>
+    <button class="opt">Es indistinto, un imán no tiene lazo de histéresis</button>
+    <div class="fb" data-for="ok">Bien. Alta remanencia y alta coercitividad es justo lo que hace que un imán no se desmagnetice solo.</div>
+    <div class="fb" data-for="mal">Es el ancho: alto Br (queda magnetizado) y alto Hc (cuesta desmagnetizarlo). El angosto es para inductores en CA.</div>
+  </div>
+
+  <div class="q" data-correcta="0">
+    <p>3. ¿Qué le pasa a la curva B-H de un núcleo ferromagnético al aumentar su temperatura de trabajo?</p>
+    <button class="opt">Baja el punto de saturación Bs</button>
+    <button class="opt">Sube el punto de saturación Bs</button>
+    <button class="opt">El lazo se angosta y el Hc desaparece</button>
+    <div class="fb" data-for="ok">Correcto. Más temperatura desordena los dominios y el material satura a un B más bajo.</div>
+    <div class="fb" data-for="mal">Baja Bs. La curva a mayor temperatura satura antes y más abajo que a temperatura ambiente.</div>
+  </div>
+</div>
+
+<div class="fuente">
+  <span class="rotulo">Fuente primaria recomendada</span>
+  Diapositivas de cátedra <em>U5 — Bobinas</em>, Prof. Ing. Juan M. Dominici y J.T.P. Ing. Fernanda J.
+  Zapata (Tecnología Electrónica, 098R). Para el lazo de histéresis y sus puntos característicos, revisá
+  las páginas 12 a 21 del PDF de la unidad.
+</div>
+
+<p class="profe">
+  <strong>¿Algo no cierra?</strong> Preguntámelo — soy tu profe en esta materia. Puedo dibujarte de nuevo
+  el lazo paso a paso, comparar materiales reales (Magnesil vs. Vitroperm), o simular cómo te preguntarían
+  esto en el oral. Solo pedímelo.
+</p>
+
+<nav class="nav">
+  <a class="izq" href="0007-capacitores-electroquimicos.html">← Anterior: Capacitores electroquímicos</a>
+  <a href="../reference/indice.html" style="text-align:center;">Índice del curso</a>
+  <a class="der" href="0009-bobinas-materiales.html">Siguiente: Materiales magnéticos y transformador →</a>
+</nav>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

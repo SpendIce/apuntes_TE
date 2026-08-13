@@ -1,0 +1,9 @@
+# Configuración local de herramientas
+.codex/
+.agents/
+
+# Archivos temporales y del sistema
+.DS_Store
+*~
+*.swp
+*.tmp

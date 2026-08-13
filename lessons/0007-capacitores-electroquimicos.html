@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · Capacitores electroquímicos — Tecnología Electrónica</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <p class="unidad">Unidad 4 · Lección 7 de 14</p>
+  <h1>Capacitores electroquímicos: supercapacitores de doble capa, pseudocapacitores e híbridos</h1>
+</header>
+
+<p class="mision">Acá el capacitor deja de ser un componente "electrostático puro" y empieza a coquetear con
+la química de las baterías. Para un perfil informático esto es puro razonamiento cualitativo: no hay
+ninguna cuenta que memorizar, pero sí un trade‑off central (capacitancia gigante ↔ tensión ridículamente
+baja) que se repite en cada pregunta del final.</p>
+
+<div class="preguntas">
+  <span class="rotulo">Preguntas del final que cubre esta lección (sección 7)</span>
+  <ol>
+    <li>¿Cuáles son las dos grandes familias de capacitores electroquímicos y cómo es por dentro cada una?</li>
+    <li>Describí el proceso de "doble capa" (EDLC) en un capacitor electroquímico.</li>
+    <li>¿Qué proceso químico utiliza un pseudocapacitor?</li>
+    <li>¿Qué es un supercapacitor híbrido?</li>
+    <li>En relación a su capacitancia, su tensión de trabajo y los picos de corriente, ¿cuál es la
+    característica destacable de un supercapacitor?</li>
+    <li>¿Cuáles son las aplicaciones principales de un supercapacitor?</li>
+  </ol>
+</div>
+
+<h2>1 · Dos familias, un mismo truco: nada de dieléctrico convencional</h2>
+
+<p>Los capacitores electroquímicos (alias <strong>supercapacitores</strong>) también tienen ánodo y cátodo,
+pero ninguno de los dos separa las cargas con un dieléctrico físico como cerámica o película plástica.
+La acumulación de carga ocurre en la interfaz electrodo‑electrolito, por dos mecanismos posibles
+<sup class="cita"><a href="#f1">[U4·4–5, 8]</a></sup>:</p>
+
+<ol>
+  <li><strong>Doble capa (EDLC — Electric Double‑Layer Capacitor):</strong> proceso puramente
+  <em>electrostático</em>. Ánodo y cátodo son de carbón poroso (activado, grafeno o nanotubos) depositado
+  sobre una lámina metálica que hace de colector, con un separador en el medio y un electrolito con iones
+  libres circulando entre ambos electrodos.</li>
+  <li><strong>Pseudocapacitor:</strong> misma construcción física por fuera, pero el mecanismo dominante
+  en cada electrodo es <em>electroquímico</em>: una reacción de óxido‑reducción (redox) superficial, como
+  la de una batería.</li>
+</ol>
+
+<p>Ambas familias convergen en un tercer tipo, el <strong>supercapacitor híbrido</strong>, que combina los
+dos mecanismos (lo vemos en la sección 4) <sup class="cita"><a href="#f1">[U4·5, 8]</a></sup>.</p>
+
+<h2>2 · El proceso de doble capa (EDLC): la física de Helmholtz</h2>
+
+<p>En 1853 Helmholtz descubrió que si un conductor electrónico cargado (el electrodo) toca un conductor
+iónico (el electrolito), se forman dos "camadas" de iones polarizados que nunca llegan a tocarse
+<sup class="cita"><a href="#f1">[U4·9]</a></sup>:</p>
+
+<ol>
+  <li><strong>Plano Interno de Helmholtz (IHP):</strong> una única capa de moléculas de solvente,
+  eléctricamente neutras, pegadas al electrodo por <em>adsorción</em> (no por atracción de cargas).
+  Es de apenas el espesor de una molécula, ~0,4 nm.</li>
+  <li><strong>Plano Externo de Helmholtz (OHP) / capa difusa:</strong> los iones del electrolito
+  (cationes o aniones solvatados) de polaridad opuesta al electrodo, atraídos hacia esa superficie pero
+  ubicados algo más lejos.</li>
+</ol>
+
+<p>El conjunto termina siendo, eléctricamente, un dieléctrico entre dos planos de cargas opuestas: o sea,
+un capacitor <sup class="cita"><a href="#f1">[U4·10–11]</a></sup>. Como el IHP es tan finito, el campo
+eléctrico que aguanta es brutal: con 2 V, el electrolítico de aluminio llega a 714.000 V/mm, pero el IHP
+del EDLC llega a <strong>5.000.000 V/mm (5 MV/mm)</strong> <sup class="cita"><a href="#f1">[U4·12–13]</a></sup>.</p>
+
+<figure>
+<svg viewBox="0 0 700 300" role="img" aria-labelledby="titulo-helmholtz descripcion-helmholtz">
+  <title id="titulo-helmholtz">Interfaz de doble capa de Helmholtz</title>
+  <desc id="descripcion-helmholtz">Colector, electrodo poroso negativo, moléculas neutras polarizadas en el plano interno, cationes solvatados y plano externo antes del separador.</desc>
+  <defs>
+    <pattern id="poro-carbon" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="6" r="4" fill="#5f666d"/><circle cx="15" cy="15" r="5" fill="#858b91"/>
+    </pattern>
+    <marker id="flecha-h" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#3d3d3d"/>
+    </marker>
+  </defs>
+  <text x="350" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#1c3f75">UNA INTERFAZ ELECTRODO–ELECTROLITO</text>
+
+  <rect x="28" y="48" width="34" height="180" fill="#8f8f8f"/>
+  <rect x="62" y="48" width="132" height="180" fill="url(#poro-carbon)" stroke="#1a1a1a"/>
+  <g fill="#f2efe8" stroke="#3d3d3d">
+    <circle cx="95" cy="82" r="12"/><circle cx="145" cy="108" r="15"/>
+    <circle cx="102" cy="155" r="14"/><circle cx="156" cy="190" r="12"/>
+  </g>
+  <g fill="#fdfcf9" font-size="12" font-weight="bold" text-anchor="middle">
+    <text x="92" y="86">−</text><text x="136" y="112">−</text>
+    <text x="94" y="159">−</text><text x="151" y="194">−</text>
+  </g>
+
+  <!-- IHP: moléculas del solvente, neutras pero polarizadas -->
+  <g>
+    <g transform="translate(218 70)"><circle r="15" fill="#dce9f6" stroke="#1c3f75"/><text x="-6" y="4" font-size="9" fill="#a12828">+</text><text x="6" y="4" font-size="9" fill="#1c3f75">−</text></g>
+    <g transform="translate(218 115)"><circle r="15" fill="#dce9f6" stroke="#1c3f75"/><text x="-6" y="4" font-size="9" fill="#a12828">+</text><text x="6" y="4" font-size="9" fill="#1c3f75">−</text></g>
+    <g transform="translate(218 160)"><circle r="15" fill="#dce9f6" stroke="#1c3f75"/><text x="-6" y="4" font-size="9" fill="#a12828">+</text><text x="6" y="4" font-size="9" fill="#1c3f75">−</text></g>
+    <g transform="translate(218 205)"><circle r="15" fill="#dce9f6" stroke="#1c3f75"/><text x="-6" y="4" font-size="9" fill="#a12828">+</text><text x="6" y="4" font-size="9" fill="#1c3f75">−</text></g>
+  </g>
+  <line x1="244" y1="42" x2="244" y2="232" stroke="#a12828" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- OHP: centro de los iones solvatados más próximos -->
+  <g stroke="#1c3f75" fill="#fdfcf9">
+    <circle cx="315" cy="82" r="24"/><circle cx="315" cy="150" r="24"/><circle cx="315" cy="214" r="24"/>
+    <circle cx="315" cy="82" r="9" fill="#e8eef7"/><circle cx="315" cy="150" r="9" fill="#e8eef7"/><circle cx="315" cy="214" r="9" fill="#e8eef7"/>
+  </g>
+  <g fill="#a12828" font-size="12" font-weight="bold" text-anchor="middle">
+    <text x="315" y="86">+</text><text x="315" y="154">+</text><text x="315" y="218">+</text>
+  </g>
+  <line x1="345" y1="42" x2="345" y2="232" stroke="#1c3f75" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <g stroke="#9aa9ba" fill="none">
+    <circle cx="405" cy="76" r="18"/><circle cx="455" cy="118" r="18"/><circle cx="405" cy="170" r="18"/><circle cx="470" cy="210" r="18"/>
+  </g>
+  <g fill="#a12828" font-size="11" text-anchor="middle">
+    <text x="405" y="80">+</text><text x="455" y="122">+</text><text x="405" y="174">+</text><text x="470" y="214">+</text>
+  </g>
+  <line x1="540" y1="42" x2="540" y2="232" stroke="#1a1a1a" stroke-dasharray="5 4"/>
+  <rect x="545" y="48" width="25" height="180" fill="#f2efe8" stroke="#8a6d1a"/>
+
+  <g font-size="10" fill="#3d3d3d" text-anchor="middle">
+    <text x="45" y="254">Colector</text>
+    <text x="128" y="254">Electrodo poroso</text><text x="128" y="268">(carbón activado)</text>
+    <text x="218" y="254" fill="#a12828">IHP</text><text x="218" y="268">solvente polarizado · ~0,4 nm</text>
+    <text x="315" y="254" fill="#1c3f75">OHP</text><text x="315" y="268">cationes solvatados más próximos</text>
+    <text x="435" y="254">Capa difusa</text>
+    <text x="557" y="254">Separador</text>
+  </g>
+  <text x="620" y="105" font-size="11" fill="#3d3d3d" text-anchor="middle">Electrolito</text>
+  <line x1="603" y1="112" x2="480" y2="150" stroke="#3d3d3d" marker-end="url(#flecha-h)"/>
+</svg>
+<figcaption>El IHP no es una fila de iones positivos: son moléculas de solvente eléctricamente neutras, pero polarizadas y adsorbidas. El OHP marca el centro de los iones solvatados más cercanos; detrás continúa la capa difusa.</figcaption>
+</figure>
+
+<h2>3 · Pseudocapacitor: cuando el capacitor se pone a hacer química</h2>
+
+<p>En el pseudocapacitor, la doble capa de Helmholtz sigue presente pero es <em>minoritaria</em>: lo que
+domina es un proceso de <strong>óxido‑reducción (redox)</strong>, el mismo principio que usan las baterías
+(ánodo que se oxida, cátodo que se reduce, como en la pila de Zn‑Cu) <sup class="cita"><a href="#f1">[U4·19]</a></sup>.
+La diferencia clave con una batería: los iones se adsorben específicamente sobre la superficie del
+electrodo y sólo hay <em>transferencia de cargas</em>, sin que se forme un compuesto químico nuevo con los
+átomos del electrodo <sup class="cita"><a href="#f1">[U4·21]</a></sup>.</p>
+
+<p>Esa "media química" le da al pseudocapacitor más energía específica que al EDLC puro, pero le cuesta un
+poco de la potencia específica y de la velocidad de carga/descarga que caracteriza a la doble capa
+<sup class="cita"><a href="#f1">[U4·20]</a></sup>.</p>
+
+<h2>4 · Supercapacitor híbrido: un poco de cada mundo</h2>
+
+<p>El híbrido usa un electrodo dominado por doble capa (Helmholtz) y el otro dominado por redox. El
+resultado: algo más de potencia específica que un pseudocapacitor puro, y algo más de energía específica
+que un EDLC puro <sup class="cita"><a href="#f1">[U4·23]</a></sup>. Según la tabla comparativa de la
+cátedra, la energía específica crece en el orden <strong>EDLC &lt; Pseudocapacitor &lt; Híbrido</strong>,
+y la potencia específica lo hace al revés <sup class="cita"><a href="#f1">[U4·29]</a></sup>.</p>
+
+<h2>5 · La marca registrada del supercapacitor: mucha C, poca V, picos enormes</h2>
+
+<div class="clave">
+  <span class="rotulo">Lo que hay que saber decir en el oral</span>
+  Un supercapacitor logra capacitancias muchísimo más altas que cualquier otra familia (hasta miles de
+  faradios), pero trabaja a <strong>tensiones muy bajas</strong> (típicamente 1,2 a 3,8 V por celda, porque
+  el electrolito se degrada a tensiones mayores) y es capaz de entregar <strong>picos de corriente
+  enormes</strong> (cientos de amperes) durante tiempos cortísimos, algo que ninguna batería puede igualar
+  <sup class="cita"><a href="#f1">[U4·7, 20, 27, 29]</a></sup>.
+</div>
+
+<p>Es exactamente el trade‑off inverso al de una batería de litio‑ión: la batería gana por lejos en
+energía específica (100–265 Wh/kg contra 1,5–15 Wh/kg del supercapacitor), pero el supercapacitor gana por
+lejos en potencia específica y en ciclos de vida (decenas a cientos de miles de ciclos, contra apenas
+miles de la batería) <sup class="cita"><a href="#f1">[U4·29]</a></sup>.</p>
+
+<h2>6 · Aplicaciones principales</h2>
+
+<p>Se usa esencialmente como reemplazo de baterías, aunque no acepta corriente alterna
+<sup class="cita"><a href="#f1">[U4·27]</a></sup>:</p>
+<ul>
+  <li>Cubrir los picos de corriente que la batería del sistema no puede entregar a tiempo.</li>
+  <li>Freno regenerativo y recuperación de energía en el frenado de un vehículo.</li>
+  <li>Ciclos de carga y descarga extremadamente rápidos (segundos, no horas) y muchísimos más ciclos
+  soportados que cualquier batería.</li>
+</ul>
+
+<h2>Autoevaluación</h2>
+<div class="quiz">
+  <h3>Recuperá de memoria (sin volver a leer)</h3>
+
+  <div class="q" data-correcta="1">
+    <p>1. En la doble capa de Helmholtz, ¿qué es el IHP (Plano Interno de Helmholtz)?</p>
+    <button class="opt">Es la capa de iones que migran por el separador</button>
+    <button class="opt">Es una única capa de moléculas de solvente adsorbidas sobre el electrodo</button>
+    <button class="opt">Es el colector metálico que soporta al electrodo</button>
+    <div class="fb" data-for="ok">Exacto. El IHP es neutro, de apenas una molécula de espesor, y actúa como el "dieléctrico" real del EDLC.</div>
+    <div class="fb" data-for="mal">Es la capa de moléculas de solvente adsorbidas (no por carga, sino por adsorción) pegada al electrodo. El OHP es la capa de iones más externa.</div>
+  </div>
+
+  <div class="q" data-correcta="0">
+    <p>2. ¿Qué distingue al pseudocapacitor de una batería, aunque ambos usen redox?</p>
+    <button class="opt">Solo hay transferencia de cargas, sin formar un compuesto nuevo con el electrodo</button>
+    <button class="opt">El pseudocapacitor no usa ningún electrolito</button>
+    <button class="opt">El pseudocapacitor no tiene ánodo ni cátodo</button>
+    <div class="fb" data-for="ok">Correcto. Los iones se adsorben específicamente y transfieren carga, pero no reaccionan químicamente con los átomos del electrodo.</div>
+    <div class="fb" data-for="mal">La clave es que no se forma un compuesto nuevo: solo hay transferencia de cargas en la superficie del electrodo.</div>
+  </div>
+
+  <div class="q" data-correcta="2">
+    <p>3. ¿Cuál es la característica destacable de un supercapacitor en capacitancia, tensión y corriente?</p>
+    <button class="opt">Capacitancia baja, tensión alta, corriente constante</button>
+    <button class="opt">Capacitancia media, tensión media, sin picos de corriente</button>
+    <button class="opt">Capacitancia altísima, tensión de trabajo muy baja, picos de corriente enormes</button>
+    <div class="fb" data-for="ok">Bien. Esa combinación (mucha C, poca V, picos grandes) es la firma del supercapacitor frente a cualquier otra familia.</div>
+    <div class="fb" data-for="mal">Es capacitancia altísima con tensión de trabajo muy baja, y capacidad de entregar picos de corriente enormes en tiempos cortos.</div>
+  </div>
+</div>
+
+<div class="fuente">
+  <span class="rotulo">Fuente primaria recomendada</span>
+  Presentación de cátedra <em>Capacitores — Electroquímicos</em> (U4·04), Prof. Ing. Juan M. Dominici,
+  J.T.P. Ing. Fernanda J. Zapata, Tecnología Electrónica (098R), FIE. Contrastá especialmente las
+  páginas 9–16 (doble capa) y 19–23 (pseudocapacitor e híbrido) del PDF de la unidad.
+</div>
+
+<p class="profe">
+  <strong>¿Algo no cierra?</strong> Preguntámelo — soy tu profe en esta materia. Puedo repasar de nuevo la
+  diferencia entre IHP y OHP, comparar EDLC contra pseudocapacitor con otro ejemplo, o simular cómo te lo
+  preguntarían en el oral. Solo pedímelo.
+</p>
+
+<nav class="nav">
+  <a class="izq" href="0006-capacitores-electroliticos.html">← Anterior: Capacitores electrolíticos</a>
+  <a href="../reference/indice.html">Índice</a>
+  <a class="der" href="0008-bobinas-magnetismo.html">Siguiente: Bobinas y magnetismo →</a>
+</nav>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

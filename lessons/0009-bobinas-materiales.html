@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 · Materiales magnéticos y transformador — Tecnología Electrónica</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <p class="unidad">Unidad 5 · Lección 9 de 14</p>
+  <h1>Materiales magnéticos, pérdidas y el modelo del transformador</h1>
+</header>
+
+<p class="mision">Acá dejás de pensar la bobina como una fórmula y empezás a pensar el <strong>núcleo</strong>
+como un componente real, con pérdidas, con un material elegido a propósito y con un circuito equivalente
+que tenés que poder dibujar de memoria. Es la parte más "de laboratorio" de la unidad — la que conecta la
+teoría con el TP de transformador que hiciste en la mesa.</p>
+
+<div class="preguntas">
+  <span class="rotulo">Preguntas del final que cubre esta lección (sección 8)</span>
+  <ol>
+    <li>Pérdidas por inducción (Foucault / Eddy) y el método para reducirlas en transformadores (laminación).</li>
+    <li>¿Qué es el efecto Skin?</li>
+    <li>Nombrá al menos 4 materiales magnéticos diferentes.</li>
+    <li>Material más común para trabajar hasta frecuencias de audio, y por qué.</li>
+    <li>Ferrites: blandos vs. duros; dentro de los blandos, Mn-Zn vs. Ni-Zn.</li>
+    <li>TP de transformador: circuito equivalente y qué representa cada componente (sin fórmulas).</li>
+  </ol>
+</div>
+
+<h2>1 · Pérdidas por corrientes inducidas (Foucault / Eddy)</h2>
+
+<p>Todo núcleo de hierro sometido a un flujo variable tiene, dentro de su propia masa metálica, f.e.m.
+inducidas — es la misma ley de inducción que hace funcionar al transformador, pero acá es un
+<strong>efecto no deseado</strong>. Esas f.e.m. hacen circular corrientes parásitas dentro del núcleo,
+llamadas <strong>corrientes de Foucault</strong>, de <strong>Eddy</strong> o <strong>inducidas</strong>,
+que lo recalientan por efecto Joule <sup class="cita"><a href="#f1">[U5·22]</a></sup>. Esa energía disipada
+se suma a las pérdidas por histéresis (el área del lazo B-H que ya viste en la lección anterior). Cuanto
+más alta la frecuencia, mayor la f.e.m. inducida y mayores las pérdidas.</p>
+
+<div class="clave">
+  <span class="rotulo">La solución: laminar el núcleo</span>
+  Se reduce dividiendo el núcleo en <strong>láminas delgadas</strong> apiladas, separadas entre sí por una
+  fina capa de barniz aislante, y usando aleaciones de mayor resistividad. Cada lámina sólo puede sostener
+  un lazo de corriente inducida mucho más chico que el que tendría el bloque macizo completo — al partir el
+  camino de la corriente en muchos caminos cortos y aislados, la potencia disipada cae drásticamente
+  <sup class="cita"><a href="#f1">[U5·22]</a></sup>.
+</div>
+
+<figure>
+<svg viewBox="0 0 560 220" role="img" aria-label="Núcleo macizo con una gran corriente de Foucault vs núcleo laminado con corrientes pequeñas por lámina">
+  <text x="120" y="20" font-size="12" fill="#1c3f75" text-anchor="middle" font-weight="bold">Núcleo macizo</text>
+  <rect x="50" y="35" width="140" height="110" fill="#f2efe8" stroke="#1a1a1a" stroke-width="1.5"/>
+  <ellipse cx="120" cy="90" rx="55" ry="38" fill="none" stroke="#a12828" stroke-width="2.5"/>
+  <text x="120" y="95" font-size="10" fill="#a12828" text-anchor="middle">i Eddy grande</text>
+  <line x1="30" y1="90" x2="220" y2="90" stroke="#1c3f75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="225" y="94" font-size="10" fill="#1c3f75">Φ</text>
+
+  <text x="420" y="20" font-size="12" fill="#1c3f75" text-anchor="middle" font-weight="bold">Núcleo laminado</text>
+  <g stroke="#1a1a1a" stroke-width="1" fill="#f2efe8">
+    <rect x="350" y="35" width="16" height="110"/>
+    <rect x="368" y="35" width="16" height="110"/>
+    <rect x="386" y="35" width="16" height="110"/>
+    <rect x="404" y="35" width="16" height="110"/>
+    <rect x="422" y="35" width="16" height="110"/>
+    <rect x="440" y="35" width="16" height="110"/>
+    <rect x="458" y="35" width="16" height="110"/>
+    <rect x="476" y="35" width="16" height="110"/>
+  </g>
+  <g stroke="#a12828" stroke-width="1.3" fill="none">
+    <ellipse cx="358" cy="90" rx="6" ry="34"/>
+    <ellipse cx="376" cy="90" rx="6" ry="34"/>
+    <ellipse cx="394" cy="90" rx="6" ry="34"/>
+    <ellipse cx="412" cy="90" rx="6" ry="34"/>
+    <ellipse cx="430" cy="90" rx="6" ry="34"/>
+    <ellipse cx="448" cy="90" rx="6" ry="34"/>
+    <ellipse cx="466" cy="90" rx="6" ry="34"/>
+    <ellipse cx="484" cy="90" rx="6" ry="34"/>
+  </g>
+  <text x="420" y="180" font-size="10" fill="#a12828" text-anchor="middle">muchas i Eddy chicas, aisladas por barniz</text>
+  <line x1="330" y1="90" x2="500" y2="90" stroke="#1c3f75" stroke-width="1.5" opacity="0" />
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#1c3f75"/>
+    </marker>
+  </defs>
+</svg>
+<figcaption>Laminar el núcleo corta cada gran lazo de corriente de Eddy en muchos lazos chicos y aislados: la potencia disipada cae.</figcaption>
+</figure>
+
+<h2>2 · Efecto Skin</h2>
+
+<p>Al subir la frecuencia, la circulación de cargas dentro de un conductor <strong>se corre del centro
+hacia la periferia</strong>: la corriente deja de aprovechar toda la sección y se concentra en un anillo
+exterior cada vez más fino. Esto reduce el área efectiva de conducción, aumenta la resistencia efectiva del
+conductor (y baja el Q de circuitos resonantes), y además reduce el número de líneas de flujo que enlazan
+las espiras, bajando la inductancia <sup class="cita"><a href="#f1">[U5·58]</a></sup>.</p>
+
+<figure>
+<svg viewBox="0 0 420 280" role="img" aria-labelledby="titulo-skin descripcion-skin">
+  <title id="titulo-skin">Profundidad de penetración por efecto skin</title>
+  <desc id="descripcion-skin">Sección de un conductor circular con diámetro Dw y una corona periférica de espesor Ds que concentra la mayor densidad de corriente.</desc>
+  <defs>
+    <marker id="flecha-skin" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#3d3d3d"/>
+    </marker>
+  </defs>
+  <text x="210" y="22" font-size="14" fill="#1c3f75" text-anchor="middle" font-weight="bold">EFECTO SKIN — SECCIÓN DEL CONDUCTOR</text>
+  <circle cx="170" cy="140" r="96" fill="#f2efe8" stroke="#1a1a1a" stroke-width="2"/>
+  <circle cx="170" cy="140" r="96" fill="none" stroke="#a12828" stroke-width="24" opacity=".68"/>
+  <circle cx="170" cy="140" r="72" fill="#fdfcf9" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <g fill="#9c2f2f">
+    <circle cx="170" cy="54" r="3"/><circle cx="214" cy="66" r="3"/><circle cx="246" cy="100" r="3"/>
+    <circle cx="256" cy="140" r="3"/><circle cx="246" cy="180" r="3"/><circle cx="214" cy="214" r="3"/>
+    <circle cx="170" cy="226" r="3"/><circle cx="126" cy="214" r="3"/><circle cx="94" cy="180" r="3"/>
+    <circle cx="84" cy="140" r="3"/><circle cx="94" cy="100" r="3"/><circle cx="126" cy="66" r="3"/>
+  </g>
+  <g fill="#c8b9a8">
+    <circle cx="150" cy="120" r="2"/><circle cx="190" cy="128" r="2"/><circle cx="178" cy="164" r="2"/>
+  </g>
+  <text x="170" y="137" font-size="10.5" fill="#3d3d3d" text-anchor="middle">densidad de corriente</text>
+  <text x="170" y="152" font-size="10.5" fill="#3d3d3d" text-anchor="middle">menor, no necesariamente cero</text>
+
+  <line x1="74" y1="252" x2="266" y2="252" stroke="#1c3f75" stroke-width="1.5"/>
+  <line x1="74" y1="244" x2="74" y2="260" stroke="#1c3f75"/><line x1="266" y1="244" x2="266" y2="260" stroke="#1c3f75"/>
+  <text x="170" y="273" font-size="11" fill="#1c3f75" text-anchor="middle">D<tspan baseline-shift="sub" font-size="8">w</tspan> = diámetro del conductor</text>
+
+  <line x1="170" y1="44" x2="170" y2="68" stroke="#a12828" stroke-width="2"/>
+  <line x1="163" y1="44" x2="177" y2="44" stroke="#a12828"/><line x1="163" y1="68" x2="177" y2="68" stroke="#a12828"/>
+  <text x="326" y="52" font-size="10.5" fill="#a12828" font-weight="bold" text-anchor="middle">D<tspan baseline-shift="sub" font-size="8">s</tspan> = profundidad</text>
+  <text x="326" y="66" font-size="10.5" fill="#a12828" font-weight="bold" text-anchor="middle">de penetración</text>
+  <line x1="270" y1="70" x2="180" y2="57" stroke="#3d3d3d" marker-end="url(#flecha-skin)"/>
+  <text x="330" y="128" font-size="11" fill="#3d3d3d" text-anchor="middle">corona efectiva</text>
+  <text x="330" y="143" font-size="11" fill="#3d3d3d" text-anchor="middle">de conducción</text>
+  <line x1="300" y1="150" x2="254" y2="167" stroke="#3d3d3d" marker-end="url(#flecha-skin)"/>
+</svg>
+<figcaption>D<sub>s</sub> es una longitud —la profundidad de penetración—, no un área. La zona efectiva es la corona exterior de espesor D<sub>s</sub>; la densidad cae hacia el centro.</figcaption>
+</figure>
+
+<div class="clave">
+  <span class="rotulo">Por qué pasa y qué lo agrava</span>
+  La profundidad de penetración D<sub>s</sub> depende de la resistividad del conductor, de su
+  permeabilidad relativa y de la frecuencia: cuanto mayor la frecuencia (o mayor la permeabilidad, como en
+  el hierro), más fina la capa conductora efectiva <sup class="cita"><a href="#f1">[U5·58–59]</a></sup>.
+  No hace falta memorizar la fórmula — sí entender la tendencia: <strong>más f → menos sección útil → más R
+  efectiva</strong>.
+</div>
+
+<h2>3 · Materiales magnéticos: el panorama</h2>
+
+<p>El elemento principal al desarrollar un componente magnético es el material del núcleo. Existen, entre
+otros <sup class="cita"><a href="#f1">[U5·32]</a></sup>:</p>
+
+<ol>
+  <li><strong>Acero al silicio</strong> — chapa magnética clásica de transformadores de red.</li>
+  <li><strong>Aleación Níquel-Hierro (Permalloy)</strong> — muy alta permeabilidad.</li>
+  <li><strong>Aleación Hierro-Cobalto (Permendur)</strong> — la mayor inducción de saturación.</li>
+  <li><strong>Aleaciones metálicas amorfas</strong> — "vidrios metálicos", no cristalinos, bajas pérdidas.</li>
+  <li><strong>Ferrites</strong> — cerámicas aglutinadas con óxidos ferrosos, para alta frecuencia.</li>
+  <li><strong>Tierras raras</strong> (ej. Nd-Fe-B) — para imanes permanentes extremadamente potentes.</li>
+</ol>
+
+<p>Se comparan por su saturación, permeabilidad, resistividad, remanencia, coercitividad y temperatura de
+Curie (la temperatura a la que el material pierde sus propiedades magnéticas).</p>
+
+<h2>4 · El acero al silicio: el material de audio y de red</h2>
+
+<p>El <strong>acero al silicio</strong> es el material típico para transformadores e inductores que trabajan
+a frecuencia de red (100-120 Hz) y, en general, no mayores que las de audio. Tiene muy alta inducción de
+saturación y buena permeabilidad a niveles altos de flujo <sup class="cita"><a href="#f1">[U5·33]</a></sup>.</p>
+
+<div class="memorizar">
+  <span class="rotulo">La razón, para el oral</span>
+  No se usa a frecuencias mayores porque su <strong>resistividad no es suficientemente alta</strong>: a
+  mayor frecuencia, mayores serían las pérdidas por corrientes inducidas (Eddy) que viste en la sección 1.
+  Es un compromiso: excelente magnéticamente, pero conductor — y ser conductor es exactamente lo que lo
+  perjudica cuando sube la frecuencia <sup class="cita"><a href="#f1">[U5·33]</a></sup>.
+</div>
+
+<h2>5 · Ferrites blandos y duros: qué son y dónde se usan</h2>
+
+<p>Los <strong>ferrites</strong> son cerámicas (no metales) aglutinadas con óxidos ferrosos. Al no ser
+conductores metálicos, tienen resistividad altísima. Cuando se emplean como <strong>núcleos</strong>,
+permiten trabajar a alta frecuencia con pérdidas por corrientes de Foucault mucho menores que las de un
+núcleo metálico. No significa que esas pérdidas desaparezcan ni que todos los ferrites se usen
+exclusivamente en alta frecuencia: los ferrites duros, por ejemplo, se emplean como imanes permanentes
+<sup class="cita"><a href="#f1">[U5·17–18, 41]</a></sup>.</p>
+
+<table>
+  <thead><tr><th>Clasificación principal</th><th>Curva B-H</th><th>Propiedad decisiva</th><th>Aplicación</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>Ferrite blando</strong><br><em>soft ferrite</em></td>
+      <td>Angosta</td>
+      <td>Baja coercitividad: cambia de magnetización con facilidad y pierde poca energía por ciclo.</td>
+      <td>Núcleos de inductores, transformadores de fuentes conmutadas, choques y filtros EMI.</td>
+    </tr>
+    <tr>
+      <td><strong>Ferrite duro</strong><br><em>hard ferrite</em></td>
+      <td>Ancha</td>
+      <td>Alta coercitividad y remanencia: conserva la magnetización y cuesta desmagnetizarlo.</td>
+      <td>Imanes permanentes de parlantes, motores y cierres magnéticos.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="memorizar">
+  <span class="rotulo">La respuesta corta para el oral</span>
+  <strong>Blando → núcleo con campo alterno.</strong>
+  <strong>Duro → imán permanente.</strong>
+  La diferencia sale directamente del ancho del lazo B-H: baja o alta coercitividad.
+</div>
+
+<h3>Dentro de los ferrites blandos: Mn-Zn vs. Ni-Zn</h3>
+
+<p>La presentación después clasifica los <strong>ferrites blandos usados como núcleos</strong> según su
+composición. Esta segunda clasificación no reemplaza a blando/duro: está un nivel por debajo
+<sup class="cita"><a href="#f1">[U5·41]</a></sup>.</p>
+
+<table>
+  <thead><tr><th>Ferrite blando</th><th>Resistividad</th><th>Rango de frecuencia típico</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Manganeso-Zinc (Mn-Zn)</strong></td><td>Más baja</td><td>Hasta ~2 MHz — el más común y con mayor variedad de aplicaciones.</td></tr>
+    <tr><td><strong>Níquel-Zinc (Ni-Zn)</strong></td><td>Órdenes de magnitud mayor</td><td>Desde 1-2 MHz hasta varios cientos de MHz.</td></tr>
+  </tbody>
+</table>
+
+<p>Regla práctica: Mn-Zn domina en fuentes conmutadas y filtros de frecuencia baja/media; Ni-Zn entra cuando
+la frecuencia sube hacia RF, porque su resistividad mucho mayor mantiene reducidas las pérdidas por Eddy
+allí donde Mn-Zn ya no alcanza <sup class="cita"><a href="#f1">[U5·41]</a></sup>.</p>
+
+<h2>6 · TP de Transformador: el circuito equivalente</h2>
+
+<p>El TP de laboratorio parte del modelo de un transformador real (toroidal, 12,8 V / 220 V, 400 VA).
+Para el alcance de Informática, lo que hay que poder dibujar y explicar, sin fórmulas, es el circuito
+equivalente completo <sup class="cita"><a href="#f2">[U5·TP·1–2]</a></sup>:</p>
+
+<figure>
+<svg viewBox="0 0 760 330" role="img" aria-labelledby="titulo-trafo descripcion-trafo">
+  <title id="titulo-trafo">Esquema eléctrico del modelo de transformador</title>
+  <desc id="descripcion-trafo">R1 y L1 en serie; Rp, Lm y la fuente de corriente dependiente en paralelo entre p y m; fuente de tensión dependiente seguida por L2 y R2.</desc>
+  <defs>
+    <marker id="flecha-trafo" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <text x="380" y="22" font-size="14" fill="#1c3f75" text-anchor="middle" font-weight="bold">MODELO COMPLETO DEL TRANSFORMADOR REAL</text>
+  <text x="520" y="48" font-size="11" fill="#3d3d3d" text-anchor="middle">n = N<tspan baseline-shift="sub" font-size="8">1</tspan> / N<tspan baseline-shift="sub" font-size="8">2</tspan></text>
+
+  <!-- conductores superior e inferior -->
+  <line x1="30" y1="115" x2="76" y2="115" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="30" y1="265" x2="730" y2="265" stroke="#1a1a1a" stroke-width="2"/>
+  <circle cx="30" cy="115" r="3" fill="#fdfcf9" stroke="#1a1a1a"/><circle cx="30" cy="265" r="3" fill="#fdfcf9" stroke="#1a1a1a"/>
+  <circle cx="730" cy="115" r="3" fill="#fdfcf9" stroke="#1a1a1a"/><circle cx="730" cy="265" r="3" fill="#fdfcf9" stroke="#1a1a1a"/>
+
+  <!-- R1 -->
+  <path d="M76 115 h10 l8 -12 l14 24 l14 -24 l14 24 l14 -24 l8 12 h10"
+        fill="none" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="122" y="94" font-size="11" text-anchor="middle">R1</text>
+  <!-- L1 -->
+  <line x1="168" y1="115" x2="178" y2="115" stroke="#1a1a1a" stroke-width="2"/>
+  <path d="M178 115 a12 12 0 0 1 24 0 a12 12 0 0 1 24 0 a12 12 0 0 1 24 0"
+        fill="none" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="250" y1="115" x2="288" y2="115" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="214" y="94" font-size="11" text-anchor="middle">L1</text>
+  <line x1="62" y1="82" x2="150" y2="82" stroke="#1a1a1a" marker-end="url(#flecha-trafo)"/>
+  <text x="106" y="72" font-size="10" text-anchor="middle">I1</text>
+
+  <!-- nodo p y rama Rp -->
+  <circle cx="288" cy="115" r="4" fill="#1a1a1a"/><text x="278" y="105" font-size="10">p</text>
+  <circle cx="288" cy="265" r="4" fill="#1a1a1a"/><text x="278" y="282" font-size="10">m</text>
+  <line x1="288" y1="115" x2="288" y2="145" stroke="#1a1a1a" stroke-width="2"/>
+  <path d="M288 145 v8 l-12 8 l24 14 l-24 14 l24 14 l-24 14 l12 8 v10"
+        fill="none" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="288" y1="235" x2="288" y2="265" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="270" y="194" font-size="11" text-anchor="end">Rp</text>
+  <line x1="265" y1="146" x2="265" y2="180" stroke="#a12828" marker-end="url(#flecha-trafo)"/>
+  <text x="251" y="166" font-size="9.5" fill="#a12828" text-anchor="end">I<tspan baseline-shift="sub" font-size="7">p</tspan></text>
+
+  <!-- rama Lm, realmente en paralelo con Rp -->
+  <line x1="350" y1="115" x2="350" y2="145" stroke="#1a1a1a" stroke-width="2"/>
+  <path d="M350 145 a12 12 0 0 1 0 24 a12 12 0 0 1 0 24 a12 12 0 0 1 0 24 a12 12 0 0 1 0 24"
+        fill="none" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="350" y1="241" x2="350" y2="265" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="370" y="194" font-size="11">Lm</text>
+  <line x1="328" y1="146" x2="328" y2="180" stroke="#1c3f75" marker-end="url(#flecha-trafo)"/>
+  <text x="316" y="166" font-size="9.5" fill="#1c3f75" text-anchor="end">I<tspan baseline-shift="sub" font-size="7">m</tspan></text>
+
+  <!-- fuente de corriente dependiente -->
+  <line x1="288" y1="115" x2="424" y2="115" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="424" y1="115" x2="424" y2="158" stroke="#1a1a1a" stroke-width="2"/>
+  <circle cx="424" cy="190" r="32" fill="#fdfcf9" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="424" y1="172" x2="424" y2="207" stroke="#1a1a1a" marker-end="url(#flecha-trafo)"/>
+  <line x1="424" y1="222" x2="424" y2="265" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="424" y="150" font-size="10" text-anchor="middle">i = I2/n</text>
+  <text x="355" y="105" font-size="10" fill="#1c3f75">u3</text>
+
+  <!-- fuente de tensión dependiente -->
+  <line x1="500" y1="265" x2="500" y2="222" stroke="#1a1a1a" stroke-width="2"/>
+  <circle cx="500" cy="190" r="32" fill="#fdfcf9" stroke="#1a1a1a" stroke-width="2"/>
+  <path d="M480 190 q10 -13 20 0 q10 13 20 0" fill="none" stroke="#1c3f75" stroke-width="1.8"/>
+  <line x1="500" y1="158" x2="500" y2="115" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="500" y="150" font-size="10" text-anchor="middle">e = u3/n</text>
+
+  <!-- L2 y R2 -->
+  <line x1="500" y1="115" x2="528" y2="115" stroke="#1a1a1a" stroke-width="2"/>
+  <path d="M528 115 a12 12 0 0 1 24 0 a12 12 0 0 1 24 0 a12 12 0 0 1 24 0"
+        fill="none" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="564" y="94" font-size="11" text-anchor="middle">L2</text>
+  <line x1="600" y1="115" x2="610" y2="115" stroke="#1a1a1a" stroke-width="2"/>
+  <path d="M610 115 h8 l8 -12 l14 24 l14 -24 l14 24 l14 -24 l8 12 h10"
+        fill="none" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="654" y="94" font-size="11" text-anchor="middle">R2</text>
+  <line x1="700" y1="115" x2="730" y2="115" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="615" y1="82" x2="703" y2="82" stroke="#1a1a1a" marker-end="url(#flecha-trafo)"/>
+  <text x="659" y="72" font-size="10" text-anchor="middle">I2</text>
+
+  <line x1="30" y1="115" x2="30" y2="265" stroke="#9a9a9a" stroke-dasharray="4 4"/>
+  <line x1="730" y1="115" x2="730" y2="265" stroke="#9a9a9a" stroke-dasharray="4 4"/>
+  <text x="15" y="194" font-size="11" fill="#3d3d3d" text-anchor="middle">V1</text>
+  <text x="745" y="194" font-size="11" fill="#3d3d3d" text-anchor="middle">V2</text>
+</svg>
+<figcaption>Circuito equivalente completo: primario (R1, L1) — rama de magnetización (Rp ‖ Lm) — transformador ideal n:1 (fuentes dependientes i, e) — secundario (L2, R2).</figcaption>
+</figure>
+
+<div class="clave">
+  <span class="rotulo">Qué representa cada componente</span>
+  <ul>
+    <li><strong>R1, R2</strong> — resistencia óhmica del cobre de cada bobinado (pérdidas por calentamiento, medibles directo con miliohmímetro).</li>
+    <li><strong>L1, L2</strong> — inductancias de <em>dispersión</em>: el flujo de cada bobinado que no llega a enlazar al otro (no es "flujo útil").</li>
+    <li><strong>Rp</strong> — resistencia de pérdidas en el hierro: histéresis + Foucault, todo lo que viste en las secciones 1 y en la lección anterior, modelado como un resistor.</li>
+    <li><strong>Lm</strong> — inductancia de magnetización: la que realmente establece el campo en el núcleo (la corriente que "hace el trabajo" magnético).</li>
+    <li><strong>n = N1/N2</strong> — relación de transformación ideal, materializada como una fuente de tensión dependiente e=u3/n y una fuente de corriente dependiente i=I2/n, que acoplan primario y secundario sin pérdidas.</li>
+  </ul>
+  La corriente de entrada I1 se reparte en tres: la de pérdidas (por Rp), la de magnetización (por Lm) y la
+  que efectivamente pasa al secundario para alimentar la carga <sup class="cita"><a href="#f2">[U5·TP·2]</a></sup>.
+</div>
+
+<h2>Autoevaluación</h2>
+<div class="quiz">
+  <h3>Recuperá de memoria (sin volver a leer)</h3>
+
+  <div class="q" data-correcta="1">
+    <p>1. ¿Cómo se reducen las pérdidas por corrientes de Foucault en un transformador?</p>
+    <button class="opt">Aumentando la sección total del núcleo macizo</button>
+    <button class="opt">Laminando el núcleo en chapas aisladas entre sí</button>
+    <button class="opt">Bajando la tensión aplicada al primario</button>
+    <div class="fb" data-for="ok">Exacto. Cada lámina aislada por barniz sólo sostiene un lazo de corriente inducida chico.</div>
+    <div class="fb" data-for="mal">Es la laminación: dividir el núcleo en chapas finas separadas por barniz aislante corta los grandes lazos de corriente de Eddy.</div>
+  </div>
+
+  <div class="q" data-correcta="2">
+    <p>2. ¿Por qué el acero al silicio no se usa a frecuencias mayores que las de audio?</p>
+    <button class="opt">Porque pierde su permeabilidad por encima de esas frecuencias</button>
+    <button class="opt">Porque se satura antes que otros materiales</button>
+    <button class="opt">Porque su resistividad no alcanza y crecerían las pérdidas por Eddy</button>
+    <div class="fb" data-for="ok">Bien. Es buen conductor comparado con un ferrite, y eso lo perjudica cuando sube la frecuencia.</div>
+    <div class="fb" data-for="mal">Es la resistividad: al ser relativamente baja, a alta frecuencia las pérdidas por corrientes inducidas se volverían inaceptables.</div>
+  </div>
+
+  <div class="q" data-correcta="0">
+    <p>3. ¿Cuál es la diferencia de aplicación entre un ferrite blando y uno duro?</p>
+    <button class="opt">Blando: núcleo alterno; duro: imán permanente</button>
+    <button class="opt">Blando: imán permanente; duro: núcleo alterno</button>
+    <button class="opt">Blando: alta coercitividad; duro: baja coercitividad</button>
+    <div class="fb" data-for="ok">Correcto. El blando se remagnetiza con pocas pérdidas y sirve como núcleo; el duro conserva la magnetización y sirve como imán.</div>
+    <div class="fb" data-for="mal">Es al revés: el ferrite blando tiene lazo angosto y se usa como núcleo; el duro tiene lazo ancho y se usa como imán permanente.</div>
+  </div>
+
+  <div class="q" data-correcta="0">
+    <p>4. En el circuito equivalente del transformador, ¿qué representa la rama Rp ‖ Lm?</p>
+    <button class="opt">Pérdidas en el hierro (Rp) y la inductancia que magnetiza el núcleo (Lm)</button>
+    <button class="opt">La resistencia y la dispersión del bobinado secundario</button>
+    <button class="opt">La relación de transformación ideal entre primario y secundario</button>
+    <div class="fb" data-for="ok">Correcto. Rp modela histéresis+Eddy, Lm es la inductancia que efectivamente crea el campo en el núcleo.</div>
+    <div class="fb" data-for="mal">Esa rama es Rp (pérdidas en el hierro) en paralelo con Lm (magnetización). R2/L2 son del secundario; n es la relación ideal.</div>
+  </div>
+</div>
+
+<div class="fuente">
+  <span class="rotulo">Fuente primaria recomendada</span>
+  Presentación de cátedra <em>U5 - Bobinas</em> (Prof. Ing. J. M. Dominici, J.T.P. Ing. F. J. Zapata),
+  páginas 17-18, 22 y 32-45 para histéresis, pérdidas y materiales magnéticos. Para el circuito equivalente, la guía
+  <em>TP de Transformadores</em>, páginas 1-2 (modelo).
+</div>
+
+<p class="profe">
+  <strong>¿Algo no cierra?</strong> Preguntámelo — soy tu profe en esta materia. Puedo repasar de nuevo por
+  qué el ferrite gana en alta frecuencia, tomarte de memoria el circuito equivalente componente por
+  componente, o simular cómo te lo preguntarían en el oral. Solo pedímelo.
+</p>
+
+<nav class="nav">
+  <a class="izq" href="0008-bobinas-magnetismo.html">← Anterior: Curva B-H e histéresis</a>
+  <a class="der" href="0010-proteccion-transitorios.html">Siguiente: Protección de transitorios →</a>
+</nav>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

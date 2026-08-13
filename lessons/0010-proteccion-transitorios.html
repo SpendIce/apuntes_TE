@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 · Protección contra transitorios — Tecnología Electrónica</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <p class="unidad">Unidad 6 · Lección 10 de 14</p>
+  <h1>Protección contra transitorios: MOV, GDT, TVS y PPTC</h1>
+</header>
+
+<p class="mision">Cuatro componentes, cuatro formas distintas de "morir" ante un pico de tensión o corriente.
+La pregunta del final no busca que dibujes la onda normalizada — busca que sepas <strong>cómo actúa cada
+protector, dónde se cablea y qué le pasa con el uso</strong>. Eso es lo que un informático que arma o repara
+un equipo necesita saber para no reventarlo.</p>
+
+<div class="preguntas">
+  <span class="rotulo">Preguntas del final que cubre esta lección (sección 9)</span>
+  <ol>
+    <li>Varistor (MOV): cómo funciona, para qué se emplea, dónde se conecta en su uso más común y cómo
+    evoluciona su confiabilidad con el tiempo.</li>
+    <li>Descargador gaseoso: ídem.</li>
+    <li>Supresor de Voltaje Transitorio (TVS): ídem.</li>
+    <li>Fusible Rearmable (Polyswitch / PPTC): ídem.</li>
+    <li>¿Qué es el tiempo de recuperación de un Fusible Rearmable?</li>
+    <li>Ordená de mayor a menor según su <strong>velocidad de accionamiento</strong>: Varistor (MOV),
+    Descargador Gaseoso y Supresor de Voltaje Transitorio (TVS).</li>
+  </ol>
+</div>
+
+<h2>1 · Por qué conviven cuatro protecciones distintas</h2>
+
+<p>Un transitorio puede entrar por la alimentación (motores, red eléctrica) o por una línea de señal
+(rayo cayendo cerca de un cable telefónico). No es la misma amenaza, y ningún protector sirve para todo:
+por eso en la práctica se <strong>combinan</strong> varios, cada uno atacando la parte del problema para la
+que es bueno <sup class="cita"><a href="#f1">[U6·2]</a></sup>. Nada más de la onda normalizada — vamos directo
+a los cuatro componentes.</p>
+
+<h2>2 · Varistor (MOV): el guardián barato que se va gastando</h2>
+
+<p><strong>Cómo funciona:</strong> en la mayoría de los casos es de óxido de zinc (ZnO). En régimen normal
+se comporta como una resistencia altísima (fuga ≈0); al superar un umbral de tensión, su resistencia cae
+drásticamente en menos de 25 ns y deriva la corriente <sup class="cita"><a href="#f1">[U6·7]</a></sup>.
+La curva V-I es simétrica en ambos cuadrantes: casi nada de corriente hasta el umbral, después conducción
+fuerte y abrupta <sup class="cita"><a href="#f1">[U6·9]</a></sup>.</p>
+
+<p><strong>Para qué se emplea:</strong> sobretensiones de red y picos de maniobra de motores en 220 Vac.
+<strong>No</strong> absorbe la energía de un rayo — para eso se coordina con un descargador gaseoso
+<sup class="cita"><a href="#f1">[U6·15]</a></sup>.</p>
+
+<p><strong>Dónde se conecta (uso más común):</strong> en <strong>paralelo</strong> con la carga, a la entrada
+de 220 Vac. El esquema típico usa <strong>tres</strong> MOV: línea-neutro, línea-tierra y neutro-tierra,
+cubriendo modo diferencial y ambos modos comunes <sup class="cita"><a href="#f1">[U6·8]</a></sup>.</p>
+
+<p><strong>Evolución de la confiabilidad:</strong> cada pulso lo degrada. Con el uso baja su vida útil, la
+cantidad de picos que puede soportar y, ojo, también <strong>baja el umbral de disparo</strong>. Se lo
+considera totalmente degradado cuando ese umbral cambió un 10 %. Sobredimensionarlo o poner varios en
+paralelo reduce la probabilidad de falla <sup class="cita"><a href="#f1">[U6·14]</a></sup>.</p>
+
+<div class="clave">
+  <span class="rotulo">Para el oral</span>
+  El MOV no "se rompe" de golpe como un fusible: se va <em>degradando</em> pulso a pulso. Requiere fusible
+  de protección propio porque, al final de su vida, puede quedar con una fuga permanente
+  <sup class="cita"><a href="#f1">[U6·24]</a></sup>.
+</div>
+
+<h2>3 · Descargador gaseoso (GDT): la bala de alta energía</h2>
+
+<p><strong>Cómo funciona:</strong> dos electrodos separados dentro de un gas ionizable. Cuando el campo, la
+distancia y la presión alcanzan el umbral, el gas se ioniza y conduce el pulso a tierra. La tensión sube
+durante el evento hasta "cebar" el gas y ahí cae de golpe a la tensión de arco, mucho menor (en un ejemplo:
+rampa hasta ≈520 V, cae a ≈130–160 V) <sup class="cita"><a href="#f1">[U6·16-17]</a></sup>.</p>
+
+<p><strong>Para qué se emplea:</strong> eventos de mucha energía — rayos en líneas telefónicas o de datos, y
+también fallas de red con interruptores de gran energía. No es para transitorios repetitivos rápidos
+<sup class="cita"><a href="#f1">[U6·16, 19]</a></sup>.</p>
+
+<p><strong>Dónde se conecta (uso más común):</strong> en <strong>paralelo</strong>, entre el conductor y
+tierra, en la etapa de entrada junto con fusibles/inductores en serie, capacitores y varistores — el MOV
+recorta rápido y el GDT deriva la energía grande que el MOV no aguanta
+<sup class="cita"><a href="#f1">[U6·15]</a></sup>.</p>
+
+<p><strong>Evolución de la confiabilidad:</strong> tiene vida <strong>finita y declarada en cantidad de
+descargas</strong> según su severidad: por ejemplo, apenas 2 operaciones a 8/20 µs-1 kA, pero 50 a
+10/1000 µs-1 kV/100 A. Al agotarse puede llegar a <strong>cortocircuitar la línea</strong>
+<sup class="cita"><a href="#f1">[U6·20, 24]</a></sup>.</p>
+
+<h2>4 · TVS: el más rápido, el que menos se gasta</h2>
+
+<p><strong>Cómo funciona:</strong> es un diodo que trabaja en avalancha inversa: sobre cierto voltaje entra
+en ruptura, deriva corriente y fija ("clampea") la tensión. Puede ser unidireccional (una unión, con ánodo y
+cátodo definidos) o bidireccional (dos uniones enfrentadas cátodo-cátodo, protege ambas polaridades)
+<sup class="cita"><a href="#f1">[U6·21-23]</a></sup>.</p>
+
+<p><strong>Para qué se emplea:</strong> protección rápida y de menor energía que el MOV/GDT, típica en
+entradas de señal y de alimentación de electrónica donde importa la velocidad de respuesta
+<sup class="cita"><a href="#f1">[U6·22, 24]</a></sup>.</p>
+
+<p><strong>Dónde se conecta (uso más común):</strong> en <strong>paralelo</strong> con la carga, igual que el
+MOV — clampea la tensión entre los mismos dos nodos que protege.</p>
+
+<p><strong>Evolución de la confiabilidad:</strong> si trabaja dentro de su especificación (sin superar
+potencia pico ni temperatura de juntura), tiene <strong>vida larga</strong>, muy superior a la del MOV o el
+GDT <sup class="cita"><a href="#f1">[U6·22]</a></sup>.</p>
+
+<h2>5 · Fusible Rearmable (Polyswitch / PPTC)</h2>
+
+<p><strong>Cómo funciona:</strong> es un polímero no conductor con partículas de carbón mezcladas. Frío
+(cristalino), las partículas se tocan entre sí y la resistencia es de mΩ. Al calentarse por sobrecorriente,
+el polímero se dilata y pasa a estado amorfo: separa las partículas y la resistencia sube bruscamente,
+limitando la corriente. Al enfriarse (retirando la energía), vuelve a bajar
+<sup class="cita"><a href="#f1">[U6·31]</a></sup>. Se lo conoce comercialmente como Polyswitch, PolyTron,
+Polyfuse o PPTC (polymeric positive temperature coefficient), entre otros
+<sup class="cita"><a href="#f1">[U6·33]</a></sup>.</p>
+
+<p><strong>Para qué se emplea:</strong> protección contra <strong>sobrecorriente</strong> (no contra picos de
+tensión transitorios como los anteriores). Aplicación típica: sobreconsumo en puertos USB o cargadores
+<sup class="cita"><a href="#f1">[U6·48]</a></sup>.</p>
+
+<p><strong>Dónde se conecta (uso más común):</strong> a diferencia de los tres anteriores, va <strong>en
+serie</strong> con la carga, como cualquier fusible: fuente → PPTC (Rs) → carga (RL)
+<sup class="cita"><a href="#f1">[U6·34]</a></sup>.</p>
+
+<p><strong>Evolución de la confiabilidad:</strong> tiene histéresis térmica — después de disparar, la
+resistencia puede tardar de horas a años en acercarse a su valor inicial, y <strong>no vuelve exactamente
+igual</strong> (el fabricante da un R1MAX como tope). No es acumulativo, pero la ubicación física importa: el
+calor de componentes vecinos también puede dispararlo <sup class="cita"><a href="#f1">[U6·35, 39]</a></sup>.</p>
+
+<h2>6 · Tiempo de recuperación del Fusible Rearmable</h2>
+
+<div class="clave">
+  <span class="rotulo">Definición que hay que poder decir en el oral</span>
+  Es el tiempo que tarda la resistencia del PPTC en <strong>bajar desde el estado disparado</strong>
+  (alta R, del orden de cientos/miles de Ω) <strong>hasta acercarse otra vez al valor de baja resistencia</strong>,
+  una vez que se retiró la corriente/tensión que lo hizo disparar. No es instantáneo: depende de la potencia
+  disipada, la temperatura ambiente y el cobre de la placa (más disipación = recupera más rápido)
+  <sup class="cita"><a href="#f1">[U6·39-41]</a></sup>.
+</div>
+
+<h2>7 · Ranking de velocidad — <em>esto se memoriza</em></h2>
+
+<div class="memorizar">
+  <span class="rotulo">De más rápido a más lento</span>
+  <div class="formula">TVS (≈50 ps) &nbsp;&gt;&nbsp; MOV (10–20 ns) &nbsp;&gt;&nbsp; Descargador gaseoso (&gt;1 µs)</div>
+</div>
+
+<p>El TVS gana porque la avalancha del diodo es un fenómeno casi intrínseco al semiconductor; el MOV depende
+de un salto de conducción cerámico, un orden de magnitud más lento; y el GDT necesita ionizar un gas, que es
+el mecanismo más lento de los tres <sup class="cita"><a href="#f1">[U6·22, 24]</a></sup>.</p>
+
+<figure>
+<svg viewBox="0 0 800 310" role="img" aria-labelledby="titulo-protecciones descripcion-protecciones">
+  <title id="titulo-protecciones">Conexión de protectores de tensión y de un PPTC</title>
+  <desc id="descripcion-protecciones">Los protectores MOV, TVS o descargador se conectan en paralelo; el fusible rearmable PPTC se conecta en serie con la carga.</desc>
+  <line x1="400" y1="20" x2="400" y2="290" stroke="#d8d3c7" stroke-dasharray="5 4"/>
+  <text x="200" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#1c3f75">PROTECCIÓN DE TENSIÓN — PARALELO</text>
+  <text x="600" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#1c3f75">PPTC — SERIE CON LA CARGA</text>
+
+  <line x1="45" y1="75" x2="360" y2="75" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="45" y1="175" x2="360" y2="175" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="45" y1="260" x2="360" y2="260" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="30" y="79" font-size="11">L</text><text x="30" y="179" font-size="11">N</text><text x="14" y="264" font-size="11">PE</text>
+  <g stroke="#a12828" stroke-width="1.7" fill="#fbf3d8">
+    <line x1="115" y1="75" x2="115" y2="100"/><rect x="90" y="100" width="50" height="50" rx="20"/>
+    <line x1="115" y1="150" x2="115" y2="175"/>
+    <line x1="220" y1="75" x2="220" y2="100"/><rect x="195" y="100" width="50" height="50" rx="20"/>
+    <line x1="220" y1="150" x2="220" y2="260"/>
+    <line x1="315" y1="175" x2="315" y2="200"/><rect x="290" y="200" width="50" height="38" rx="8"/>
+    <line x1="315" y1="238" x2="315" y2="260"/>
+  </g>
+  <text x="115" y="130" text-anchor="middle" font-size="11">MOV/TVS</text>
+  <text x="220" y="130" text-anchor="middle" font-size="11">MOV</text>
+  <text x="315" y="224" text-anchor="middle" font-size="11">GDT</text>
+  <text x="200" y="287" text-anchor="middle" font-size="10.5" fill="#a12828">clampean o derivan el transitorio sin abrir la línea</text>
+
+  <circle cx="455" cy="175" r="36" fill="#fdfcf9" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="455" y="181" text-anchor="middle" font-size="17">V</text>
+  <line x1="455" y1="139" x2="455" y2="82" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="455" y1="82" x2="520" y2="82" stroke="#1a1a1a" stroke-width="2"/>
+  <path d="M520 82 h10 l9 -13 l14 26 l14 -26 l14 26 l14 -26 l9 13 h10"
+        fill="none" stroke="#a12828" stroke-width="2.2"/>
+  <line x1="604" y1="82" x2="690" y2="82" stroke="#1a1a1a" stroke-width="2"/>
+  <path d="M690 82 v18 l-12 9 l24 15 l-24 15 l24 15 l-12 9 v22"
+        fill="none" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="690" y1="185" x2="690" y2="230" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="690" y1="230" x2="455" y2="230" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="455" y1="230" x2="455" y2="211" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="567" y="58" text-anchor="middle" font-size="11" fill="#a12828">R<tspan baseline-shift="sub" font-size="8">S</tspan> = PPTC</text>
+  <text x="716" y="139" font-size="11">R<tspan baseline-shift="sub" font-size="8">L</tspan></text>
+  <line x1="480" y1="52" x2="535" y2="52" stroke="#1a1a1a" stroke-width="1.5"/>
+  <path d="M526 47 L536 52 L526 57 Z" fill="#1a1a1a"/>
+  <text x="505" y="44" font-size="10">I</text>
+  <text x="600" y="276" text-anchor="middle" font-size="10.5" fill="#1c3f75">al dispararse aumenta R y limita la corriente de toda la carga</text>
+</svg>
+<figcaption>La diferencia de conexión es estructural: los protectores de sobretensión se derivan entre líneas o hacia PE; el PPTC debe quedar atravesado por toda la corriente de carga.</figcaption>
+</figure>
+
+<h2>8 · Tabla comparativa</h2>
+
+<table>
+  <thead><tr><th>Dispositivo</th><th>Cómo funciona</th><th>Dónde se conecta</th><th>Velocidad</th><th>Evolución de confiabilidad</th></tr></thead>
+  <tbody>
+    <tr><td><strong>MOV</strong></td><td>ZnO, R alta baja bruscamente sobre umbral</td><td>Paralelo (L-N, L-GND, N-GND)</td><td>10–20 ns</td><td>Se degrada por pulso; baja el umbral hasta ~10 %</td></tr>
+    <tr><td><strong>GDT</strong></td><td>Ionización de gas entre dos electrodos</td><td>Paralelo, hacia tierra</td><td>&gt;1 µs</td><td>Vida limitada en nº de descargas; puede cortocircuitar</td></tr>
+    <tr><td><strong>TVS</strong></td><td>Diodo en avalancha inversa</td><td>Paralelo, uni o bidireccional</td><td>≈50 ps</td><td>Vida larga si opera dentro de especificación</td></tr>
+    <tr><td><strong>PPTC</strong></td><td>Polímero con carbón, dilata y separa partículas con el calor</td><td><strong>Serie</strong> con la carga</td><td>ms–s (térmico, no es "rápido")</td><td>Histéresis térmica; no vuelve exacto al valor inicial</td></tr>
+  </tbody>
+</table>
+
+<h2>Autoevaluación</h2>
+<div class="quiz">
+  <h3>Recuperá de memoria (sin volver a leer)</h3>
+
+  <div class="q" data-correcta="1">
+    <p>1. Ordenando de mayor a menor velocidad de accionamiento, ¿cuál es el orden correcto?</p>
+    <button class="opt">MOV &gt; GDT &gt; TVS</button>
+    <button class="opt">TVS &gt; MOV &gt; GDT</button>
+    <button class="opt">GDT &gt; TVS &gt; MOV</button>
+    <div class="fb" data-for="ok">Exacto. TVS (≈50 ps) es el más rápido, después el MOV (10–20 ns) y por último el GDT (&gt;1 µs).</div>
+    <div class="fb" data-for="mal">Es TVS &gt; MOV &gt; GDT. El TVS clampea casi instantáneo por avalancha; el GDT es el más lento porque necesita ionizar gas.</div>
+  </div>
+
+  <div class="q" data-correcta="2">
+    <p>2. El Fusible Rearmable (PPTC), a diferencia del MOV y el TVS, ¿cómo se conecta respecto de la carga?</p>
+    <button class="opt">Se conecta en paralelo, igual que el MOV</button>
+    <button class="opt">Se conecta hacia tierra, igual que el GDT</button>
+    <button class="opt">Se conecta en serie con la carga</button>
+    <div class="fb" data-for="ok">Correcto. Va en serie, como cualquier fusible: limita la corriente que pasa hacia la carga.</div>
+    <div class="fb" data-for="mal">Va en serie con la carga. El MOV y el TVS van en paralelo porque clampean tensión; el PPTC limita corriente en serie.</div>
+  </div>
+
+  <div class="q" data-correcta="0">
+    <p>3. El tiempo de recuperación de un PPTC es...</p>
+    <button class="opt">El tiempo para que su R baje otra vez cerca del valor inicial tras disparar</button>
+    <button class="opt">El tiempo que tarda en alcanzar la corriente de disparo ITRIP</button>
+    <button class="opt">El tiempo que dura el pulso normalizado que lo hizo disparar</button>
+    <div class="fb" data-for="ok">Bien. Es el tiempo, tras retirar la energía, para que la resistencia vuelva a acercarse a su valor de baja R inicial.</div>
+    <div class="fb" data-for="mal">Es el tiempo para que R baje de nuevo cerca del valor inicial una vez retirada la corriente/tensión que disparó el PPTC.</div>
+  </div>
+</div>
+
+<div class="fuente">
+  <span class="rotulo">Fuente primaria recomendada</span>
+  Presentación de cátedra <em>U6 — Protección por transitorios</em> (Prof. Ing. J. M. Dominici, J.T.P. Ing.
+  F. J. Zapata), Tecnología Electrónica (098R), FIE. Para los cuatro dispositivos, contrastá con las páginas
+  7–15 (MOV), 16–20 (GDT), 21–30 (TVS) y 31–46 (PPTC) del PDF de la unidad.
+</div>
+
+<p class="profe">
+  <strong>¿Algo no cierra?</strong> Preguntámelo — soy tu profe en esta materia. Puedo repasar de nuevo la
+  diferencia entre "serie" y "paralelo" para elegir la protección correcta, o tomarte el ranking de velocidad
+  como si fuera el oral. Solo pedímelo.
+</p>
+
+<nav class="nav">
+  <a class="izq" href="0009-bobinas-materiales.html">← Anterior: Materiales magnéticos</a>
+  <a class="der" href="0011-snubbers.html">Siguiente: Snubbers →</a>
+</nav>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

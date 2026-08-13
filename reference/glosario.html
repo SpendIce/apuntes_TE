@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glosario — Tecnología Electrónica</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  dl { margin: 0; }
+  dt { font-weight: 700; color: var(--acento); margin-top: 1.1rem; }
+  dd { margin: 0.2rem 0 0; }
+  .g { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--acento); font-weight:700; margin-top: 2rem; border-top: 1px solid var(--linea); padding-top: 0.6rem; }
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <p class="unidad">Referencia · Glosario</p>
+  <h1>Glosario de Tecnología Electrónica</h1>
+</header>
+
+<p class="mision">Vocabulario mínimo para el oral. Las definiciones son cortas a propósito: el detalle
+está en cada <a href="indice.html">lección</a>. Si una palabra te frena, buscala acá primero.</p>
+
+<p class="g">Confiabilidad</p>
+<dl>
+  <dt>R(t) — Confiabilidad</dt><dd>Probabilidad de que un dispositivo sobreviva más allá del tiempo t. R(t)=1−F(t).</dd>
+  <dt>F(t) — Función acumulada de falla</dt><dd>Probabilidad de fallar antes de t. Integral de f(t).</dd>
+  <dt>f(t) — Densidad de probabilidad</dt><dd>Fracción de unidades que falla en el instante (t, t+dt).</dd>
+  <dt>h(t) — Función de riesgo</dt><dd>Tendencia instantánea a fallar dado que sobreviví: h=f/R. No es probabilidad, puede ser &gt;1.</dd>
+  <dt>MTBF</dt><dd>Tiempo medio entre fallas. Esperanza del tiempo de vida: ∫R(t)dt = promedio de los tiempos de falla.</dd>
+  <dt>Curva de la bañera</dt><dd>h(t) vs tiempo en forma de U: mortalidad infantil (β&lt;1) → vida útil (β=1) → desgaste (β&gt;2).</dd>
+  <dt>Weibull (α, β)</dt><dd>Modelo de fallas. β = forma (define la zona de la bañera); α = escala (estira/comprime en el tiempo).</dd>
+  <dt>Burn-in</dt><dd>Encender el producto un tiempo antes de venderlo para dejar pasar la mortalidad infantil.</dd>
+  <dt>Redundancia alto/bajo nivel</dt><dd>Alto = duplicar el subsistema entero; bajo = duplicar cada componente. A igual cantidad, bajo nivel es más confiable.</dd>
+</dl>
+
+<p class="g">Circuitos equivalentes</p>
+<dl>
+  <dt>ESR</dt><dd>Resistencia serie equivalente de un capacitor: pérdidas óhmicas. Cae con la frecuencia hasta un mínimo en la resonancia.</dd>
+  <dt>ESL</dt><dd>Inductancia serie parásita. Hace que a alta frecuencia el capacitor se comporte como bobina.</dd>
+  <dt>|Z| vs f</dt><dd>Módulo de impedancia vs frecuencia. En un C real baja, toca un mínimo (resonancia serie) y vuelve a subir.</dd>
+  <dt>Frecuencia de autorresonancia (SRF)</dt><dd>Frecuencia donde el componente deja de comportarse como su tipo nominal (el C parece L, la L parece C).</dd>
+</dl>
+
+<p class="g">Resistencias</p>
+<dl>
+  <dt>Película (film)</dt><dd>Capa resistiva delgada sobre un cuerpo aislante. Buena precisión y estabilidad.</dd>
+  <dt>Composición / alambre</dt><dd>Composición: mezcla de carbón; barata, ruidosa. Alambre: hilo resistivo bobinado; alta potencia, inductiva.</dd>
+  <dt>TCR</dt><dd>Coeficiente de temperatura de la resistencia (cuánto cambia R con la temperatura).</dd>
+  <dt>Código de dimensiones SMD</dt><dd>Tamaño del cuerpo codificado por sus dimensiones (largo×ancho), en pulgadas (ej. 0805) o en mm (métrico).</dd>
+</dl>
+
+<p class="g">Capacitores</p>
+<dl>
+  <dt>MLCC</dt><dd>Capacitor cerámico multicapa: electrodos interdigitados apilados. Máxima densidad de capacidad en SMD.</dd>
+  <dt>Clase 1 / Clase 2 (cerámicos)</dt><dd>Clase 1: estable, poca capacidad, sin envejecimiento (ej. NP0). Clase 2: más capacidad pero varía con temperatura/voltaje y envejece.</dd>
+  <dt>Paraeléctrico / ferroeléctrico</dt><dd>Dieléctrico Clase 1 (P vs E lineal) vs Clase 2 (P vs E con histéresis y saturación).</dd>
+  <dt>X2Y</dt><dd>Capacitor de tres terminales integrado que filtra modo común y diferencial a la vez.</dd>
+  <dt>Film/foil vs metalizado</dt><dd>Film/foil: lámina metálica separada del film. Metalizado: metal depositado sobre el film (permite auto-reparación).</dd>
+  <dt>PP / PET</dt><dd>Polipropileno (mejor en frecuencia y temperatura) vs poliéster (más compacto y barato).</dd>
+  <dt>Electrolítico</dt><dd>Ánodo metálico oxidado como dieléctrico + electrolito como cátodo. Alta capacidad, polarizado.</dd>
+  <dt>ESR / vida útil (húmedo)</dt><dd>El electrolito húmedo se seca; su vida cae ~a la mitad por cada +10 °C de temperatura de trabajo.</dd>
+  <dt>Doble capa (EDLC)</dt><dd>Supercapacitor: almacena carga en la capa de iones sobre un electrodo poroso enorme. Sin reacción química.</dd>
+  <dt>Pseudocapacitor</dt><dd>Almacena por reacciones redox superficiales (faradaicas), no sólo electrostáticas.</dd>
+  <dt>Absorción dieléctrica</dt><dd>Carga "atrapada" que reaparece como tensión residual tras descargar el capacitor.</dd>
+</dl>
+
+<p class="g">Bobinas y magnetismo</p>
+<dl>
+  <dt>Curva B-H / histéresis</dt><dd>Inducción B vs campo H. El lazo cerrado muestra la memoria magnética del material.</dd>
+  <dt>Br — Remanencia</dt><dd>Magnetismo que queda cuando H=0 (cruce con el eje vertical).</dd>
+  <dt>Hc — Campo coercitivo</dt><dd>Campo necesario para anular B (cruce con el eje horizontal).</dd>
+  <dt>Lazo ancho / angosto</dt><dd>Ancho (duro) = imán permanente. Angosto (blando) = inductor/transformador en CA (menos pérdidas).</dd>
+  <dt>Pérdidas por histéresis</dt><dd>Energía perdida por ciclo = área del lazo B-H.</dd>
+  <dt>Foucault / Eddy</dt><dd>Corrientes parásitas inducidas en el núcleo; se reducen laminando el núcleo.</dd>
+  <dt>Efecto skin</dt><dd>A alta frecuencia la corriente se concentra en la periferia del conductor, subiendo la resistencia efectiva.</dd>
+  <dt>Ferrite</dt><dd>Cerámico ferromagnético de alta resistividad; ideal a alta frecuencia (bajas pérdidas por Foucault).</dd>
+  <dt>Factor AL</dt><dd>Inductancia por vuelta al cuadrado de un núcleo (toroide): L = AL·N².</dd>
+</dl>
+
+<p class="g">Protección, ruido y diseño</p>
+<dl>
+  <dt>MOV (varistor)</dt><dd>Resistencia no lineal que se vuelve conductora sobre cierta tensión; se conecta en paralelo. Se degrada con cada evento.</dd>
+  <dt>Descargador gaseoso</dt><dd>Tubo de gas que hace arco a alta tensión; lento pero soporta mucha energía.</dd>
+  <dt>TVS</dt><dd>Diodo supresor: el más rápido, recorta transitorios pequeños. Se conecta en paralelo.</dd>
+  <dt>PPTC (Polyswitch)</dt><dd>Fusible rearmable: sube su R con la corriente/temperatura y se recupera al enfriarse. Va en serie.</dd>
+  <dt>Snubber</dt><dd>Red (RC, RCD, etc.) que amortigua transitorios de tensión/corriente en la conmutación.</dd>
+  <dt>Modo común / diferencial</dt><dd>Común: ruido igual en ambos conductores respecto a tierra. Diferencial: ruido entre los conductores.</dd>
+  <dt>Choke de modo común</dt><dd>Dos bobinados en el mismo núcleo: bloquea el modo común y deja pasar la señal diferencial.</dd>
+  <dt>Filtro de línea</dt><dd>Red a la entrada de 220 Vac (choke + capacitores X e Y) que atenúa el ruido conducido.</dd>
+  <dt>Ferrite bead</dt><dd>Perla de ferrite en un cable que se comporta como resistencia a alta frecuencia y disipa el ruido.</dd>
+  <dt>Separación galvánica</dt><dd>Aislar dos circuitos sin conexión conductora directa (transformador, optoacoplador, capacitivo).</dd>
+  <dt>DFM</dt><dd>Diseño para manufactura: diseñar pensando en que sea fabricable, testeable y de bajo costo/error.</dd>
+</dl>
+
+<p class="profe">
+  <strong>¿Falta un término?</strong> Decímelo y lo agrego. Este glosario crece con tus dudas.
+</p>
+
+<nav class="nav">
+  <a class="izq" href="indice.html">← Índice del curso</a>
+</nav>
+
+</body>
+</html>

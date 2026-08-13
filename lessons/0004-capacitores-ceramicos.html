@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · Capacitores cerámicos — Tecnología Electrónica</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <p class="unidad">Unidad 4 · Lección 4 de 14</p>
+  <h1>Capacitores cerámicos: construcción, dieléctricos y clases</h1>
+</header>
+
+<p class="mision">Los cerámicos son la familia de capacitores más vendida del mercado <sup class="cita"><a href="#f1">[U4·8]</a></sup>.
+Acá no hay fórmulas para memorizar: hay que entender <strong>por qué</strong> existen dos clases distintas
+y saber compararlas sin dudar. Si podés explicar el trade-off costo/capacidad/estabilidad de memoria,
+esta lección ya está.</p>
+
+<div class="preguntas">
+  <span class="rotulo">Preguntas del final que cubre esta lección (sección 4)</span>
+  <ol>
+    <li>¿Cómo son por dentro los capacitores cerámicos de disco y los SMD Multicapa (MLCC)?</li>
+    <li>Describí los tipos de dieléctricos cerámicos según su curva de Polarización P vs Campo E.</li>
+    <li>Los cerámicos se dividen en clases. ¿Cómo se compara cada clase en costo, capacitancia máxima, envejecimiento y variación con temperatura, voltaje y frecuencia?</li>
+    <li>¿Qué es un cerámico X2Y?</li>
+  </ol>
+</div>
+
+<h2>1 · Por dentro: disco vs MLCC</h2>
+
+<p>Un capacitor cerámico es, como todo no polarizado, dos electrodos con un dieléctrico cerámico en el
+medio <sup class="cita"><a href="#f1">[U4·2]</a></sup>. La diferencia entre disco y MLCC es puramente
+constructiva: cuántas "capas" de ese sándwich electrodo-dieléctrico-electrodo apilás.</p>
+
+<figure>
+<svg viewBox="0 0 600 300" role="img" aria-label="Corte interno de un capacitor de disco y de un MLCC">
+  <line x1="300" y1="20" x2="300" y2="280" stroke="#d8d3c7" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="150" y="30" font-size="13" fill="#1c3f75" text-anchor="middle" font-weight="bold">DISCO</text>
+  <text x="450" y="30" font-size="13" fill="#1c3f75" text-anchor="middle" font-weight="bold">MLCC (multicapa)</text>
+
+  <!-- DISCO -->
+  <ellipse cx="150" cy="150" rx="105" ry="78" fill="#f2c96b" stroke="#8a6d1a" stroke-width="1.5"/>
+  <ellipse cx="150" cy="145" rx="66" ry="42" fill="#b9b9b9" stroke="#3d3d3d" stroke-width="1.5"/>
+  <rect x="90" y="120" width="120" height="6" fill="#5a5a5a"/>
+  <rect x="90" y="164" width="120" height="6" fill="#5a5a5a"/>
+  <line x1="128" y1="228" x2="122" y2="272" stroke="#3d3d3d" stroke-width="3"/>
+  <line x1="172" y1="228" x2="178" y2="272" stroke="#3d3d3d" stroke-width="3"/>
+  <path d="M 122 272 L 108 272" stroke="#3d3d3d" stroke-width="3" fill="none"/>
+  <path d="M 178 272 L 192 272" stroke="#3d3d3d" stroke-width="3" fill="none"/>
+  <text x="150" y="108" font-size="9" fill="#1a1a1a" text-anchor="middle">Electrodo</text>
+  <text x="150" y="148" font-size="9" fill="#1a1a1a" text-anchor="middle">Disco cerámico</text>
+  <text x="60" y="170" font-size="9" fill="#3d3d3d" text-anchor="middle">Cubierta</text>
+  <text x="150" y="290" font-size="9" fill="#3d3d3d" text-anchor="middle">Terminales (leads)</text>
+
+  <!-- MLCC -->
+  <rect x="345" y="90" width="15" height="110" fill="#8a8a8a" stroke="#3d3d3d"/>
+  <rect x="540" y="90" width="15" height="110" fill="#8a8a8a" stroke="#3d3d3d"/>
+  <rect x="360" y="90" width="180" height="110" fill="#e8ddc4" stroke="#3d3d3d" stroke-width="1.5"/>
+  <rect x="360" y="100" width="150" height="6" fill="#a12828"/>
+  <rect x="390" y="112" width="150" height="6" fill="#1c3f75"/>
+  <rect x="360" y="124" width="150" height="6" fill="#a12828"/>
+  <rect x="390" y="136" width="150" height="6" fill="#1c3f75"/>
+  <rect x="360" y="148" width="150" height="6" fill="#a12828"/>
+  <rect x="390" y="160" width="150" height="6" fill="#1c3f75"/>
+  <rect x="360" y="172" width="150" height="6" fill="#a12828"/>
+  <rect x="390" y="184" width="150" height="6" fill="#1c3f75"/>
+  <text x="450" y="220" font-size="9" fill="#1a1a1a" text-anchor="middle">Electrodos intercalados (ánodo/cátodo)</text>
+  <text x="450" y="235" font-size="9" fill="#3d3d3d" text-anchor="middle">Dieléctrico entre cada capa</text>
+  <text x="450" y="250" font-size="9" fill="#3d3d3d" text-anchor="middle">Terminaciones (casquetes) en los extremos</text>
+</svg>
+<figcaption>Disco: un único par electrodo-dieléctrico-electrodo con leads. MLCC: decenas de capas
+apiladas en paralelo dentro del mismo volumen.</figcaption>
+</figure>
+
+<p><strong>Disco</strong>: un disco cerámico central (el dieléctrico) con un electrodo metálico pegado
+a cada cara, encapsulado en una cubierta protectora de resina, con dos terminales (leads) que además
+tienen una traba mecánica para fijarse al circuito impreso <sup class="cita"><a href="#f1">[U4·11]</a></sup>.
+Un único capacitor, montado through-hole.</p>
+
+<p><strong>MLCC (Multi Layer Ceramic Capacitor)</strong>: en vez de un solo par de electrodos, se apilan
+decenas de láminas metálicas horizontales intercaladas con capas finas de dieléctrico cerámico. Los
+casquetes metálicos en los dos extremos del chip conectan alternadamente las capas pares y las impares,
+formando dos grupos (ánodo y cátodo) <sup class="cita"><a href="#f1">[U4·12]</a></sup>. Apilar capas es
+la forma de meter más área efectiva de electrodo en el mismo volumen — por eso el MLCC es el formato SMD
+dominante hoy.</p>
+
+<h2>2 · Los tres tipos de dieléctrico (curva P vs E)</h2>
+
+<p>El dieléctrico es lo que define el comportamiento del capacitor. Al aplicar un campo eléctrico E
+aparece una polarización P por los dipolos que se orientan con el campo; la <strong>permitividad ε</strong>
+es la pendiente de esa curva P–E: a mayor pendiente, mayor ε <sup class="cita"><a href="#f1">[U4·13]</a></sup>.
+Según cómo es esa curva, hay tres tipos de dieléctrico <sup class="cita"><a href="#f1">[U4·14]</a></sup>:</p>
+
+<figure>
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="titulo-pe descripcion-pe">
+  <title id="titulo-pe">Tres curvas de polarización P en función del campo E</title>
+  <desc id="descripcion-pe">Comparación fiel a la diapositiva entre material lineal, paraeléctrico y ferroeléctrico.</desc>
+  <defs>
+    <marker id="flecha-pe" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L6,3.5 L0,7 Z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <g transform="translate(0 0)">
+    <text x="120" y="24" font-size="12" fill="#1c3f75" text-anchor="middle" font-weight="bold">1 · LINEAL</text>
+    <line x1="28" y1="150" x2="212" y2="150" stroke="#1a1a1a" marker-end="url(#flecha-pe)"/>
+    <line x1="120" y1="248" x2="120" y2="48" stroke="#1a1a1a" marker-end="url(#flecha-pe)"/>
+    <text x="207" y="142" font-size="10">E</text><text x="130" y="58" font-size="10">P</text>
+    <path d="M58 214 L182 86" fill="none" stroke="#1c3f75" stroke-width="2.6"/>
+    <text x="120" y="272" font-size="9.5" fill="#3d3d3d" text-anchor="middle">ε constante · pendiente baja</text>
+  </g>
+
+  <g transform="translate(240 0)">
+    <text x="120" y="24" font-size="12" fill="#1c3f75" text-anchor="middle" font-weight="bold">2 · PARAELÉCTRICO</text>
+    <line x1="28" y1="150" x2="212" y2="150" stroke="#1a1a1a" marker-end="url(#flecha-pe)"/>
+    <line x1="120" y1="248" x2="120" y2="48" stroke="#1a1a1a" marker-end="url(#flecha-pe)"/>
+    <text x="207" y="142" font-size="10">E</text><text x="130" y="58" font-size="10">P</text>
+    <path d="M63 218 C98 196 104 166 120 150 C136 134 142 104 177 82"
+          fill="none" stroke="#1c3f75" stroke-width="2.5"/>
+    <ellipse cx="120" cy="150" rx="22" ry="50" fill="none" stroke="#a12828" stroke-width="1.7"/>
+    <text x="151" y="147" font-size="8.5" fill="#a12828">sector</text>
+    <text x="151" y="158" font-size="8.5" fill="#a12828">de alta ε</text>
+    <text x="120" y="272" font-size="9.5" fill="#3d3d3d" text-anchor="middle">no lineal · vuelve a P=0</text>
+  </g>
+
+  <g transform="translate(480 0)">
+    <text x="120" y="24" font-size="12" fill="#1c3f75" text-anchor="middle" font-weight="bold">3 · FERROELÉCTRICO</text>
+    <line x1="28" y1="150" x2="212" y2="150" stroke="#1a1a1a" marker-end="url(#flecha-pe)"/>
+    <line x1="120" y1="248" x2="120" y2="48" stroke="#1a1a1a" marker-end="url(#flecha-pe)"/>
+    <text x="207" y="142" font-size="10">E</text><text x="130" y="58" font-size="10">P</text>
+    <line x1="58" y1="220" x2="184" y2="80" stroke="#9a9a9a" stroke-width="1.2"/>
+    <path d="M105 203
+             C118 190 129 165 132 145
+             C135 127 133 107 146 91
+             C130 101 118 126 115 146
+             C112 166 116 188 105 203 Z"
+          fill="none" stroke="#1c3f75" stroke-width="2.4"/>
+    <ellipse cx="125" cy="148" rx="34" ry="65" fill="none" stroke="#a12828" stroke-width="1.7"/>
+    <text x="162" y="174" font-size="8.5" fill="#a12828">sector</text>
+    <text x="162" y="185" font-size="8.5" fill="#a12828">de alta ε</text>
+    <text x="120" y="272" font-size="9.5" fill="#3d3d3d" text-anchor="middle">histéresis · P remanente</text>
+  </g>
+</svg>
+<figcaption>Las tres formas de la diapositiva quedan comparables en los mismos ejes. El óvalo rojo sólo señala el sector de alta permitividad; no es otra curva. La diferencia decisiva es si la respuesta es lineal, no lineal pero reversible, o presenta histéresis y polarización remanente.</figcaption>
+</figure>
+
+<ol>
+  <li><strong>Lineal:</strong> P varía linealmente con E. ε es constante pero de valor bajo — pendiente
+  chica.</li>
+  <li><strong>Paraeléctrico:</strong> P no es lineal, pero al sacar el campo vuelve a cero. Tiene un
+  tramo de alta permitividad.</li>
+  <li><strong>Ferroeléctrico:</strong> tiene polarización propia, sin necesidad de campo externo (por
+  eso el lazo no pasa por el origen). Presenta histéresis y se puede revertir con un campo de sentido
+  contrario. Es el de mayor pendiente, o sea la mayor permitividad de los tres.</li>
+</ol>
+
+<div class="clave">
+  <span class="rotulo">La idea que hay que llevarse</span>
+  Más permitividad = más capacidad para el mismo tamaño. El ferroeléctrico gana en ese punto, pero
+  paga el precio en comportamiento técnico — de ahí nace la separación en clases
+  <sup class="cita"><a href="#f1">[U4·15]</a></sup>.
+</div>
+
+<h2>3 · Clase 1 vs Clase 2 — la comparación que hay que saber</h2>
+
+<p>El dieléctrico paraeléctrico (típicamente óxido de titanio) da capacitores técnicamente superiores,
+pero su permitividad no alcanza para capacidades grandes. El ferroeléctrico (titanato de bario y
+derivados) tiene mucha más permitividad y permite más capacidad, pero el comportamiento técnico es peor
+<sup class="cita"><a href="#f1">[U4·15]</a></sup>. De ahí las dos clases comerciales vigentes:</p>
+
+<table>
+  <thead><tr><th>Criterio</th><th>Clase 1 (paraeléctrico)</th><th>Clase 2 (ferroeléctrico)</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Costo</strong> (a igual valor/voltaje)</td><td>Mayor — cuerpo más grande para el mismo nF</td><td>Menor — mismo valor en cuerpo bastante más chico</td></tr>
+    <tr><td><strong>Capacitancia máxima</strong></td><td>Baja — hasta ~2 µF en catálogo comercial</td><td>Mucho más alta — hasta ~470 µF en catálogo comercial</td></tr>
+    <tr><td><strong>Envejecimiento</strong></td><td>Prácticamente nulo</td><td>Marcado — la polarización decae con el tiempo</td></tr>
+    <tr><td><strong>Variación con temperatura / voltaje / frecuencia</strong></td><td>Muy baja, casi plana en todo el rango de trabajo</td><td>Alta y no lineal — puede caer decenas de % en los extremos</td></tr>
+  </tbody>
+</table>
+
+<p>En números: en Digikey, un cerámico Clase 1 (NP0) va de 0,1 pF a 2 µF y un Clase 2 de 0,1 pF a
+470 µF. Para un mismo pedido de 10 nF/25V, el Clase 1 sale en un cuerpo de 1,6×0,8 mm a U$S 0,50,
+mientras que el Clase 2 (X7R) sale en un cuerpo de 0,6×0,3 mm a U$S 0,10
+<sup class="cita"><a href="#f1">[U4·34]</a></sup>. El envejecimiento y la variación con temperatura/
+voltaje/frecuencia del Clase 2 se ven con claridad frente al NP0 (Clase 1), que se mantiene casi
+plano en todas esas curvas <sup class="cita"><a href="#f1">[U4·28, 30–32]</a></sup>.</p>
+
+<div class="clave">
+  <span class="rotulo">¿Y la Clase 3?</span>
+  Existió, con dieléctrico ferroeléctrico también, pero quedó obsoleta y ya no se fabrica
+  <sup class="cita"><a href="#f1">[U4·6, 15]</a></sup>. En el oral, si te preguntan por clases vigentes,
+  son Clase 1 y Clase 2.
+</div>
+
+<h2>4 · El cerámico X2Y: desacople con ESL ultra baja</h2>
+
+<p>El X2Y (feedthrough) es un capacitor de desacople diseñado específicamente para tener una
+<strong>ESL</strong> (inductancia serie equivalente) ultra baja, pensado para filtrar EMI y desacoplar
+señal con alta eficiencia. Suele usar dieléctrico NP0 (Clase 1) o X7R/X5R (Clase 2)
+<sup class="cita"><a href="#f1">[U4·40]</a></sup>.</p>
+
+<p>Constructivamente integra <strong>dos capacitores en un solo chip de 4 terminales</strong> (A, B,
+G1, G2): los electrodos A y B enfrentan, cada uno, a electrodos de blindaje/tierra (G) compartidos. Al
+circular la corriente en sentidos opuestos por capas adyacentes, los campos magnéticos se cancelan
+parcialmente <sup class="cita"><a href="#f1">[U4·41]</a></sup>.</p>
+
+<div class="clave">
+  <span class="rotulo">Dato fino que suma en el oral</span>
+  Esa cancelación de campos baja la ESL de ~880 pH (capacitor estándar) a ~110 pH en el X2Y, corriendo
+  la frecuencia de autorresonancia (SRF) de 17 MHz a 34 MHz — más rango útil de filtrado de EMI
+  <sup class="cita"><a href="#f1">[U4·43]</a></sup>.
+</div>
+
+<h2>Autoevaluación</h2>
+<div class="quiz">
+  <h3>Recuperá de memoria (sin volver a leer)</h3>
+
+  <div class="q" data-correcta="1">
+    <p>1. ¿Cuál es la diferencia constructiva clave entre un disco cerámico y un MLCC?</p>
+    <button class="opt">El disco no lleva electrodos metálicos en sus caras</button>
+    <button class="opt">El MLCC apila muchas capas electrodo-dieléctrico en vez de una sola</button>
+    <button class="opt">El MLCC usa un dieléctrico líquido en vez de cerámico</button>
+    <div class="fb" data-for="ok">Exacto. Apilar capas mete más área de electrodo en menos volumen — de ahí que el MLCC domine el formato SMD.</div>
+    <div class="fb" data-for="mal">Es que el MLCC apila decenas de capas electrodo-dieléctrico-electrodo; el disco tiene un solo par con leads.</div>
+  </div>
+
+  <div class="q" data-correcta="2">
+    <p>2. ¿Qué tipo de dieléctrico da la mayor permitividad, aunque a costa de peor comportamiento técnico?</p>
+    <button class="opt">El dieléctrico lineal, de pendiente P–E constante</button>
+    <button class="opt">El dieléctrico paraeléctrico, que vuelve a P=0 sin campo</button>
+    <button class="opt">El dieléctrico ferroeléctrico, con histéresis y polarización remanente</button>
+    <div class="fb" data-for="ok">Correcto. Es el que usa la Clase 2: mayor permitividad, mayor capacidad, pero peor estabilidad y envejecimiento.</div>
+    <div class="fb" data-for="mal">Es el ferroeléctrico (base de la Clase 2): mayor pendiente P–E, pero con histéresis y envejecimiento.</div>
+  </div>
+
+  <div class="q" data-correcta="0">
+    <p>3. ¿Cuál es la ventaja principal de un capacitor X2Y frente a uno estándar?</p>
+    <button class="opt">Tiene una ESL mucho menor, gracias a cancelar campos con corrientes opuestas</button>
+    <button class="opt">Tiene una capacitancia máxima mucho mayor que cualquier MLCC</button>
+    <button class="opt">Elimina por completo el envejecimiento del dieléctrico Clase 2</button>
+    <div class="fb" data-for="ok">Bien. La estructura de 4 terminales con blindaje compartido cancela campos magnéticos y baja la ESL de ~880pH a ~110pH.</div>
+    <div class="fb" data-for="mal">Es la ESL ultra baja: la corriente circula en sentidos opuestos en capas adyacentes y cancela campos, corriendo la SRF de 17MHz a 34MHz.</div>
+  </div>
+</div>
+
+<div class="fuente">
+  <span class="rotulo">Fuente primaria recomendada</span>
+  Presentación de cátedra <em>Capacitores Cerámicos</em> (Unidad 4), Prof. Ing. Juan M. Dominici —
+  J.T.P. Ing. Fernanda J. Zapata, Tecnología Electrónica (098R). Para la construcción interna y el
+  X2Y, contrastá con las páginas 10–12 y 40–43 del PDF de la unidad.
+</div>
+
+<p class="profe">
+  <strong>¿Algo no cierra?</strong> Preguntámelo — soy tu profe en esta materia. Puedo tomarte de nuevo
+  la comparación Clase 1 vs Clase 2, explicarte otra vez la diferencia paraeléctrico/ferroeléctrico con
+  otro ejemplo, o simular cómo te lo preguntarían en el oral. Solo pedímelo.
+</p>
+
+<nav class="nav">
+  <a class="izq" href="0003-resistencias.html">← Anterior: Resistencias</a>
+  <a href="../reference/indice.html" style="text-align:center;">Índice del curso</a>
+  <a class="der" href="0005-capacitores-pelicula-plastica.html">Siguiente: Capacitores de película →</a>
+</nav>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

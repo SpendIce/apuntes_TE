@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · Confiabilidad — Tecnología Electrónica</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <p class="unidad">Unidad 1 · Lección 1 de 14</p>
+  <h1>Confiabilidad: la bañera y el cálculo de sistemas</h1>
+</header>
+
+<p class="mision">Es la única parte del final con fórmulas que <strong>sí</strong> hay que memorizar
+(serie y paralelo). El resto de la materia es comparar componentes; esto es calcular. Poca cosa,
+pero cae seguro. Que no se te escape por no practicar tres cuentas.</p>
+
+<div class="preguntas">
+  <span class="rotulo">Preguntas del final que cubre esta lección (sección 1)</span>
+  <ol>
+    <li>Describí los pasos para que un fabricante conozca la curva de confiabilidad <em>R</em> y el MTBF (el Trabajo Práctico, conceptualmente).</li>
+    <li>Curva de la bañera: significado de cada parte. Gráfico detallado.</li>
+    <li>Cálculo de la confiabilidad de un sistema serie‑paralelo conociendo la <em>R</em> de cada elemento. <strong>Memorizar ambas fórmulas.</strong> Ejercicios.</li>
+  </ol>
+</div>
+
+<h2>1 · Cuatro funciones y una sola idea</h2>
+
+<p>Toda la unidad gira alrededor de una intuición simple: si ensayás muchos dispositivos iguales,
+no fallan todos juntos. La falla es una <strong>variable aleatoria</strong>. La modelamos con cuatro
+funciones que son la misma información mirada de cuatro maneras <sup class="cita"><a href="#f1">[U1·8–18]</a></sup>:</p>
+
+<table>
+  <thead><tr><th>Función</th><th>Qué contesta</th><th>Relación clave</th></tr></thead>
+  <tbody>
+    <tr><td><strong>f(t)</strong> — densidad</td><td>¿Cuántos fallan <em>en este instante</em> (t, t+dt)?</td><td>f(t) = dF/dt</td></tr>
+    <tr><td><strong>F(t)</strong> — acumulada de falla</td><td>¿Qué probabilidad hay de fallar <em>antes</em> de t?</td><td>F(t) = ∫₀ᵗ f(t)·dt</td></tr>
+    <tr><td><strong>R(t)</strong> — confiabilidad</td><td>¿Qué probabilidad hay de <em>sobrevivir</em> más allá de t?</td><td>R(t) = 1 − F(t)</td></tr>
+    <tr><td><strong>h(t)</strong> — riesgo</td><td>¿Cuál es la <em>tendencia a fallar</em> ahora, dado que sobreviví?</td><td>h(t) = f(t) / R(t)</td></tr>
+  </tbody>
+</table>
+
+<div class="clave">
+  <span class="rotulo">La relación que hay que entender, no memorizar</span>
+  <strong>R(t) = 1 − F(t)</strong>. En t=0 nadie falló: F=0, R=1 (confiabilidad máxima).
+  Para t muy grande fallaron todos: F=1, R=0. Son curvas complementarias que se cruzan en 0,5.
+</div>
+
+<p>El <strong>MTBF</strong> (tiempo medio entre fallas) es la esperanza matemática del tiempo de vida.
+Dos formas de calcularlo <sup class="cita"><a href="#f1">[U1·17]</a></sup>:</p>
+<div class="formula">MTBF = (Σ tᵢ) / n &nbsp;&nbsp;=&nbsp;&nbsp; ∫₀<sup>∞</sup> R(t)·dt</div>
+
+<h2>2 · La curva de la bañera</h2>
+
+<p>Es el gráfico ícono de la unidad. En el eje vertical va <strong>h(t)</strong> (velocidad / tendencia a
+la falla) y en el horizontal el <strong>tiempo de vida</strong>. Tiene forma de "U" y se lee en tres zonas
+<sup class="cita"><a href="#f1">[U1·14, 22]</a></sup>:</p>
+
+<figure>
+<svg viewBox="0 0 600 300" role="img" aria-label="Curva de la bañera dividida en tres zonas">
+  <!-- ejes -->
+  <line x1="60" y1="260" x2="580" y2="260" stroke="#1a1a1a" stroke-width="1.5"/>
+  <line x1="60" y1="260" x2="60" y2="30" stroke="#1a1a1a" stroke-width="1.5"/>
+  <text x="20" y="150" font-size="12" fill="#3d3d3d" transform="rotate(-90 20 150)">h(t) — tasa de falla</text>
+  <text x="300" y="292" font-size="12" fill="#3d3d3d" text-anchor="middle">tiempo de vida</text>
+  <!-- divisores de zona -->
+  <line x1="210" y1="40" x2="210" y2="260" stroke="#1c3f75" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="410" y1="40" x2="410" y2="260" stroke="#1c3f75" stroke-width="1" stroke-dasharray="4 4"/>
+  <!-- curva bañera -->
+  <path d="M 72 60 C 120 200, 165 212, 210 212 L 410 212 C 470 212, 520 130, 560 66"
+        fill="none" stroke="#a12828" stroke-width="2.5"/>
+  <!-- rótulos de zona -->
+  <text x="135" y="52" font-size="11" fill="#1c3f75" text-anchor="middle" font-weight="bold">Mortalidad</text>
+  <text x="135" y="66" font-size="11" fill="#1c3f75" text-anchor="middle" font-weight="bold">infantil</text>
+  <text x="135" y="82" font-size="10" fill="#3d3d3d" text-anchor="middle">β &lt; 1</text>
+  <text x="310" y="200" font-size="11" fill="#1c3f75" text-anchor="middle" font-weight="bold">Vida útil</text>
+  <text x="310" y="215" font-size="10" fill="#3d3d3d" text-anchor="middle">tasa constante · β = 1</text>
+  <text x="490" y="52" font-size="11" fill="#1c3f75" text-anchor="middle" font-weight="bold">Desgaste</text>
+  <text x="490" y="66" font-size="11" fill="#1c3f75" text-anchor="middle" font-weight="bold">envejecimiento</text>
+  <text x="490" y="82" font-size="10" fill="#3d3d3d" text-anchor="middle">β &gt; 2</text>
+</svg>
+<figcaption>Cada tramo corresponde a un rango del parámetro de forma β de Weibull.</figcaption>
+</figure>
+
+<ol>
+  <li><strong>Mortalidad infantil (Burn‑in), β&lt;1:</strong> tasa de falla <em>decreciente</em>. Fallan primero las
+  piezas defectuosas de fábrica. Ejemplo: el 0&nbsp;km en el rodaje. Por eso muchos fabricantes hacen un
+  "burn‑in" (encender el producto un tiempo antes de venderlo) para dejar pasar esta zona.</li>
+  <li><strong>Vida útil, β=1:</strong> tasa <em>constante</em>. Es el tramo más largo y plano. La falla es
+  puramente aleatoria, no depende de la edad — "sistema sin memoria" (caso exponencial). Ejemplo: el parabrisas.</li>
+  <li><strong>Desgaste (Wear‑out), β&gt;2:</strong> tasa <em>creciente</em>. La pieza envejece y falla cada vez más.
+  Ejemplo: ítems mecánicos al final de su vida.</li>
+</ol>
+
+<div class="clave">
+  <span class="rotulo">Gancho para el oral</span>
+  β es el <em>parámetro de forma</em> de Weibull y decide en qué zona estás: β&lt;1 → decreciente,
+  β=1 → constante (exponencial), β&gt;2 → creciente. α es el <em>parámetro de escala</em>: estira o comprime
+  la curva en el tiempo <sup class="cita"><a href="#f1">[U1·19]</a></sup>.
+</div>
+
+<h2>3 · Pasos del TP: cómo un fabricante obtiene R(t) y el MTBF</h2>
+
+<p>La pregunta pide describir <em>conceptualmente</em> el procedimiento. Es el TP de obtención de α y β
+<sup class="cita"><a href="#f2">[U1·α,β·1–8]</a></sup>:</p>
+
+<ol>
+  <li><strong>Ensayo:</strong> se ponen a funcionar N dispositivos iguales, en las mismas condiciones
+  (ej.: 1000 relays), y se registra cuántos fallan en cada intervalo Δt.</li>
+  <li><strong>Se calcula f(t):</strong> fracción de fallados por intervalo = (fallados en Δt) / (N total).</li>
+  <li><strong>Se acumula:</strong> F(t) = ∫₀ᵗ f(t)·dt, y luego R(t) = 1 − F(t). Ya tengo la curva de confiabilidad.</li>
+  <li><strong>Se linealiza Weibull:</strong> aplicando dos veces el logaritmo natural,
+  <span class="formula" style="display:inline-block;padding:0.2rem 0.5rem;">ln{ ln[1/R(t)] } = β·ln(t) − β·ln(α)</span>
+  que es una recta <em>y = m·x + q</em> con x=ln(t), y=ln{ln[1/R(t)]}.</li>
+  <li><strong>Se leen los parámetros del gráfico:</strong> la <em>pendiente</em> de esa recta es β directamente;
+  la ordenada da q = −β·ln(α), y de ahí <strong>α = e^(−q/β)</strong>.</li>
+  <li><strong>Se valida:</strong> se superpone la Weibull con esos α, β sobre los datos y se ajusta a ojo si hace falta.</li>
+</ol>
+
+<p>Con R(t) ya se calcula el <strong>MTBF = ∫₀<sup>∞</sup> R(t)·dt</strong> (o directamente el promedio de los tiempos de falla).</p>
+
+<div class="errata">
+  <span class="rotulo">Ojo, errata de la cátedra:</span> la diapositiva de conclusiones (U1·16) confunde
+  H(t) acumulada con h(t) instantánea. H(t)=∫h no puede "decrecer". Lo que crece/es constante/decrece es
+  <em>h(t)</em>, como muestran las páginas 13–14. Si te lo preguntan, hablá de <em>h(t)</em>.
+</div>
+
+<h2>4 · Confiabilidad de sistemas — <em>esto se memoriza</em></h2>
+
+<div class="memorizar">
+  <span class="rotulo">Fórmulas a memorizar</span>
+  <div class="formula"><strong>Serie:</strong>&nbsp; R<sub>s</sub> = R₁ · R₂ · … · Rₙ = ∏ Rᵢ</div>
+  <div class="formula"><strong>Paralelo:</strong>&nbsp; R<sub>s</sub> = 1 − (1−R₁)·(1−R₂)·…·(1−Rₙ) = 1 − ∏ (1−Rᵢ)</div>
+</div>
+
+<p><strong>Serie</strong> = cadena: si falla un eslabón, falla todo. Por eso el sistema <em>nunca</em> es más
+confiable que su peor componente, y empeora al agregar elementos <sup class="cita"><a href="#f1">[U1·28–30]</a></sup>.</p>
+
+<figure>
+<svg viewBox="0 0 760 250" role="img" aria-labelledby="titulo-config descripcion-config">
+  <title id="titulo-config">Configuraciones serie y paralelo</title>
+  <desc id="descripcion-config">A la izquierda, una cadena de componentes uno detrás de otro. A la derecha, componentes conectados como ramas redundantes entre dos barras comunes.</desc>
+  <line x1="380" y1="20" x2="380" y2="230" stroke="#d8d3c7" stroke-dasharray="5 4"/>
+  <text x="190" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#1c3f75">CONFIGURACIÓN SERIE</text>
+  <line x1="35" y1="116" x2="80" y2="116" stroke="#1a1a1a" stroke-width="2"/>
+  <g fill="#f2efe8" stroke="#1a1a1a" stroke-width="1.5">
+    <rect x="80" y="91" width="60" height="50"/><rect x="165" y="91" width="60" height="50"/><rect x="295" y="91" width="60" height="50"/>
+  </g>
+  <g font-size="14" text-anchor="middle" fill="#1a1a1a">
+    <text x="110" y="122">1</text><text x="195" y="122">2</text><text x="325" y="122">n</text>
+    <text x="260" y="122">···</text>
+  </g>
+  <line x1="140" y1="116" x2="165" y2="116" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="225" y1="116" x2="295" y2="116" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="355" y1="116" x2="370" y2="116" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="190" y="172" text-anchor="middle" font-size="11" fill="#a12828">si falla uno, se interrumpe la cadena completa</text>
+  <text x="190" y="195" text-anchor="middle" font-size="11" fill="#3d3d3d">R<tspan baseline-shift="sub" font-size="8">s</tspan> = ∏ R<tspan baseline-shift="sub" font-size="8">i</tspan></text>
+
+  <text x="570" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#1c3f75">CONFIGURACIÓN PARALELO</text>
+  <line x1="420" y1="116" x2="465" y2="116" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="465" y1="55" x2="465" y2="177" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="675" y1="55" x2="675" y2="177" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="675" y1="116" x2="720" y2="116" stroke="#1a1a1a" stroke-width="2"/>
+  <g fill="#f2efe8" stroke="#1a1a1a" stroke-width="1.5">
+    <rect x="535" y="38" width="70" height="34"/><rect x="535" y="99" width="70" height="34"/><rect x="535" y="160" width="70" height="34"/>
+  </g>
+  <g font-size="13" text-anchor="middle">
+    <text x="570" y="60">1</text><text x="570" y="121">2</text><text x="570" y="182">n</text>
+  </g>
+  <g stroke="#1a1a1a" stroke-width="2">
+    <line x1="465" y1="55" x2="535" y2="55"/><line x1="605" y1="55" x2="675" y2="55"/>
+    <line x1="465" y1="116" x2="535" y2="116"/><line x1="605" y1="116" x2="675" y2="116"/>
+    <line x1="465" y1="177" x2="535" y2="177"/><line x1="605" y1="177" x2="675" y2="177"/>
+  </g>
+  <text x="570" y="218" text-anchor="middle" font-size="11" fill="#1c3f75">el sistema sobrevive mientras funcione al menos una rama</text>
+  <text x="570" y="239" text-anchor="middle" font-size="11" fill="#3d3d3d">R<tspan baseline-shift="sub" font-size="8">s</tspan> = 1 − ∏(1 − R<tspan baseline-shift="sub" font-size="8">i</tspan>)</text>
+</svg>
+<figcaption>La geometría reproduce las páginas 28 y 31: cadena lógica en serie frente a red redundante en paralelo.</figcaption>
+</figure>
+
+<p><strong>Paralelo</strong> = redundancia: el sistema sigue mientras <em>ande al menos uno</em>. Se calcula
+por la probabilidad de que fallen <em>todos</em> (por eso el 1−∏). El sistema es <em>más</em> confiable que su
+mejor componente, y mejora al agregar elementos <sup class="cita"><a href="#f1">[U1·31–32]</a></sup>.</p>
+
+<h3>Sistema serie‑paralelo: se resuelve por bloques</h3>
+<p>La estrategia es siempre la misma: <strong>reducí de adentro hacia afuera</strong>. Colapsá cada grupo
+paralelo o serie a una R equivalente, y repetí hasta quedarte con un número.</p>
+
+<div class="clave">
+  <span class="rotulo">Ejercicio resuelto</span>
+  Tres bloques: <strong>A</strong> y <strong>B</strong> en <em>paralelo</em>, y ese conjunto en <em>serie</em> con <strong>C</strong>.
+  Datos: R<sub>A</sub>=0,90, R<sub>B</sub>=0,80, R<sub>C</sub>=0,95.
+  <ol>
+    <li>Paralelo A‖B: R<sub>AB</sub> = 1 − (1−0,90)(1−0,80) = 1 − (0,10)(0,20) = 1 − 0,02 = <strong>0,98</strong>.</li>
+    <li>Serie con C: R<sub>s</sub> = R<sub>AB</sub> · R<sub>C</sub> = 0,98 · 0,95 = <strong>0,931</strong>.</li>
+  </ol>
+  Fijate: el paralelo <em>subió</em> por encima del mejor (0,98 &gt; 0,90); la serie con C lo <em>bajó</em> (0,931 &lt; 0,95).
+</div>
+
+<div class="clave">
+  <span class="rotulo">Dato fino que suma en el oral</span>
+  A igual número de componentes, la <strong>redundancia de bajo nivel</strong> (redundar cada componente por
+  separado) da más confiabilidad que la de <strong>alto nivel</strong> (redundar el subsistema entero):
+  R<sub>bajo</sub> &gt; R<sub>alto</sub> <sup class="cita"><a href="#f1">[U1·36–37]</a></sup>.
+</div>
+
+<h2>Autoevaluación</h2>
+<div class="quiz">
+  <h3>Recuperá de memoria (sin volver a leer)</h3>
+
+  <div class="q" data-correcta="2">
+    <p>1. En la zona plana de la curva de la bañera, la tasa de falla es constante. ¿Qué valor de β le corresponde?</p>
+    <button class="opt">Corresponde a un valor β &lt; 1</button>
+    <button class="opt">Corresponde a un valor β &gt; 2</button>
+    <button class="opt">Corresponde a un valor β = 1</button>
+    <div class="fb" data-for="ok">Exacto. β=1 es el caso exponencial: tasa constante, "sistema sin memoria".</div>
+    <div class="fb" data-for="mal">β=1. Es el caso exponencial (tasa constante). β&lt;1 es mortalidad infantil, β&gt;2 es desgaste.</div>
+  </div>
+
+  <div class="q" data-correcta="1">
+    <p>2. Dos bloques en paralelo con R₁=0,9 y R₂=0,8. ¿Cuánto vale la confiabilidad del conjunto?</p>
+    <button class="opt">Da un valor de R igual a 0,72</button>
+    <button class="opt">Da un valor de R igual a 0,98</button>
+    <button class="opt">Da un valor de R igual a 0,85</button>
+    <div class="fb" data-for="ok">Bien. 1 − (0,1)(0,2) = 0,98. El paralelo queda por encima del mejor componente.</div>
+    <div class="fb" data-for="mal">Es 0,98: R = 1 − (1−0,9)(1−0,8) = 1 − 0,02. El 0,72 sería multiplicarlas (eso es serie).</div>
+  </div>
+
+  <div class="q" data-correcta="0">
+    <p>3. ¿Qué se lee directamente como la pendiente de la recta linealizada de Weibull?</p>
+    <button class="opt">Se obtiene el parámetro de forma β</button>
+    <button class="opt">Se obtiene el parámetro de escala α</button>
+    <button class="opt">Se obtiene el valor del MTBF total</button>
+    <div class="fb" data-for="ok">Correcto. m = β. Después α = e^(−q/β) usando la ordenada q.</div>
+    <div class="fb" data-for="mal">Es β (la pendiente m=β). α se despeja después con α=e^(−q/β).</div>
+  </div>
+</div>
+
+<div class="fuente">
+  <span class="rotulo">Fuente primaria recomendada</span>
+  Apunte de cátedra <em>Confiabilidad Electrónica y Eléctrica</em>, Ing. A. M. Mariani (E.S.T. – I.E.S.E.),
+  y las transcripciones <code>U1 - Confiabilidad</code>. Para la bañera y Weibull, contrastá con
+  las páginas 14 y 19–24 del PDF de la unidad.
+</div>
+
+<p class="profe">
+  <strong>¿Algo no cierra?</strong> Preguntámelo — soy tu profe en esta materia. Puedo tomarte más
+  ejercicios de serie‑paralelo, explicarte de nuevo la linealización de Weibull paso a paso, o simular
+  cómo te lo preguntarían en el oral. Solo pedímelo.
+</p>
+
+<nav class="nav">
+  <a class="izq" href="../reference/indice.html">← Índice del curso</a>
+  <a class="der" href="0002-circuitos-equivalentes.html">Siguiente: Circuitos equivalentes →</a>
+</nav>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

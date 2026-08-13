@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13 · Diseño para manufactura — Tecnología Electrónica</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <p class="unidad">Unidad 9 · Lección 13 de 14</p>
+  <h1>Diseño para manufactura (DFM): qué es y sus lineamientos</h1>
+</header>
+
+<p class="mision">Acá no hay fórmulas ni cuentas: es la unidad "de gestión" del diseño electrónico.
+Para un perfil de informática es de las más rápidas de las 14 lecciones — son dos preguntas de
+concepto puro, se responden con claridad y listo. No le busques la vuelta técnica que no tiene.</p>
+
+<div class="preguntas">
+  <span class="rotulo">Preguntas del final que cubre esta lección (sección 12)</span>
+  <ol>
+    <li>¿Qué es el diseño para manufactura (DFM)?</li>
+    <li>¿Cuáles son los lineamientos a seguir para el desarrollo de un diseño? ¿En qué consisten?</li>
+  </ol>
+</div>
+
+<h2>1 · ¿Qué es el DFM?</h2>
+
+<p>El <strong>DFM (Design For Manufacturability)</strong> es una serie de procedimientos a seguir
+para materializar el diseño de un circuito, teniendo en cuenta las reglas básicas de diseño de
+circuitos impresos <sup class="cita"><a href="#f1">[U9·2]</a></sup>. La idea de fondo: al sintetizar
+(ordenar, estandarizar) los procesos de manufactura se reduce el error, y eso lleva al producto
+al éxito en el mercado por dos vías a la vez: costo y confiabilidad.</p>
+
+<div class="clave">
+  <span class="rotulo">La frase que hay que saber decir en el oral</span>
+  El uso adecuado del DFM permite <strong>reducir el costo sin sacrificar la calidad</strong> del
+  producto. No es "hacerlo más barato a costa de peor" — es sacarle la grasa al proceso.
+</div>
+
+<p>Para que el DFM funcione hace falta acceso a tres tipos de información
+<sup class="cita"><a href="#f1">[U9·2]</a></sup>:</p>
+
+<ul>
+  <li>Bocetos, dibujos, especificaciones del producto y alternativas de diseño.</li>
+  <li>Conocimiento detallado de los procesos de fabricación y ensamble disponibles.</li>
+  <li>Costos estimados de manufactura, volúmenes de producción y tiempo al mercado.</li>
+</ul>
+
+<p>Y esa información no la junta una sola persona: hace falta un equipo de desarrollo
+<strong>interdisciplinario</strong>, con gente de Ingeniería, Finanzas, Producción, Diseño y
+Mercadeo <sup class="cita"><a href="#f1">[U9·2]</a></sup>.</p>
+
+<figure>
+<svg viewBox="0 0 600 190" role="img" aria-label="Flujo del DFM: información y equipo interdisciplinario llevan a reducir costo sin sacrificar calidad">
+  <rect x="15" y="20" width="220" height="90" rx="6" fill="#e8eef7" stroke="#1c3f75"/>
+  <text x="125" y="42" font-size="11" fill="#1c3f75" text-anchor="middle" font-weight="bold">Información</text>
+  <text x="125" y="60" font-size="9.5" fill="#3d3d3d" text-anchor="middle">Bocetos y specs</text>
+  <text x="125" y="74" font-size="9.5" fill="#3d3d3d" text-anchor="middle">Procesos de fabricación</text>
+  <text x="125" y="88" font-size="9.5" fill="#3d3d3d" text-anchor="middle">Costos y volúmenes</text>
+
+  <rect x="15" y="130" width="220" height="45" rx="6" fill="#e8eef7" stroke="#1c3f75"/>
+  <text x="125" y="152" font-size="11" fill="#1c3f75" text-anchor="middle" font-weight="bold">Equipo interdisciplinario</text>
+  <text x="125" y="166" font-size="9.5" fill="#3d3d3d" text-anchor="middle">Ing. · Finanzas · Prod. · Diseño · Mkt</text>
+
+  <line x1="235" y1="65" x2="330" y2="95" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#arrow13)"/>
+  <line x1="235" y1="152" x2="330" y2="105" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#arrow13)"/>
+
+  <rect x="335" y="60" width="250" height="80" rx="6" fill="#fbf3d8" stroke="#8a6d1a"/>
+  <text x="460" y="90" font-size="12" fill="#8a6d1a" text-anchor="middle" font-weight="bold">DFM</text>
+  <text x="460" y="108" font-size="10" fill="#3d3d3d" text-anchor="middle">↓ costo, sin sacrificar</text>
+  <text x="460" y="122" font-size="10" fill="#3d3d3d" text-anchor="middle">calidad ni confiabilidad</text>
+
+  <defs>
+    <marker id="arrow13" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+</svg>
+<figcaption>Sin las tres patas de información y sin equipo interdisciplinario, no hay DFM posible.</figcaption>
+</figure>
+
+<h2>2 · Los tres lineamientos para encarar un diseño</h2>
+
+<p>Antes de meterse a diseñar, la cátedra plantea tres lineamientos generales
+<sup class="cita"><a href="#f1">[U9·3]</a></sup>. No son técnicas de PCB ni de circuito — son
+actitudes de trabajo previas:</p>
+
+<table>
+  <thead><tr><th>Lineamiento</th><th>En qué consiste</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>KISS</strong><br>"Keep It Simple, Stupid"</td>
+      <td>La simplicidad es la clave del éxito de un diseño. Se arma con partes sencillas y
+      comprensibles (así los errores se detectan y corrigen fácil) y se rechaza lo rebuscado e
+      innecesario. En criollo: no "comprar" problemas, "vender" soluciones
+      <sup class="cita"><a href="#f1">[U9·4]</a></sup>.</td>
+    </tr>
+    <tr>
+      <td><strong>DFE</strong><br>"Design for Excellence"</td>
+      <td>Mirar el diseño desde todos los ángulos del ciclo de vida del producto: fabricación y
+      montaje, confiabilidad, pruebas y servicio, desmontaje, uso y operatividad, medio ambiente,
+      calidad y costo, logística, inspección, etc. Depende mucho del diseñador y del contexto
+      <sup class="cita"><a href="#f1">[U9·5]</a></sup>.</td>
+    </tr>
+    <tr>
+      <td><strong>Documentarse</strong><br>antes de diseñar</td>
+      <td>Nadie es el primero en resolver ese problema. Conviene juntar hojas de datos (con fe de
+      erratas), notas de aplicación, ejemplos de diseño y manuales técnicos, y aprender del
+      trabajo de los demás antes de arrancar <sup class="cita"><a href="#f1">[U9·6]</a></sup>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="clave">
+  <span class="rotulo">Para no confundir en el oral</span>
+  KISS = simplicidad del diseño. DFE = mirada integral de todo el ciclo de vida del producto.
+  Documentarse = no reinventar la rueda. Los tres son <em>actitudes previas</em> al diseño
+  concreto, no reglas de dibujo de PCB ni de selección de componentes — eso es tema de otras
+  lecciones de esta unidad.
+</div>
+
+<h2>Autoevaluación</h2>
+<div class="quiz">
+  <h3>Recuperá de memoria (sin volver a leer)</h3>
+
+  <div class="q" data-correcta="1">
+    <p>1. ¿Qué busca lograr principalmente el DFM bien aplicado?</p>
+    <button class="opt">Busca bajar el costo aunque baje algo la calidad</button>
+    <button class="opt">Busca reducir el costo sin sacrificar la calidad</button>
+    <button class="opt">Busca subir la calidad aunque suba el costo</button>
+    <div class="fb" data-for="ok">Exacto. El uso adecuado del DFM reduce el costo sin sacrificar la calidad del producto.</div>
+    <div class="fb" data-for="mal">Es reducir el costo <em>sin</em> sacrificar la calidad. No es "barato y peor".</div>
+  </div>
+
+  <div class="q" data-correcta="0">
+    <p>2. "Keep It Simple, Stupid" — ¿a cuál de los tres lineamientos corresponde?</p>
+    <button class="opt">Corresponde al lineamiento KISS</button>
+    <button class="opt">Corresponde al lineamiento DFE</button>
+    <button class="opt">Corresponde a documentarse antes de diseñar</button>
+    <div class="fb" data-for="ok">Bien. KISS pide simplicidad: partes comprensibles y rechazar lo rebuscado.</div>
+    <div class="fb" data-for="mal">Es KISS. DFE mira todo el ciclo de vida; documentarse es juntar info previa.</div>
+  </div>
+
+  <div class="q" data-correcta="2">
+    <p>3. Para que el DFM funcione bien, ¿qué necesita el equipo de desarrollo?</p>
+    <button class="opt">Necesita un solo diseñador experto trabajando solo</button>
+    <button class="opt">Necesita solamente el área de Producción</button>
+    <button class="opt">Necesita ser interdisciplinario: Ingeniería, Finanzas, Producción, Diseño y Mercadeo</button>
+    <div class="fb" data-for="ok">Correcto. Sin esa mirada cruzada de áreas no se junta la información que pide el DFM.</div>
+    <div class="fb" data-for="mal">Tiene que ser interdisciplinario: Ingeniería, Finanzas, Producción, Diseño y Mercadeo.</div>
+  </div>
+</div>
+
+<div class="fuente">
+  <span class="rotulo">Fuente primaria recomendada</span>
+  Presentación <em>Diseño para Manufacturabilidad</em>, Prof. Ing. Juan M. Dominici, Tecnología
+  Electrónica, F.I.E. "Gral. Div. Manuel N. Savio" (2023). Definición y lineamientos en las
+  páginas 2 a 6.
+</div>
+
+<p class="profe">
+  <strong>¿Algo no cierra?</strong> Preguntámelo — soy tu profe en esta materia. Puedo darte más
+  ejemplos de KISS aplicado a un caso real, repasar los ítems del DFE uno por uno, o simular
+  cómo te lo preguntarían en el oral. Solo pedímelo.
+</p>
+
+<nav class="nav">
+  <a class="izq" href="0012-ruido-emc.html">← Anterior: Ruido y EMC</a>
+  <a href="../reference/indice.html">Índice del curso</a>
+  <a class="der" href="0014-sintesis-seleccion.html">Siguiente: Síntesis y selección →</a>
+</nav>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

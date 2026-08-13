@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defensa de la PCB · Estación meteorológica — Tecnología Electrónica</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .pcb-hero {
+    margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--linea); border-radius: 10px;
+    background: linear-gradient(145deg, #f6f3e9, #edf2f7);
+  }
+  .pcb-hero img { display: block; width: 100%; border-radius: 6px; }
+  .pcb-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .pcb-card {
+    border: 1px solid var(--linea); border-radius: 8px; padding: 0.9rem 1rem;
+    background: #fff; break-inside: avoid;
+  }
+  .pcb-card h3 { margin: 0 0 0.35rem; color: var(--acento); font-size: 1rem; }
+  .pcb-card p, .pcb-card ul { margin-bottom: 0; }
+  .ref {
+    display: inline-block; padding: 0.06rem 0.38rem; border-radius: 999px;
+    background: var(--acento-cl); color: var(--acento); font: 700 0.72rem ui-monospace, monospace;
+  }
+  .guion {
+    border-left: 4px solid var(--verde); padding: 0.8rem 1rem; margin: 1rem 0;
+    background: #edf7ef; font-size: 0.96rem;
+  }
+  .guion .rotulo {
+    display: block; color: var(--verde); font-size: 0.78rem; font-weight: 800;
+    letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 0.35rem;
+  }
+  .limite {
+    border-left: 4px solid var(--rojo); padding: 0.8rem 1rem; margin: 1rem 0;
+    background: #fbf0f0;
+  }
+  .limite strong { color: var(--rojo); }
+  .numeros td:first-child { white-space: nowrap; font-weight: 700; color: var(--acento); }
+  .recorrido {
+    counter-reset: paso; list-style: none; padding: 0; margin: 1rem 0 1.5rem;
+  }
+  .recorrido li {
+    counter-increment: paso; position: relative; padding: 0.65rem 0.8rem 0.65rem 3.1rem;
+    margin: 0.45rem 0; background: #fff; border: 1px solid var(--linea); border-radius: 8px;
+  }
+  .recorrido li::before {
+    content: counter(paso); position: absolute; left: 0.8rem; top: 0.62rem;
+    width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%;
+    background: var(--acento); color: #fff; font: 800 0.8rem ui-monospace, monospace;
+  }
+  details {
+    border: 1px solid var(--linea); border-radius: 7px; padding: 0.65rem 0.8rem;
+    margin: 0.55rem 0; background: #fff;
+  }
+  details summary { cursor: pointer; font-weight: 700; color: var(--acento); }
+  details p { margin-bottom: 0.2rem; }
+  .placa-doble {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 1rem 0;
+  }
+  .placa-doble figure { margin: 0; }
+  .placa-doble img { width: 100%; display: block; border: 1px solid var(--linea); border-radius: 8px; }
+  @media (max-width: 700px) {
+    .pcb-grid, .placa-doble { grid-template-columns: 1fr; }
+  }
+  @media print {
+    details { break-inside: avoid; }
+    details > * { display: block; }
+  }
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <p class="unidad">Anexo práctico · Defensa de diseño para manufactura</p>
+  <h1>Cómo defender la PCB Rev A de la estación meteorológica</h1>
+</header>
+
+<p class="mision">Tu objetivo no es recitar una BOM. Es demostrar que entendés el recorrido de
+energía y señales, que cada decisión responde a un requisito y que sabés distinguir una fortaleza,
+un <em>tradeoff</em> y una limitación. La placa pertenece al TP final de Técnicas Digitales 2, pero
+la defendés usando el lenguaje de DFM aprendido en Tecnología Electrónica.</p>
+
+<div class="preguntas">
+  <span class="rotulo">Al terminar esta guía tenés que poder</span>
+  <ol>
+    <li>Presentar el propósito y la arquitectura de la placa en menos de un minuto.</li>
+    <li>Recorrer físicamente todos sus bloques sin perderte entre referencias.</li>
+    <li>Explicar por qué existen el LM393, los divisores, los jumpers y el MOSFET.</li>
+    <li>Justificar capas, pistas, THT, planos, conectores, test points y zona de antena.</li>
+    <li>Responder qué está verificado, qué falta validar y qué cambiarías en una Rev B.</li>
+  </ol>
+</div>
+
+<h2>1 · La apertura: qué problema resuelve</h2>
+
+<div class="guion">
+  <span class="rotulo">Respuesta oral de 40 segundos</span>
+  “Esta es una baseboard de dos capas para una estación meteorológica autónoma con ESP32. Reemplaza
+  el protoboard por una interconexión repetible, inspeccionable y fabricable. Integra alimentación
+  solar con batería 18650, medición de batería y panel, BME280 por I2C, acondicionamiento digital del
+  anemómetro, buzzer, LED, UART y doce puntos de prueba. Se eligieron componentes THT y módulos
+  reemplazables porque la Rev A prioriza montaje manual, diagnóstico y defensa académica. Para aplicar
+  U9 se organizó en seis bloques numerados, se normalizaron footprints y taladros, y se verificó la
+  paridad entre esquema y PCB además de ERC y DRC. Todavía requiere validación física, calibración y
+  ensayo de autonomía y RF.”
+</div>
+
+<div class="clave">
+  <span class="rotulo">La tesis de la placa</span>
+  No es “una estación industrial miniaturizada”. Es una <strong>Rev A académica, modular y
+  comprobable</strong>. Esa frase explica el tamaño, el uso de THT, los módulos externos, los
+  conectores, los jumpers y la cantidad de puntos de prueba.
+</div>
+
+<figure class="pcb-hero">
+  <img src="../assets/pcb-estacion-diagrama-bloques.svg"
+       alt="Diagrama en bloques de alimentación, ESP32, sensores, anemómetro y actuadores">
+  <figcaption>Primero explicá la función por bloques. Recién después bajá al componente individual.</figcaption>
+</figure>
+
+<h2>2 · Cómo recorrerla con el dedo</h2>
+
+<ol class="recorrido">
+  <li><strong>Entrada de energía:</strong> señalá <span class="ref">J1</span> panel y
+  <span class="ref">J2</span> batería 1S. Ambos llegan al módulo protegido TP4056 por
+  <span class="ref">J3</span>.</li>
+  <li><strong>Protección y encendido:</strong> distinguí <code>BAT−</code> de
+  <code>OUT−/GND</code>. Después seguí <span class="ref">SW1</span> y
+  <span class="ref">J4</span> hacia el boost ajustado a 5,00 V.</li>
+  <li><strong>Control:</strong> el ESP32 se monta removible sobre
+  <span class="ref">J5/J6</span>. VIN recibe 5 V; toda la lógica externa trabaja a 3,3 V.</li>
+  <li><strong>Sensores lentos:</strong> <span class="ref">J7</span> lleva 3V3, GND, SDA y SCL
+  al BME280. Los divisores de batería y panel entran por GPIO35 y GPIO36.</li>
+  <li><strong>Anemómetro:</strong> <span class="ref">J8</span> alimenta el LED IR;
+  <span class="ref">J9</span> recibe el fototransistor. El LM393 convierte la señal analógica
+  ruidosa en pulsos 0/3,3 V para GPIO27.</li>
+  <li><strong>Actuadores y diagnóstico:</strong> terminá en <span class="ref">J10</span> buzzer,
+  LED opcional, <span class="ref">J11</span> UART y los test points <span class="ref">TP1–TP12</span>.</li>
+</ol>
+
+<div class="placa-doble">
+  <figure>
+    <img src="../assets/pcb-estacion-frente.png" alt="Render del frente de la PCB de la estación meteorológica">
+    <figcaption>Frente actualizado: seis bloques numerados, THT accesible y recorrido visual de izquierda a derecha.</figcaption>
+  </figure>
+  <figure>
+    <img src="../assets/pcb-estacion-dorso.png" alt="Render del dorso de la PCB de la estación meteorológica">
+    <figcaption>Dorso actualizado: ruteo complementario, plano GND y vías pasantes; no hay componentes.</figcaption>
+  </figure>
+</div>
+
+<h2>3 · Alimentación: la cadena que no podés explicar mal</h2>
+
+<p>La energía sigue esta secuencia:</p>
+
+<div class="formula">panel / batería 1S → TP4056 protegido → SW1 → boost 5,00 V → VIN del ESP32 → 3,3 V</div>
+
+<div class="pcb-grid">
+  <div class="pcb-card">
+    <h3>¿Por qué batería 1S?</h3>
+    <p>El TP4056 carga una sola celda Li-ion. Una 18650 trabaja aproximadamente entre 3 y 4,2 V.
+    Dos celdas excederían la arquitectura prevista y serían inseguras para ese cargador.</p>
+  </div>
+  <div class="pcb-card">
+    <h3>¿Por qué boost a 5 V?</h3>
+    <p>La batería cae por debajo de 5 V. El boost estabiliza 5 V para entrar por VIN del DevKit,
+    cuyo regulador genera 3,3 V. Es simple y modular, aunque no es la solución más eficiente.</p>
+  </div>
+  <div class="pcb-card">
+    <h3>¿Por qué BAT− no es GND?</h3>
+    <p>En un TP4056 con protección, <code>OUT−</code> pasa por los MOSFET controlados por el circuito
+    protector. Unir <code>BAT−</code> con <code>OUT−</code> por la baseboard los puentearía y anularía
+    la protección de sobrecorriente, sobredescarga y cortocircuito.</p>
+  </div>
+  <div class="pcb-card">
+    <h3>¿Por qué módulos externos?</h3>
+    <p>TP4056, boost, BME280 y DevKit son reemplazables y reducen riesgo de diseño. A cambio ocupan
+    más espacio, agregan conectores y consumos propios, y dejan el comportamiento dependiente del
+    módulo comprado.</p>
+  </div>
+</div>
+
+<div class="limite">
+  <strong>Respuesta honesta:</strong> el TP4056 es una solución académica simple, no un cargador solar
+  con MPPT ni un administrador de <em>power path</em>. Alimentar la carga mientras carga puede alterar
+  la detección de fin de carga. Para un producto real usarías un cargador solar y gestión de carga
+  diseñados para ese régimen.
+</div>
+
+<h2>4 · ADC: medir sin quemar el ESP32</h2>
+
+<table>
+  <thead><tr><th>Canal</th><th>Red</th><th>Resultado</th><th>Por qué</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Batería / GPIO35</td>
+      <td>100 kΩ / 100 kΩ + 100 nF</td>
+      <td><code>VADC = VBAT / 2</code>; 4,2 V → 2,1 V</td>
+      <td>Protege el ADC de 3,3 V y consume sólo unos 21 µA.</td>
+    </tr>
+    <tr>
+      <td>Panel / GPIO36</td>
+      <td>100 kΩ / 47 kΩ + 100 nF</td>
+      <td><code>VPANEL = VADC × 3,1277</code>; límite teórico 10,32 V</td>
+      <td>Deja margen sobre los 6–7 V en vacío esperables del panel.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Los resistores altos reducen consumo, pero presentan alta impedancia al ADC. Por eso
+<span class="ref">C1/C2</span> filtran ruido y actúan como reserva local de carga para el muestreo.
+Los jumpers <span class="ref">JP1/JP2</span> desconectan los divisores durante ensayos de bajo consumo.
+El ADC del ESP32 no es metrológico: se calibra contra multímetro corrigiendo pendiente y offset.</p>
+
+<div class="guion">
+  <span class="rotulo">Si te preguntan por el margen</span>
+  “El divisor no hace a la entrada indestructible. Es seguro dentro del rango especificado para este
+  panel. No hay clamp ni TVS en el ADC; una sobretensión o una conexión equivocada sigue siendo una
+  limitación de la Rev A.”
+</div>
+
+<h2>5 · Anemómetro: por qué no entra directo al GPIO</h2>
+
+<p>El LED <span class="ref">IR383</span> emite a través del disco ranurado. El fototransistor
+<span class="ref">PT-334-6B</span> entrega <code>ANEMO_RAW</code>, una señal lenta y sensible a luz,
+distancia y ruido. El comparador crea una decisión digital robusta:</p>
+
+<table>
+  <thead><tr><th>Elemento</th><th>Función</th><th>Justificación oral</th></tr></thead>
+  <tbody>
+    <tr><td>R5 = 220 Ω</td><td>Limita corriente del IR</td><td>Aproximadamente 9 mA con GPIO de 3,3 V y caída IR cercana a 1,2 V.</td></tr>
+    <tr><td>R6 = 10 kΩ</td><td>Pull-up del fototransistor</td><td>Convierte su corriente en tensión 0–3,3 V.</td></tr>
+    <tr><td>C3 = 1 nF</td><td>Filtro de ruido rápido</td><td>Rechaza interferencias breves; no sustituye la histéresis.</td></tr>
+    <tr><td>RV1 = 10 kΩ</td><td>Umbral ajustable</td><td>Permite calibrar con la mecánica y la iluminación reales.</td></tr>
+    <tr><td>U1 = LM393</td><td>Comparación analógico/digital</td><td>Forma flancos limpios para contar por interrupción.</td></tr>
+    <tr><td>R8 = 470 kΩ</td><td>Realimentación positiva</td><td>Agrega histéresis y evita múltiples flancos cerca del umbral.</td></tr>
+    <tr><td>R7 = 10 kΩ</td><td>Pull-up de salida a 3V3</td><td>La salida open collector no genera sola el nivel alto.</td></tr>
+    <tr><td>C4 = 100 nF</td><td>Desacople del LM393</td><td>Entrega corriente local durante transitorios y desacopla ruido de alimentación.</td></tr>
+  </tbody>
+</table>
+
+<div class="clave">
+  <span class="rotulo">La repregunta clásica: ¿LM393 a 5 V y GPIO a 3,3 V?</span>
+  El LM393 necesita margen de modo común: con 5 V puede comparar señales dentro de 0–3,3 V. Su salida
+  es <strong>colector abierto</strong>, así que R7 define el “1” en 3,3 V aunque el integrado se alimente
+  con 5 V. Nunca se lleva 5 V al GPIO. Esto coincide con la arquitectura publicada por TI para el
+  comparador <a href="https://www.ti.com/product/LM393">LM393</a>.
+</div>
+
+<p>GPIO27 recibe <code>ANEMO_DIGITAL</code> y cuenta flancos por interrupción. Así no depende de que
+el programa consulte justo cuando pasa una ranura. La conversión final requiere el número de ranuras,
+radio del rotor y un <strong>factor de calibración aerodinámica medido</strong>; la geometría sola no
+garantiza velocidad exacta.</p>
+
+<h2>6 · BME280, buzzer, LED y comunicaciones</h2>
+
+<div class="pcb-grid">
+  <div class="pcb-card">
+    <h3>BME280 por I2C</h3>
+    <p><span class="ref">J7</span> lleva 3V3, GND, SDA/GPIO21 y SCL/GPIO22. R12/R13 son pull-ups
+    de 4,7 kΩ DNP: se montan sólo si el breakout no los trae, evitando duplicarlos innecesariamente.</p>
+  </div>
+  <div class="pcb-card">
+    <h3>Buzzer con Q1</h3>
+    <p>GPIO25 maneja la compuerta del 2N7000 por R9. Q1 conmuta el retorno del buzzer de 5 V sin cargar
+    al GPIO. R10 asegura apagado durante reset. D1 es DNP para piezo y se monta con carga magnética.</p>
+  </div>
+  <div class="pcb-card">
+    <h3>LED opcional</h3>
+    <p>JP3 permite desconectar el LED y R11 durante mediciones de consumo. Comparte PWM con el buzzer:
+    es una decisión simple para señalización, no dos actuadores independientes simultáneos.</p>
+  </div>
+  <div class="pcb-card">
+    <h3>UART, USB y WiFi</h3>
+    <p>J11 expone UART de 3,3 V y el USB del DevKit queda libre en el borde. WiFi no se enruta en la
+    baseboard: la radio y su adaptación ya viven dentro del módulo ESP32.</p>
+  </div>
+</div>
+
+<h2>7 · Inventario completo: referencia por referencia</h2>
+
+<div class="tabla-scroll" role="region" aria-label="Inventario completo de la placa" tabindex="0">
+<table class="matriz-equivalente">
+  <thead><tr><th>Grupo</th><th>Referencias</th><th>Qué hacen</th><th>Por qué están así</th></tr></thead>
+  <tbody>
+    <tr><th>Entradas</th><td>J1, J2</td><td>Panel y batería 1S</td><td>Borneras de 5 mm: polaridad visible, cable grueso y montaje manual.</td></tr>
+    <tr><th>Potencia</th><td>J3, SW1, J4</td><td>TP4056, encendido y boost</td><td>Módulos removibles; SW1 SPDT usado como SPST deja un pad libre.</td></tr>
+    <tr><th>Control</th><td>J5, J6</td><td>Zócalos del DevKit</td><td>ESP32 reemplazable, USB accesible y sin soldarlo de forma permanente.</td></tr>
+    <tr><th>Ambiente</th><td>J7, R12, R13</td><td>BME280 I2C y pull-ups DNP</td><td>El sensor puede alejarse de fuentes de calor; una sola pareja de pull-ups en el bus.</td></tr>
+    <tr><th>ADC panel</th><td>JP2, R1, R2, C1</td><td>Habilitación, divisor y filtro</td><td>Escala ×3,1277 con bajo consumo y filtrado local.</td></tr>
+    <tr><th>ADC batería</th><td>JP1, R3, R4, C2</td><td>Habilitación, divisor y filtro</td><td>Escala ×2 con sólo unos 21 µA a batería llena.</td></tr>
+    <tr><th>Emisor óptico</th><td>J8, R5</td><td>LED IR con corriente limitada</td><td>GPIO26 puede apagarlo fuera de la ventana de medición.</td></tr>
+    <tr><th>Receptor óptico</th><td>J9, R6, C3</td><td>Fototransistor, pull-up y filtro</td><td>Entrega una señal raw medible antes del comparador.</td></tr>
+    <tr><th>Comparador</th><td>RV1, U1, R7, R8, C4</td><td>Umbral, digitalización, histéresis y desacople</td><td>Un pulso limpio por ranura, ajustable a la mecánica real.</td></tr>
+    <tr><th>Buzzer</th><td>J10, R9, R10, Q1, D1</td><td>Driver low-side y protección opcional</td><td>Separa la carga de 5 V del GPIO de 3,3 V.</td></tr>
+    <tr><th>Estado</th><td>JP3, R11, D2</td><td>LED verde habilitable</td><td>Diagnóstico visible sin imponer consumo permanente.</td></tr>
+    <tr><th>Depuración</th><td>J11, TP1–TP12</td><td>UART y nodos críticos</td><td>Facilitan puesta en marcha, medición y aislamiento de fallas.</td></tr>
+    <tr><th>Mecánica</th><td>H1–H4</td><td>Cuatro agujeros NPTH de 3,2 mm</td><td>Separadores M3 sin metalizar ni unirlos eléctricamente.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>8 · Qué cambió para alinearla mejor con U9</h2>
+
+<table>
+  <thead><tr><th>Cambio verificable</th><th>Principio de U9 aplicado</th><th>Resultado</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Placa de 180 × 110 a 160 × 110 mm</td>
+      <td>KISS, costo y aprovechamiento del material</td>
+      <td>Reduce el área un 11,1 % sin abandonar montaje manual ni acceso a test points.</td>
+    </tr>
+    <tr>
+      <td>Seis áreas numeradas en serigrafía</td>
+      <td>Dividir el PCB en bloques funcionales</td>
+      <td>POWER, ESP32, ADC, ANEMOMETER, I2C/UART y ACTUATORS se recorren sin perseguir pistas.</td>
+    </tr>
+    <tr>
+      <td>Marcos de bloque en <code>Dwgs.User</code></td>
+      <td>Inspección y documentación de ensamble</td>
+      <td>Los planos muestran límites funcionales sin recargar la serigrafía fabricada.</td>
+    </tr>
+    <tr>
+      <td>Biblioteca local <code>WeatherStation.pretty</code></td>
+      <td>Adecuar cada componente real y preservar portabilidad</td>
+      <td>Footprints controlados, con courtyards y sin modificar bibliotecas del sistema.</td>
+    </tr>
+    <tr>
+      <td>Taladros PTH normalizados a 1,00 y 1,50 mm</td>
+      <td>Acotar variedad de perforados y simplificar fabricación</td>
+      <td>Se pasó de muchos diámetros a dos PTH, más vía de 0,45 mm y M3 NPTH de 3,20 mm.</td>
+    </tr>
+    <tr>
+      <td>De 4 a 40 vías pasantes</td>
+      <td>Interconectar planos y controlar caminos de retorno</td>
+      <td>Mayor stitching de GND y transiciones sin recurrir a microvías ni procesos especiales.</td>
+    </tr>
+    <tr>
+      <td>Vías excluidas bajo footprints</td>
+      <td>No colocar vías debajo de componentes</td>
+      <td>La auditoría geométrica informa cero vías dentro del área física de componentes.</td>
+    </tr>
+    <tr>
+      <td>Paridad SCH–PCB con cero diferencias</td>
+      <td>Vincular esquema y PCB para permitir revisiones seguras</td>
+      <td>Evita que un DRC limpio esconda nombres, pines o conexiones divergentes del esquema.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="guion">
+  <span class="rotulo">Cómo resumir la actualización</span>
+  “No se embelleció solamente el render: se redujo área, se estandarizó la fabricación, se hizo
+  explícita la organización funcional y se agregó una comprobación que antes faltaba —la paridad
+  completa entre SCH y PCB—. Cada cambio tiene criterio, evidencia y límite en la matriz U9.”
+</div>
+
+<h2>9 · DFM aplicado a esta placa</h2>
+
+<table>
+  <thead><tr><th>Decisión observable</th><th>Beneficio DFM/DFE</th><th>Tradeoff</th></tr></thead>
+  <tbody>
+    <tr><td>FR4, 1,6 mm, 2 capas, cobre 1 oz</td><td>Stackup estándar, económico y disponible.</td><td>No ofrece un plano GND interno dedicado como una placa de 4 capas.</td></tr>
+    <tr><td>Todo THT y de un solo lado</td><td>Soldadura manual, inspección y reparación sencillas.</td><td>Más área, perforaciones y costo que una versión SMD compacta.</td></tr>
+    <tr><td>Señales 0,35 mm; potencia 0,8–1,2 mm</td><td>Margen mecánico y menor caída en alimentación.</td><td>Ocupa más espacio; se acepta porque la placa es grande.</td></tr>
+    <tr><td>Planos GND y 40 vías pasantes</td><td>Retornos cortos, stitching entre capas y proceso convencional.</td><td>Las trazas del dorso todavía interrumpen parcialmente el plano.</td></tr>
+    <tr><td>Biblioteca local con courtyards</td><td>Taladros, anillos y separación física quedan controlados por el proyecto.</td><td>Hay que mantener esa biblioteca sincronizada con las piezas compradas.</td></tr>
+    <tr><td>PTH de 1,00/1,50 mm; sin microvías</td><td>Reduce herramientas de perforado y evita procesos especiales.</td><td>No busca la densidad de una placa SMD.</td></tr>
+    <tr><td>Seis bloques numerados</td><td>Facilita ubicación, ensamble, revisión y explicación.</td><td>La serigrafía debe conservarse legible tras montar los módulos.</td></tr>
+    <tr><td>Conectores al borde y USB despejado</td><td>Cableado, montaje y servicio accesibles.</td><td>El tamaño queda condicionado por accesibilidad.</td></tr>
+    <tr><td>Serigrafía con nombres, polaridades y avisos</td><td>Reduce errores de ensamble y puesta en marcha.</td><td>Requiere revisar que siga legible tras montar módulos.</td></tr>
+    <tr><td>12 test points y 3 jumpers</td><td>Diseño para prueba y medición de consumo.</td><td>Aumenta BOM y superficie.</td></tr>
+    <tr><td>DNP para opciones</td><td>Una sola PCB admite variantes de sensor/actuador.</td><td>Exige control estricto de BOM y documentación.</td></tr>
+    <tr><td>Cuatro M3 y zócalos removibles</td><td>Robustez mecánica, mantenimiento y reemplazo.</td><td>Más volumen que una integración definitiva.</td></tr>
+  </tbody>
+</table>
+
+<div class="clave">
+  <span class="rotulo">¿Por qué plano GND y no una estrella literal?</span>
+  U9 muestra la masa estrella como una topología útil, no como una receta universal. En esta placa,
+  el ESP32 y sus flancos digitales necesitan un retorno corto y continuo: cortar GND en ramas
+  alargaría el camino y aumentaría el área de lazo. La separación funcional se obtiene colocando
+  por bloques, alejando ADC/anemómetro de potencia, dejando el boost switching fuera de la placa y
+  manteniendo <code>BAT−</code>/<code>PANEL−</code> separados del GND protegido donde corresponde.
+</div>
+
+<div class="clave">
+  <span class="rotulo">Antena del ESP32</span>
+  El extremo de antena queda hacia el borde superior y existe una exclusión de cobre de aproximadamente
+  35 × 20 mm en ambas capas. Es una decisión correcta de mitigación. Sin embargo, la guía oficial de
+  <a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html">Espressif</a>
+  recomienda que la antena sobresalga o quede lo más cerca posible del borde, con al menos 15 mm libres
+  alrededor si no sobresale, y exige ensayar alcance en el producto y gabinete finales. Por eso se
+  declara “zona libre”, no “RF validada”.
+</div>
+
+<h2>10 · Los números que vale la pena conocer</h2>
+
+<table class="numeros">
+  <tbody>
+    <tr><td>160 × 110 mm</td><td>Área reducida 11,1 % respecto de la versión anterior, conservando acceso manual.</td></tr>
+    <tr><td>2 capas</td><td>Cobre frontal y dorsal con rellenos GND; sin capas internas.</td></tr>
+    <tr><td>FR4 1,6 mm / 1 oz</td><td>Especificación industrial estándar y económica.</td></tr>
+    <tr><td>0,35 mm</td><td>Ancho mínimo de pistas de señal.</td></tr>
+    <tr><td>0,8–1,2 mm</td><td>Pistas de alimentación.</td></tr>
+    <tr><td>0,20 mm</td><td>Regla mínima configurada; el reporte estadístico mide 0,268 mm entre pistas.</td></tr>
+    <tr><td>49 THT + 4 no clasificados</td><td>53 footprints totales, sin componentes SMD.</td></tr>
+    <tr><td>132 pads THT</td><td>Montaje principalmente manual.</td></tr>
+    <tr><td>40 vías de 0,45 mm</td><td>Stitching/transiciones pasantes; sin ciegas, enterradas ni microvías.</td></tr>
+    <tr><td>PTH 1,00/1,50 mm</td><td>Sólo dos diámetros metalizados para componentes.</td></tr>
+    <tr><td>4 NPTH de 3,2 mm</td><td>Fijaciones M3 separadas del circuito.</td></tr>
+    <tr><td>12 test points</td><td>GND, 5V, 3V3, entradas, ADC, señales ópticas e I2C.</td></tr>
+  </tbody>
+</table>
+
+<h2>11 · Qué demuestran ERC, DRC, paridad y los archivos de fabricación</h2>
+
+<p>El paquete contiene Gerbers de cobre/máscara/serigrafía/contorno, taladros Excellon PTH y NPTH,
+BOM, posiciones, planos de ensamble y reportes. El estado guardado informa:</p>
+
+<ul>
+  <li><strong>ERC:</strong> 0 errores y 0 advertencias eléctricas.</li>
+  <li><strong>DRC:</strong> 0 violaciones, 0 pads desconectados y 0 errores de footprint.</li>
+  <li><strong>Paridad SCH–PCB:</strong> 0 diferencias entre los dos modelos del circuito.</li>
+  <li><strong>Auditoría geométrica:</strong> 0 vías bajo footprints y courtyards comprobados por DRC.</li>
+  <li><strong>Ruteo:</strong> todas las redes están conectadas y el fabricante recibe capas y taladros separados.</li>
+</ul>
+
+<div class="limite">
+  <strong>No digas “está validada porque DRC da cero”.</strong> ERC/DRC verifican reglas modeladas,
+  no polaridades reales, pinout del módulo comprado, soldabilidad, temperatura, ruido, alcance WiFi
+  ni autonomía. Los courtyards ya existen y sus superposiciones se controlan; las exclusiones restantes
+  se limitan a geometrías de tuning y coherencia de filtros/tipo de footprint. Siguen siendo obligatorias
+  la inspección Gerber, la impresión 1:1 y la prueba física.
+</div>
+
+<h2>12 · Repreguntas probables</h2>
+
+<details>
+  <summary>¿Por qué la placa es tan grande si DFM busca bajar costos?</summary>
+  <p>Ya se redujo de 180 a 160 mm de ancho, un 11,1 % de área. Se conservó 110 mm de alto porque esta
+  Rev A optimiza montaje manual, inspección, test y exposición académica, no volumen. Una Rev B de
+  producción todavía podría usar SMD y buscar un panel estándar menor.</p>
+</details>
+
+<details>
+  <summary>¿Por qué dos capas y no cuatro?</summary>
+  <p>Las señales externas son lentas y la RF está integrada en el módulo ESP32. Dos capas reducen costo
+  y alcanzan para la baseboard. Cuatro capas mejorarían integridad de retorno y EMC, pero no se justifican
+  para esta Rev A académica.</p>
+</details>
+
+<details>
+  <summary>¿Por qué no alcanza con ERC y DRC?</summary>
+  <p>Porque comprueban reglas distintas, pero no necesariamente que esquema y PCB describan exactamente
+  el mismo circuito. La revisión actual agregó paridad SCH–PCB y encontró/corrigió divergencias que
+  ERC y DRC ordinario no detectaban. Aun con las tres comprobaciones falta el prototipo físico.</p>
+</details>
+
+<details>
+  <summary>¿Por qué THT en vez de SMD?</summary>
+  <p>Porque se ensambla y repara a mano, se inspecciona visualmente y sirve para explicar. SMD sería
+  menor y más barato en volumen, pero requeriría otra estrategia de ensamble.</p>
+</details>
+
+<details>
+  <summary>¿Qué significa DNP?</summary>
+  <p><em>Do Not Populate</em>: el footprint existe pero el componente no se monta en la variante base.
+  D1 depende del tipo de buzzer; R12/R13 dependen de si el breakout BME280 ya trae pull-ups.</p>
+</details>
+
+<details>
+  <summary>¿Por qué tantos puntos de prueba?</summary>
+  <p>Porque la puesta en marcha se hace por etapas. Permiten separar potencia, ADC, señal raw, señal
+  digital e I2C sin depender del firmware completo. Es DFT: diseño para prueba, parte de DFE.</p>
+</details>
+
+<details>
+  <summary>¿Qué falla si se confunde BAT− con OUT−?</summary>
+  <p>Se crea un camino externo alrededor de los MOSFET de protección del módulo y la batería deja de
+  quedar aislada ante las condiciones que debería cortar el protector.</p>
+</details>
+
+<details>
+  <summary>¿El 2N7000 siempre sirve para cualquier buzzer?</summary>
+  <p>No. Para el piezo pequeño previsto, el driver es razonable. Si aumenta la corriente o cambia a
+  una carga magnética, hay que verificar corriente, RDS(on) a VGS=3,3 V, disipación y diodo; quizá
+  convenga un MOSFET logic-level especificado a 2,5/3,3 V.</p>
+</details>
+
+<details>
+  <summary>¿La estación ya es apta para intemperie?</summary>
+  <p>No. Faltan gabinete, conectores sellados, protección contra condensación, recubrimiento,
+  estudio térmico y validación ambiental. El BME280 externo también necesita una cámara que lo
+  proteja de lluvia sin impedir el intercambio con el aire.</p>
+</details>
+
+<details>
+  <summary>¿Qué cambiarías en una Rev B?</summary>
+  <p>Cargador solar con power path, protección de polaridad/ESD, MOSFET garantizado a 3,3 V,
+  menor tamaño/SMD, mejor estrategia RF, medición de corriente, conectores para exterior y
+  validación física/ambiental. Los courtyards y taladros normalizados ya no son deuda de esta Rev A.</p>
+</details>
+
+<h2>13 · Guion de exposición de cinco minutos</h2>
+
+<table>
+  <thead><tr><th>Tiempo</th><th>Qué mostrás</th><th>Mensaje</th></tr></thead>
+  <tbody>
+    <tr><td>0:00–0:40</td><td>Placa completa</td><td>Problema, propósito y tesis “Rev A modular y comprobable”.</td></tr>
+    <tr><td>0:40–1:30</td><td>J1 → J4 → ESP32</td><td>Cadena de energía, batería 1S, protección y boost.</td></tr>
+    <tr><td>1:30–2:40</td><td>ADC, BME280 y anemómetro</td><td>Cómo se protegen entradas y por qué existe el comparador.</td></tr>
+    <tr><td>2:40–3:20</td><td>Buzzer, LED, UART y test points</td><td>Actuación, diagnóstico y bajo consumo.</td></tr>
+    <tr><td>3:20–4:20</td><td>Layout y dorso</td><td>Seis bloques, THT, planos, 40 vías, taladros normalizados y antena.</td></tr>
+    <tr><td>4:20–5:00</td><td>Reportes y cierre</td><td>ERC, DRC, paridad, paquete fab, límites y mejoras Rev B.</td></tr>
+  </tbody>
+</table>
+
+<h2>14 · Autoevaluación</h2>
+
+<div class="quiz">
+  <h3>Recuperá de memoria sin mirar la placa</h3>
+
+  <div class="q" data-correcta="0">
+    <p>1. ¿Por qué BAT− debe quedar separado de OUT−/GND?</p>
+    <button class="opt">Para conservar activos los MOSFET de protección del TP4056</button>
+    <button class="opt">Para elevar la tensión disponible antes del convertidor boost</button>
+    <button class="opt">Para reducir el ruido medido por el sensor BME280</button>
+    <div class="fb" data-for="ok">Exacto. Unirlos por la baseboard puentearía el camino de protección.</div>
+    <div class="fb" data-for="mal">La razón es conservar la protección del módulo; no es regulación ni filtrado.</div>
+  </div>
+
+  <div class="q" data-correcta="1">
+    <p>2. ¿Por qué la salida del LM393 puede conectarse a un GPIO de 3,3 V?</p>
+    <button class="opt">Porque el integrado regula internamente todas sus salidas a 3,3 V</button>
+    <button class="opt">Porque su colector abierto usa un pull-up externo a 3,3 V</button>
+    <button class="opt">Porque el ESP32 acepta normalmente señales digitales directas de 5 V</button>
+    <div class="fb" data-for="ok">Bien. R7 crea el nivel alto a 3,3 V; el comparador sólo tira hacia abajo.</div>
+    <div class="fb" data-for="mal">El ESP32 no es tolerante a 5 V. La clave es salida open collector + pull-up a 3V3.</div>
+  </div>
+
+  <div class="q" data-correcta="2">
+    <p>3. ¿Qué prueba realmente un DRC con cero violaciones?</p>
+    <button class="opt">Prueba que la placa funcionará físicamente sin ninguna calibración posterior</button>
+    <button class="opt">Prueba que todos los módulos comerciales tienen exactamente igual pinout</button>
+    <button class="opt">Prueba que el layout cumple las reglas digitales que fueron configuradas</button>
+    <div class="fb" data-for="ok">Correcto. Es evidencia necesaria, pero limitada a reglas y modelos.</div>
+    <div class="fb" data-for="mal">DRC no ensaya hardware ni módulos reales: sólo verifica las reglas configuradas.</div>
+  </div>
+
+  <div class="q" data-correcta="0">
+    <p>4. ¿Cuál es la razón principal para usar THT en esta Rev A?</p>
+    <button class="opt">Facilitar montaje manual, inspección, explicación y reparación del prototipo</button>
+    <button class="opt">Alcanzar mayor densidad y reducir drásticamente el área del circuito</button>
+    <button class="opt">Eliminar la necesidad de perforar la placa durante su fabricación</button>
+    <div class="fb" data-for="ok">Exacto. Se optimizó para el contexto académico, no para volumen.</div>
+    <div class="fb" data-for="mal">THT ocupa más y necesita taladros; su ventaja acá es la accesibilidad manual.</div>
+  </div>
+
+  <div class="q" data-correcta="1">
+    <p>5. ¿Por qué R8 agrega histéresis al comparador del anemómetro?</p>
+    <button class="opt">Para aumentar permanentemente la corriente que atraviesa el LED infrarrojo</button>
+    <button class="opt">Para evitar múltiples conmutaciones cuando la señal ronda el umbral</button>
+    <button class="opt">Para convertir directamente las revoluciones medidas en velocidad del viento</button>
+    <div class="fb" data-for="ok">Bien. Se crean umbrales distintos de subida y bajada, evitando chatter.</div>
+    <div class="fb" data-for="mal">La histéresis limpia la decisión cerca del umbral; no controla LED ni calcula velocidad.</div>
+  </div>
+
+  <div class="q" data-correcta="2">
+    <p>6. ¿Cuál es la afirmación correcta sobre la antena del ESP32?</p>
+    <button class="opt">La exclusión de cobre garantiza por sí sola cualquier alcance inalámbrico</button>
+    <button class="opt">Los planos de cobre deben continuar completos debajo de toda la antena</button>
+    <button class="opt">El keepout reduce interferencia, pero el conjunto final necesita ensayo RF</button>
+    <div class="fb" data-for="ok">Correcto. El gabinete y el montaje final también modifican la antena.</div>
+    <div class="fb" data-for="mal">El keepout es necesario, no una certificación de alcance ni una razón para poner cobre debajo.</div>
+  </div>
+
+  <div class="q" data-correcta="1">
+    <p>7. ¿Qué aporta comprobar la paridad entre el esquema y el PCB?</p>
+    <button class="opt">Demuestra que la placa física ya funciona bajo cualquier condición ambiental</button>
+    <button class="opt">Detecta diferencias de componentes, pines y redes entre ambos modelos</button>
+    <button class="opt">Reemplaza completamente el ERC, el DRC y la inspección del prototipo</button>
+    <div class="fb" data-for="ok">Exacto. ERC, DRC y paridad controlan problemas distintos y se complementan.</div>
+    <div class="fb" data-for="mal">La paridad compara SCH contra PCB; no ensaya hardware ni reemplaza los otros controles.</div>
+  </div>
+</div>
+
+<div class="memorizar">
+  <span class="rotulo">La frase final</span>
+  “La placa es fabricable porque usa procesos estándar, footprints controlados y documentación de
+  producción; es coherente porque ERC, DRC y paridad SCH–PCB están en cero; es comprobable porque expone
+  nodos y permite ensayos por etapas; y sigue siendo una Rev A porque todavía debe demostrar en hardware
+  autonomía, calibración, RF, térmica y comportamiento ambiental.”
+</div>
+
+<div class="fuente">
+  <span class="rotulo">Fuentes primarias verificadas</span>
+  Proyecto KiCad y documentación local:
+  <a href="../../TD2/TP_Final/PCB_Estacion_Meteorologica/README.md">README técnico</a>,
+  <a href="../../TD2/TP_Final/PCB_Estacion_Meteorologica/documentacion/MEMORIA_TECNICA_PCB.md">memoria técnica</a>,
+  <a href="../../TD2/TP_Final/PCB_Estacion_Meteorologica/documentacion/PINOUT_Y_CONECTORES.md">pinout</a>,
+  <a href="../../TD2/TP_Final/PCB_Estacion_Meteorologica/documentacion/ENSAMBLE_Y_PRUEBA.md">ensamble y prueba</a>,
+  <a href="../../TD2/TP_Final/PCB_Estacion_Meteorologica/fabricacion/README_FABRICACION.md">paquete de fabricación</a>,
+  <a href="../../TD2/TP_Final/PCB_Estacion_Meteorologica/documentacion/MATRIZ_DFM_U9.md">matriz de trazabilidad U9</a> y
+  <a href="../../TD2/TP_Final/PCB_Estacion_Meteorologica/documentacion/GUIA_DEFENSA_VISUAL.md">guía visual del PCB</a>.
+  Contraste externo: documentación oficial de
+  <a href="https://www.ti.com/product/LM393">TI para LM393</a> y
+  <a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html">Espressif para layout y antena</a>.
+</div>
+
+<p class="profe">
+  <strong>Próximo paso:</strong> no releas la guía. Intentá dar el guion de cinco minutos mirando sólo
+  el render. Después pedime que te tome el oral: voy a interrumpirte con las repreguntas de esta página
+  hasta que puedas justificar cada decisión sin memorizar frases sueltas.
+</p>
+
+<nav class="nav">
+  <a class="izq" href="0013-diseno-manufactura.html">← Teoría DFM</a>
+  <a href="../reference/indice.html">Índice del curso</a>
+  <a class="der" href="../reference/defensa-pcb-estacion.html">Machete de una página →</a>
+</nav>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Circuitos equivalentes — Tecnología Electrónica</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <p class="unidad">Unidad 2 · Lección 2 de 14</p>
+  <h1>Circuitos equivalentes: qué es en verdad una R, una L y un C</h1>
+</header>
+
+<p class="mision">Spoiler para informáticos: <strong>no existe</strong> la resistencia pura, el capacitor puro
+ni la bobina pura. Cada componente real es, siempre, un mismo circuito RLC con un elemento que domina y dos
+que se cuelan como "ruido" fuera de rango. Entender esto es la base de toda la unidad: todo lo que viene
+después (medición de componentes, filtros, ESR) sale de esta idea única.</p>
+
+<div class="preguntas">
+  <span class="rotulo">Preguntas del final que cubre esta lección (sección 2)</span>
+  <ol>
+    <li>Describí el circuito equivalente de una R, una L y un C. Explicá qué representa cada elemento.</li>
+    <li>Qué es el ESR de un capacitor. Curva ESR vs frecuencia: describí qué es cada parte de la curva y
+    dónde ocurre el mínimo.</li>
+    <li>Curva de |Z| vs Frecuencia de un capacitor, de una bobina y de una resistencia. Significado de
+    cada parte de la curva.</li>
+    <li>TP: ¿En qué se basa el funcionamiento de un miliohmímetro? ¿En qué se basa un LCR?</li>
+  </ol>
+</div>
+
+<h2>1 · El circuito equivalente general</h2>
+
+<p>La cátedra lo dice sin vueltas: "no existen ni resistores, ni capacitores, ni bobinas como componentes
+reales individuales, lo único que existe es el conjunto de estos tres elementos combinados"
+<sup class="cita"><a href="#f1">[U2·2]</a></sup>. Todo componente pasivo real responde al mismo esqueleto:
+un elemento dominante (R, L o C, según lo que quisiste fabricar) más elementos parásitos que aparecen
+fuera del rango de frecuencia para el que fue diseñado.</p>
+
+<figure class="circuito-equivalente">
+  <svg viewBox="0 0 820 340" role="img" aria-labelledby="titulo-circuito descripcion-circuito">
+    <title id="titulo-circuito">Circuito equivalente general de un componente pasivo real</title>
+    <desc id="descripcion-circuito">
+      Entre la entrada y el nodo intermedio hay dos ramas en paralelo: arriba, una resistencia R
+      seguida por una inductancia L; abajo, un capacitor C. Una resistencia Rpfe opcional queda
+      en paralelo solamente con L. Desde el nodo hasta la salida, ESR y Ls están en serie.
+    </desc>
+
+    <rect class="circuito-zona" x="20" y="48" width="455" height="230" rx="12"/>
+    <rect class="circuito-zona circuito-zona-serie" x="495" y="90" width="305" height="145" rx="12"/>
+
+    <text class="circuito-zona-titulo" x="247" y="266" text-anchor="middle">BLOQUE PRINCIPAL: (R + L) EN PARALELO CON C</text>
+    <text class="circuito-zona-titulo" x="647" y="222" text-anchor="middle">PARÁSITOS EN SERIE</text>
+
+    <!-- Entrada y bifurcación de las dos ramas paralelas -->
+    <circle class="circuito-terminal" cx="48" cy="158" r="5"/>
+    <line class="circuito-cable" x1="53" y1="158" x2="96" y2="158"/>
+    <line class="circuito-cable" x1="96" y1="98" x2="96" y2="224"/>
+    <text class="circuito-terminal-texto" x="48" y="185" text-anchor="middle">ENTRADA</text>
+
+    <!-- Rama superior: R seguida por L -->
+    <line class="circuito-cable" x1="96" y1="98" x2="132" y2="98"/>
+    <path class="circuito-componente circuito-r" d="M132 98 L144 82 L160 114 L176 82 L192 114 L208 82 L220 98"/>
+    <line class="circuito-cable" x1="220" y1="98" x2="255" y2="98"/>
+    <path class="circuito-componente circuito-l" d="M255 98
+      C255 78 281 78 281 98
+      C281 78 307 78 307 98
+      C307 78 333 78 333 98
+      C333 78 359 78 359 98"/>
+    <line class="circuito-cable" x1="359" y1="98" x2="440" y2="98"/>
+    <text class="circuito-etiqueta" x="176" y="73" text-anchor="middle">1 · R</text>
+    <text class="circuito-etiqueta" x="307" y="73" text-anchor="middle">2 · L</text>
+
+    <!-- Rama inferior: C -->
+    <line class="circuito-cable" x1="96" y1="224" x2="238" y2="224"/>
+    <line class="circuito-componente circuito-c" x1="238" y1="198" x2="238" y2="250"/>
+    <line class="circuito-componente circuito-c" x1="264" y1="198" x2="264" y2="250"/>
+    <line class="circuito-cable" x1="264" y1="224" x2="440" y2="224"/>
+    <text class="circuito-etiqueta" x="251" y="188" text-anchor="middle">3 · C</text>
+
+    <!-- Rpfe opcional: en paralelo sólo con L -->
+    <circle class="circuito-nodo-secundario" cx="238" cy="98" r="4"/>
+    <path class="circuito-opcional" d="M238 98 V54 H264"/>
+    <path class="circuito-opcional circuito-r" d="M264 54 L276 40 L292 68 L308 40 L324 68 L340 40 L352 54"/>
+    <path class="circuito-opcional" d="M352 54 H390 V98"/>
+    <text class="circuito-etiqueta circuito-etiqueta-opcional" x="308" y="28" text-anchor="middle">4 · Rpfe · sólo con núcleo ferromagnético</text>
+
+    <!-- Nodo de reunión y rama serie de salida -->
+    <line class="circuito-cable" x1="440" y1="98" x2="440" y2="224"/>
+    <circle class="circuito-nodo" cx="440" cy="158" r="6"/>
+    <text class="circuito-terminal-texto" x="440" y="301" text-anchor="middle">NODO INTERMEDIO</text>
+    <line class="circuito-guia" x1="440" y1="286" x2="440" y2="168"/>
+
+    <line class="circuito-cable" x1="446" y1="158" x2="520" y2="158"/>
+    <path class="circuito-componente circuito-esr" d="M520 158 L532 142 L548 174 L564 142 L580 174 L596 142 L608 158"/>
+    <line class="circuito-cable" x1="608" y1="158" x2="632" y2="158"/>
+    <path class="circuito-componente circuito-ls" d="M632 158
+      C632 138 656 138 656 158
+      C656 138 680 138 680 158
+      C680 138 704 138 704 158
+      C704 138 728 138 728 158"/>
+    <line class="circuito-cable" x1="728" y1="158" x2="780" y2="158"/>
+    <circle class="circuito-terminal" cx="785" cy="158" r="5"/>
+    <text class="circuito-etiqueta" x="564" y="126" text-anchor="middle">5 · ESR</text>
+    <text class="circuito-etiqueta" x="680" y="126" text-anchor="middle">6 · Ls / ESL</text>
+    <text class="circuito-terminal-texto" x="785" y="185" text-anchor="middle">SALIDA</text>
+  </svg>
+  <figcaption>
+    Primero se leen las dos ramas en paralelo del bloque principal; recién después del nodo aparecen
+    ESR y Ls/ESL, ambas en serie hacia la salida.
+  </figcaption>
+</figure>
+
+<ol class="lectura-circuito" aria-label="Cómo leer el circuito equivalente">
+  <li><strong>Entrada → nodo:</strong> la señal puede circular por <strong>R y L en serie</strong>, o por <strong>C</strong>. Esas dos ramas están en paralelo.</li>
+  <li><strong>Rpfe es opcional:</strong> representa pérdidas en el hierro y queda en paralelo sólo con <strong>L</strong>; existe únicamente si la bobina tiene núcleo ferromagnético.</li>
+  <li><strong>Nodo → salida:</strong> la corriente siempre atraviesa <strong>ESR</strong> y <strong>Ls/ESL</strong>; por eso esos elementos están en serie con todo el bloque.</li>
+</ol>
+
+<div class="clave">
+  <span class="rotulo">La idea que hay que llevarse</span>
+  R, L o C "el importante" tiene un valor grande (o chico, según convenga) dentro del rango de diseño;
+  los otros dos son chicos o nulos <em>en ese rango</em>. Subir o bajar la frecuencia lo suficiente hace
+  que un parásito deje de ser despreciable y el componente "deje de comportarse como se supone".
+</div>
+
+<h2>2 · Del gráfico general a cada componente real</h2>
+
+<p>El dibujo anterior es una <strong>plantilla común</strong>, no una afirmación de que siempre haya seis
+elementos activos. Al particularizarla para un capacitor, una bobina o un resistor, algunos símbolos
+representan el valor nominal, otros son parásitos y otros se consideran cero porque su efecto ya quedó
+incluido en otro parámetro <sup class="cita"><a href="#f1">[U2·3, 13, 18]</a></sup>.</p>
+
+<div class="mapa-elementos" aria-label="Leyenda de los elementos numerados del circuito equivalente">
+  <article class="elemento-circuito elemento-r">
+    <h3><span class="elemento-numero">1</span> R · resistencia del bloque principal</h3>
+    <p><strong>Está en la rama superior, antes de L.</strong> Puede ser la resistencia nominal de un
+    resistor, la resistencia del hilo de cobre de una bobina o la resistencia de fugas de un capacitor.
+    En este último, como L=0, R queda sola en paralelo con C.</p>
+  </article>
+
+  <article class="elemento-circuito elemento-l">
+    <h3><span class="elemento-numero">2</span> L · inductancia del bloque principal</h3>
+    <p><strong>Está en serie con R.</strong> Es la inductancia nominal de la bobina; en un resistor es la
+    inductancia parásita creada por su construcción interna. En el capacitor se toma L=0: su inductancia
+    real se concentra en Ls/ESL.</p>
+  </article>
+
+  <article class="elemento-circuito elemento-c">
+    <h3><span class="elemento-numero">3</span> C · rama paralela</h3>
+    <p><strong>Une entrada y nodo por un camino alternativo a R+L.</strong> Es la capacidad nominal del
+    capacitor; en una bobina aparece entre espiras y en un resistor entre partes internas conductoras.
+    En estos dos últimos casos es parásita.</p>
+  </article>
+
+  <article class="elemento-circuito elemento-rpfe">
+    <h3><span class="elemento-numero">4</span> R<sub>pfe</sub> · pérdidas en el hierro</h3>
+    <p><strong>Está en paralelo sólo con L y se dibuja punteada porque es opcional.</strong> Modela las
+    pérdidas por histéresis y corrientes de Foucault. Se usa únicamente en bobinas con núcleo
+    ferromagnético; en capacitor y resistor vale cero.</p>
+  </article>
+
+  <article class="elemento-circuito elemento-esr">
+    <h3><span class="elemento-numero">5</span> ESR · resistencia serie equivalente</h3>
+    <p><strong>Está después del nodo, en serie con todo el bloque.</strong> En el capacitor concentra las
+    pérdidas dieléctricas y conductoras en alterna. En bobinas y resistores no se mantiene separada:
+    su variación resistiva se absorbe en R o resulta despreciable frente a ella.</p>
+  </article>
+
+  <article class="elemento-circuito elemento-ls">
+    <h3><span class="elemento-numero">6</span> Ls / ESL · inductancia serie equivalente</h3>
+    <p><strong>Es el último elemento antes de la salida.</strong> En el capacitor representa terminales
+    más construcción interna; en el resistor, terminales y fijaciones. En la bobina no se separa porque
+    el valor nominal L ya incluye esas inductancias.</p>
+  </article>
+</div>
+
+<h3>Qué queda activo en cada componente</h3>
+
+<div class="tabla-scroll" role="region" aria-label="Aplicación de cada elemento del circuito equivalente" tabindex="0">
+  <table class="matriz-equivalente">
+    <thead>
+      <tr>
+        <th>Elemento del gráfico</th>
+        <th>Capacitor</th>
+        <th>Bobina</th>
+        <th>Resistor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><span class="matriz-numero">1</span> R</th>
+        <td><strong>Fugas</strong>, en paralelo con C; muy alta y a menudo omitida.</td>
+        <td><strong>Hilo de cobre</strong>, en serie con L; aumenta por efecto skin.</td>
+        <td><strong>Valor nominal</strong>; es el elemento dominante.</td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="matriz-numero">2</span> L</th>
+        <td><span class="estado-cero">0</span> La inductancia real se modela como Ls/ESL.</td>
+        <td><strong>Valor nominal</strong>; es el elemento dominante.</td>
+        <td><strong>Parásita interna</strong>, debida a la construcción.</td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="matriz-numero">3</span> C</th>
+        <td><strong>Valor nominal</strong>; es el elemento dominante.</td>
+        <td><strong>Parásita</strong>, entre espiras.</td>
+        <td><strong>Parásita interna</strong>, entre zonas conductoras.</td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="matriz-numero">4</span> R<sub>pfe</sub></th>
+        <td><span class="estado-cero">0</span> No hay núcleo magnético.</td>
+        <td><strong>Opcional:</strong> sólo con núcleo ferromagnético.</td>
+        <td><span class="estado-cero">0</span> No hay núcleo magnético.</td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="matriz-numero">5</span> ESR</th>
+        <td><strong>Activa:</strong> pérdidas de alterna en serie.</td>
+        <td><span class="estado-absorbido">Incluida en R</span> por el efecto skin.</td>
+        <td><span class="estado-absorbido">Despreciable frente a R</span>.</td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="matriz-numero">6</span> Ls / ESL</th>
+        <td><strong>Activa:</strong> terminales más construcción interna.</td>
+        <td><span class="estado-absorbido">Incluida en L</span> nominal.</td>
+        <td><strong>Activa:</strong> terminales y fijaciones.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="clave">
+  <span class="rotulo">Tres modelos que conviene poder reconstruir en el oral</span>
+  <strong>Capacitor:</strong> C nominal + R de fugas + ESR + Ls/ESL.
+  <strong>Bobina:</strong> L nominal + R del cobre + C entre espiras + R<sub>pfe</sub> si corresponde.
+  <strong>Resistor:</strong> R nominal + L interna + C interna + Ls/ESL de terminales.
+</div>
+
+<h2>3 · ESR: qué es y su curva contra la frecuencia</h2>
+
+<p>El ESR ("Equivalent Series Resistance") <strong>no es una resistencia de continua</strong>: representa,
+sobre todo, la corriente que atraviesa el dieléctrico en alterna, más la resistencia de todos los elementos
+conductores del capacitor. Se suele medir a 25 °C y a 100 kHz, o directamente en la frecuencia de resonancia
+del componente <sup class="cita"><a href="#f1">[U2·6]</a></sup>.</p>
+
+<figure>
+<svg viewBox="0 0 600 300" role="img" aria-label="Curva de ESR contra frecuencia, forma de U con mínimo en la resonancia">
+  <g class="grafico-rejilla">
+    <line x1="60" y1="40" x2="580" y2="40"/>
+    <line x1="60" y1="95" x2="580" y2="95"/>
+    <line x1="60" y1="150" x2="580" y2="150"/>
+    <line x1="60" y1="205" x2="580" y2="205"/>
+    <line x1="60" y1="260" x2="580" y2="260"/>
+    <line x1="72" y1="30" x2="72" y2="260"/>
+    <line x1="153" y1="30" x2="153" y2="260"/>
+    <line x1="234" y1="30" x2="234" y2="260"/>
+    <line x1="315" y1="30" x2="315" y2="260"/>
+    <line x1="396" y1="30" x2="396" y2="260"/>
+    <line x1="477" y1="30" x2="477" y2="260"/>
+    <line x1="558" y1="30" x2="558" y2="260"/>
+  </g>
+  <line x1="60" y1="260" x2="580" y2="260" stroke="#1a1a1a" stroke-width="1.5"/>
+  <line x1="60" y1="260" x2="60" y2="30" stroke="#1a1a1a" stroke-width="1.5"/>
+  <text x="20" y="150" font-size="12" fill="#3d3d3d" transform="rotate(-90 20 150)">ESR (Ω)</text>
+  <text x="330" y="298" font-size="11" fill="#3d3d3d" text-anchor="middle">frecuencia [Hz] (escala logarítmica)</text>
+  <g class="grafico-marcas">
+    <text x="50" y="264" text-anchor="end">0</text>
+    <text x="50" y="209" text-anchor="end">5·10⁻⁵</text>
+    <text x="50" y="154" text-anchor="end">10⁻⁴</text>
+    <text x="50" y="99" text-anchor="end">1,5·10⁻⁴</text>
+    <text x="50" y="44" text-anchor="end">2·10⁻⁴</text>
+    <text x="72" y="278" text-anchor="middle">10²</text>
+    <text x="153" y="278" text-anchor="middle">10⁴</text>
+    <text x="234" y="278" text-anchor="middle">10⁶</text>
+    <text x="315" y="278" text-anchor="middle">10⁸</text>
+    <text x="396" y="278" text-anchor="middle">10¹⁰</text>
+    <text x="477" y="278" text-anchor="middle">10¹²</text>
+    <text x="558" y="278" text-anchor="middle">10¹⁴</text>
+  </g>
+
+  <line x1="300" y1="228" x2="300" y2="30" stroke="#1c3f75" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="300" y="22" font-size="10" fill="#1c3f75" text-anchor="middle">resonancia</text>
+
+  <path d="M 72 70 L 300 225" fill="none" stroke="#a12828" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M 300 225 L 560 85" fill="none" stroke="#1c3f75" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+  <path d="M 72 80 C 150 210, 220 230, 300 228 C 380 228, 450 190, 560 95"
+        fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+
+  <text x="130" y="55" font-size="11" fill="#a12828" text-anchor="middle" font-weight="bold">Pérdidas</text>
+  <text x="130" y="68" font-size="11" fill="#a12828" text-anchor="middle" font-weight="bold">dieléctrico</text>
+  <text x="490" y="55" font-size="11" fill="#1c3f75" text-anchor="middle" font-weight="bold">Pérdidas metálicas</text>
+  <text x="490" y="68" font-size="10" fill="#3d3d3d" text-anchor="middle">(efecto skin)</text>
+  <text x="300" y="245" font-size="10" fill="#3d3d3d" text-anchor="middle">ESR total (mínimo)</text>
+</svg>
+<figcaption>ESR total = suma de pérdidas dieléctricas (decrecen) + pérdidas metálicas por efecto skin (crecen). El mínimo cae en la resonancia.</figcaption>
+</figure>
+
+<p>A la <strong>izquierda</strong> del mínimo, el ESR está dominado por las pérdidas en el dieléctrico
+(decrecientes con la frecuencia). A la <strong>derecha</strong>, por las pérdidas en los elementos
+metálicos, donde el efecto skin es el principal responsable (crecientes). El mínimo es, justamente, la
+frecuencia de resonancia del capacitor <sup class="cita"><a href="#f1">[U2·6]</a></sup>. Un dato para el
+oral: un poliéster tiene ESR bajísimo; un electrolítico de aluminio puede tener decenas de ohms.</p>
+
+<h2>4 · |Z| vs frecuencia: tres formas de curva, tres componentes</h2>
+
+<p><strong>Z(f)</strong> es una impedancia compleja; los gráficos muestran su módulo
+<strong>|Z(f)|</strong>, un valor real y no negativo. La expresión de Z depende de cómo estén conectados
+los elementos: sólo para un circuito RLC completamente en serie puede escribirse
+Z = R + jωL + 1/(jωC). En el circuito equivalente general de esta lección hay ramas en paralelo, que
+deben combinarse antes de calcular el módulo.</p>
+
+<div class="formula">
+  RLC serie: Z = R + j(ωL − 1/ωC)
+  &nbsp;→&nbsp;
+  |Z| = √[R² + (ωL − 1/ωC)²]
+</div>
+
+<h3>Capacitor: valle de resonancia serie</h3>
+
+<figure>
+<svg viewBox="0 0 600 330" role="img" aria-labelledby="titulo-z-capacitor descripcion-z-capacitor">
+  <title id="titulo-z-capacitor">Módulo de impedancia normalizado de un capacitor real</title>
+  <desc id="descripcion-z-capacitor">
+    Gráfico logarítmico del ejemplo de la diapositiva, entre diez hertz y un megahertz.
+    La curva comienza alta y desciende en la zona capacitiva hasta un mínimo en la frecuencia de resonancia.
+    Después aumenta porque domina la inductancia serie equivalente.
+  </desc>
+
+  <!-- Rejilla logarítmica normalizada -->
+  <g class="grafico-rejilla">
+    <line x1="60" y1="40" x2="580" y2="40"/>
+    <line x1="60" y1="95" x2="580" y2="95"/>
+    <line x1="60" y1="150" x2="580" y2="150"/>
+    <line x1="60" y1="205" x2="580" y2="205"/>
+    <line x1="60" y1="260" x2="580" y2="260"/>
+    <line x1="80" y1="30" x2="80" y2="260"/>
+    <line x1="176" y1="30" x2="176" y2="260"/>
+    <line x1="272" y1="30" x2="272" y2="260"/>
+    <line x1="368" y1="30" x2="368" y2="260"/>
+    <line x1="464" y1="30" x2="464" y2="260"/>
+    <line x1="560" y1="30" x2="560" y2="260"/>
+  </g>
+
+  <line x1="60" y1="260" x2="580" y2="260" stroke="#1a1a1a" stroke-width="1.5"/>
+  <line x1="60" y1="260" x2="60" y2="30" stroke="#1a1a1a" stroke-width="1.5"/>
+  <text x="18" y="150" font-size="12" fill="#3d3d3d" transform="rotate(-90 18 150)">|Z| [Ω] (escala log)</text>
+  <text x="320" y="318" font-size="12" fill="#3d3d3d" text-anchor="middle">frecuencia [Hz] (escala logarítmica)</text>
+
+  <g class="grafico-marcas">
+    <text x="50" y="44" text-anchor="end">10²</text>
+    <text x="50" y="99" text-anchor="end">10¹</text>
+    <text x="50" y="154" text-anchor="end">1</text>
+    <text x="50" y="209" text-anchor="end">10⁻¹</text>
+    <text x="50" y="264" text-anchor="end">10⁻²</text>
+    <text x="80" y="280" text-anchor="middle">10¹</text>
+    <text x="176" y="280" text-anchor="middle">10²</text>
+    <text x="272" y="280" text-anchor="middle">10³</text>
+    <text x="368" y="280" text-anchor="middle">10⁴</text>
+    <text x="464" y="280" text-anchor="middle">10⁵</text>
+    <text x="560" y="280" text-anchor="middle">10⁶</text>
+  </g>
+
+  <line class="grafico-resonancia" x1="368" y1="30" x2="368" y2="260"/>
+  <text class="grafico-resonancia-texto" x="368" y="21" text-anchor="middle">f = fᵣ</text>
+
+  <path d="M 72 95 C 155 130, 245 205, 340 225 C 375 232, 430 205, 560 115"
+        fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+  <path d="M 72 175 C 150 205, 245 222, 340 226 C 430 228, 500 226, 560 225"
+        fill="none" stroke="#e65f18" stroke-width="2.2"/>
+
+  <text x="190" y="150" font-size="12" fill="#a12828" text-anchor="middle" font-weight="bold" transform="rotate(52 190 150)">capacitivo</text>
+  <text x="470" y="135" font-size="12" fill="#2a6a3a" text-anchor="middle" font-weight="bold" transform="rotate(-45 470 135)">inductivo</text>
+  <text x="438" y="220" font-size="10" fill="#e65f18">ESR</text>
+  <text x="378" y="250" font-size="10" fill="#3d3d3d">mínimo ≈ ESR</text>
+</svg>
+<figcaption>Escalas de la figura base de U2: a baja frecuencia domina X<sub>C</sub>; en la resonancia
+X<sub>C</sub> y X<sub>L</sub> se cancelan y |Z| queda limitado por ESR; a alta frecuencia domina Ls/ESL.
+Los valores concretos corresponden al ejemplo de la diapositiva, no a todos los capacitores.</figcaption>
+</figure>
+
+<p>En un <strong>capacitor</strong> real domina lo capacitivo desde baja frecuencia: |Z| disminuye
+aproximadamente como 1/(ωC), llega al mínimo donde X<sub>C</sub> se cancela con X<sub>L</sub> de la ESL
+y después sube aproximadamente como ωLs por el comportamiento inductivo de la construcción
+<sup class="cita"><a href="#f1">[U2·4]</a></sup>.</p>
+
+<h3>Bobina: forma de "pico" (resonancia paralela)</h3>
+
+<figure>
+<svg viewBox="0 0 600 330" role="img" aria-labelledby="titulo-z-pico descripcion-z-pico">
+  <title id="titulo-z-pico">Módulo de impedancia normalizado de una bobina con resonancia paralela</title>
+  <desc id="descripcion-z-pico">
+    Gráfico logarítmico normalizado. La impedancia aumenta en la zona inductiva hasta un máximo cuando
+    la frecuencia dividida por la frecuencia de resonancia vale uno. Después disminuye y el componente
+    pasa a comportarse como capacitivo.
+  </desc>
+
+  <g class="grafico-rejilla">
+    <line x1="60" y1="40" x2="580" y2="40"/>
+    <line x1="60" y1="95" x2="580" y2="95"/>
+    <line x1="60" y1="150" x2="580" y2="150"/>
+    <line x1="60" y1="205" x2="580" y2="205"/>
+    <line x1="60" y1="260" x2="580" y2="260"/>
+    <line x1="80" y1="30" x2="80" y2="260"/>
+    <line x1="200" y1="30" x2="200" y2="260"/>
+    <line x1="320" y1="30" x2="320" y2="260"/>
+    <line x1="440" y1="30" x2="440" y2="260"/>
+    <line x1="560" y1="30" x2="560" y2="260"/>
+  </g>
+
+  <line x1="60" y1="260" x2="580" y2="260" stroke="#1a1a1a" stroke-width="1.5"/>
+  <line x1="60" y1="260" x2="60" y2="30" stroke="#1a1a1a" stroke-width="1.5"/>
+  <text x="18" y="150" font-size="12" fill="#3d3d3d" transform="rotate(-90 18 150)">|Z| / Z₀ (escala log)</text>
+  <text x="320" y="318" font-size="12" fill="#3d3d3d" text-anchor="middle">f / fᵣ (escala log normalizada)</text>
+
+  <g class="grafico-marcas">
+    <text x="50" y="44" text-anchor="end">10²</text>
+    <text x="50" y="99" text-anchor="end">10¹</text>
+    <text x="50" y="154" text-anchor="end">1</text>
+    <text x="50" y="209" text-anchor="end">10⁻¹</text>
+    <text x="50" y="264" text-anchor="end">10⁻²</text>
+    <text x="80" y="280" text-anchor="middle">10⁻²</text>
+    <text x="200" y="280" text-anchor="middle">10⁻¹</text>
+    <text x="320" y="280" text-anchor="middle">1</text>
+    <text x="440" y="280" text-anchor="middle">10</text>
+    <text x="560" y="280" text-anchor="middle">10²</text>
+  </g>
+
+  <line class="grafico-resonancia" x1="320" y1="30" x2="320" y2="260"/>
+  <text class="grafico-resonancia-texto" x="320" y="21" text-anchor="middle">f = fᵣ</text>
+
+  <path d="M 72 240 L 145 240 C 215 240, 265 95, 320 45 C 375 95, 445 225, 560 240"
+        fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+
+  <text x="347" y="52" font-size="10" fill="#3d3d3d">máximo</text>
+  <text x="220" y="160" font-size="12" fill="#2a6a3a" text-anchor="middle" font-weight="bold" transform="rotate(-55 220 160)">inductivo</text>
+  <text x="470" y="160" font-size="12" fill="#a12828" text-anchor="middle" font-weight="bold" transform="rotate(55 470 160)">capacitivo</text>
+</svg>
+<figcaption>La escala también está normalizada respecto de la resonancia propia de cada bobina.
+Por debajo de fᵣ domina L; en f/fᵣ=1 aparece el máximo de la resonancia paralela; por encima domina
+la capacidad parásita entre espiras.</figcaption>
+</figure>
+
+<p>Acá el fenómeno es al revés que en R y C: es una <strong>resonancia paralela</strong> entre la L
+nominal y la C parásita entre espiras. Por debajo del pico domina lo inductivo; por encima, lo capacitivo
+<sup class="cita"><a href="#f1">[U2·15, 17]</a></sup>.</p>
+
+<h3>Resistor: meseta resistiva y pozo de resonancia</h3>
+
+<figure>
+<svg viewBox="0 0 600 330" role="img" aria-labelledby="titulo-z-resistor descripcion-z-resistor">
+  <title id="titulo-z-resistor">Módulo de impedancia normalizado de un resistor real</title>
+  <desc id="descripcion-z-resistor">
+    Gráfico logarítmico normalizado. La impedancia permanece constante en la zona resistiva, cae cuando
+    comienza a dominar la capacidad parásita, alcanza un mínimo estrecho en la resonancia y vuelve a
+    subir cuando domina la inductancia parásita.
+  </desc>
+
+  <g class="grafico-rejilla">
+    <line x1="60" y1="40" x2="580" y2="40"/>
+    <line x1="60" y1="95" x2="580" y2="95"/>
+    <line x1="60" y1="150" x2="580" y2="150"/>
+    <line x1="60" y1="205" x2="580" y2="205"/>
+    <line x1="60" y1="260" x2="580" y2="260"/>
+    <line x1="80" y1="30" x2="80" y2="260"/>
+    <line x1="200" y1="30" x2="200" y2="260"/>
+    <line x1="320" y1="30" x2="320" y2="260"/>
+    <line x1="440" y1="30" x2="440" y2="260"/>
+    <line x1="560" y1="30" x2="560" y2="260"/>
+  </g>
+
+  <line x1="60" y1="260" x2="580" y2="260" stroke="#1a1a1a" stroke-width="1.5"/>
+  <line x1="60" y1="260" x2="60" y2="30" stroke="#1a1a1a" stroke-width="1.5"/>
+  <text x="18" y="150" font-size="12" fill="#3d3d3d" transform="rotate(-90 18 150)">|Z| / Z₀ (escala log)</text>
+  <text x="320" y="318" font-size="12" fill="#3d3d3d" text-anchor="middle">f / fᵣ (escala log normalizada)</text>
+
+  <g class="grafico-marcas">
+    <text x="50" y="44" text-anchor="end">10²</text>
+    <text x="50" y="99" text-anchor="end">10¹</text>
+    <text x="50" y="154" text-anchor="end">1</text>
+    <text x="50" y="209" text-anchor="end">10⁻¹</text>
+    <text x="50" y="264" text-anchor="end">10⁻²</text>
+    <text x="80" y="280" text-anchor="middle">10⁻²</text>
+    <text x="200" y="280" text-anchor="middle">10⁻¹</text>
+    <text x="320" y="280" text-anchor="middle">1</text>
+    <text x="440" y="280" text-anchor="middle">10</text>
+    <text x="560" y="280" text-anchor="middle">10²</text>
+  </g>
+
+  <line class="grafico-resonancia" x1="320" y1="30" x2="320" y2="260"/>
+  <text class="grafico-resonancia-texto" x="320" y="21" text-anchor="middle">f = fᵣ</text>
+
+  <path d="M 72 75 L 140 75 C 205 75, 255 155, 300 205
+    C 311 218, 316 240, 320 252
+    C 324 238, 331 214, 346 198
+    C 410 148, 490 112, 560 95"
+    fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+
+  <text x="115" y="61" font-size="12" fill="#1c3f75" text-anchor="middle" font-weight="bold">resistivo</text>
+  <text x="235" y="160" font-size="12" fill="#a12828" text-anchor="middle" font-weight="bold" transform="rotate(48 235 160)">capacitivo</text>
+  <text x="470" y="123" font-size="12" fill="#2a6a3a" text-anchor="middle" font-weight="bold" transform="rotate(-25 470 123)">inductivo</text>
+  <text x="340" y="246" font-size="10" fill="#3d3d3d">pozo</text>
+</svg>
+<figcaption>En el resistor aparece una región que los otros dos componentes no tienen: la meseta
+|Z|≈R nominal. La capacidad parásita hace caer la impedancia; cerca de fᵣ aparece el pozo de resonancia;
+a frecuencias todavía mayores dominan la L interna y Ls/ESL.</figcaption>
+</figure>
+
+<p>En un <strong>resistor</strong> real, la meseta resistiva dura hasta que la C parásita empieza a pesar.
+Después |Z| cae por debajo de R, alcanza un mínimo estrecho y vuelve a subir por la inductancia interna y
+la Ls/ESL de terminales <sup class="cita"><a href="#f1">[U2·24]</a></sup>. A igual tamaño físico, cuanto
+<strong>mayor</strong> es R, <strong>antes</strong> aparece la caída capacitiva
+<sup class="cita"><a href="#f1">[U2·25]</a></sup>.</p>
+
+<div class="formula">
+  Bobina: Z = √( ESR² + (2πfL<sub>s</sub>)² ) &nbsp;·&nbsp;
+  Capacitor: Z = √( ESR² + (1/2πfC<sub>s</sub>)² ) &nbsp;·&nbsp;
+  Resistor: Z = R<sub>s</sub> / cos θ
+</div>
+<p class="cita">Fórmulas usadas en el TP para graficar |Z| a partir de lo que entrega el LCR <sup class="cita"><a href="#f2">[U2·TP·6]</a></sup>.</p>
+
+<h2>5 · TP: ¿en qué se basan los instrumentos?</h2>
+
+<p>El TP usa dos instrumentos con principios completamente distintos, y esa diferencia <em>es</em> la
+pregunta de examen <sup class="cita"><a href="#f2">[U2·TP·1–2]</a></sup>:</p>
+
+<div class="clave">
+  <span class="rotulo">Miliohmímetro (Tenmars TM-508A)</span>
+  Trabaja en <strong>continua (DC)</strong>: inyecta una corriente conocida y mide la caída de tensión
+  resultante (Ley de Ohm), pensado específicamente para resistencias muy bajas donde el error de contacto
+  de las puntas sería significativo. Por eso se usa para medir R de continua (DCR) de resistores y bobinas
+  de bajo valor, siempre cortocircuitando y poniendo a cero antes de medir.
+</div>
+
+<div class="clave">
+  <span class="rotulo">LCR (Sanwa LCR700)</span>
+  Trabaja en <strong>alterna (AC)</strong>, a una frecuencia de test seleccionable (100 Hz, 1 kHz, 10 kHz,
+  100 kHz en el TP). Aplica esa señal y analiza módulo y fase de la impedancia resultante; de ese análisis
+  vectorial obtiene, según el modo, Rs/Cs/Ls, el ángulo θ, el factor de disipación D o el factor de calidad
+  Q. Al barrer la frecuencia, "ve" cómo cambia el comportamiento real del componente — que es justo lo que
+  esta lección viene explicando.
+</div>
+
+<h2>Autoevaluación</h2>
+<div class="quiz">
+  <h3>Recuperá de memoria (sin volver a leer)</h3>
+
+  <div class="q" data-correcta="1">
+    <p>1. En la curva de ESR vs frecuencia, ¿qué ocurre exactamente en el mínimo?</p>
+    <button class="opt">Ahí desaparecen del todo las pérdidas del dieléctrico</button>
+    <button class="opt">Es la resonancia: se cruzan pérdidas dieléctricas y metálicas</button>
+    <button class="opt">Es el punto donde el capacitor deja de tener capacidad nominal</button>
+    <div class="fb" data-for="ok">Exacto. A la izquierda dominan las pérdidas dieléctricas (bajan), a la derecha las metálicas por efecto skin (suben); se cruzan en la resonancia.</div>
+    <div class="fb" data-for="mal">Es la resonancia: ahí se cruzan las pérdidas dieléctricas (decrecientes) con las metálicas por efecto skin (crecientes).</div>
+  </div>
+
+  <div class="q" data-correcta="0">
+    <p>2. ¿Cómo es la curva de |Z| vs frecuencia de una bobina real, comparada con la de un capacitor real?</p>
+    <button class="opt">Sube hasta un pico de resonancia paralela y luego baja</button>
+    <button class="opt">Baja hasta un mínimo de resonancia serie y luego sube</button>
+    <button class="opt">Se mantiene siempre plana, sin ninguna resonancia</button>
+    <div class="fb" data-for="ok">Bien. La bobina resuena en paralelo con su C entre espiras: forma de pico, al revés que la "V" del capacitor y del resistor.</div>
+    <div class="fb" data-for="mal">La bobina forma un pico (resonancia paralela L con C parásita), no un valle. El valle en "V" es el de capacitor y resistor.</div>
+  </div>
+
+  <div class="q" data-correcta="1">
+    <p>3. ¿En qué se diferencia el principio de funcionamiento del LCR frente al del miliohmímetro?</p>
+    <button class="opt">El miliohmímetro mide en alterna barriendo varias frecuencias de test</button>
+    <button class="opt">El LCR aplica alterna y analiza módulo y fase de la impedancia</button>
+    <button class="opt">El LCR sólo puede leer el valor impreso en el cuerpo del componente</button>
+    <div class="fb" data-for="ok">Correcto. El LCR trabaja en AC y calcula Rs/Cs/Ls, D, Q o el ángulo a partir del análisis vectorial de la impedancia. El miliohmímetro trabaja en DC con Ley de Ohm.</div>
+    <div class="fb" data-for="mal">Es al revés: el LCR trabaja en AC (analiza módulo y fase de Z); el miliohmímetro trabaja en DC, inyectando corriente y midiendo caída de tensión.</div>
+  </div>
+</div>
+
+<div class="fuente">
+  <span class="rotulo">Fuente primaria recomendada</span>
+  Facultad de Ingeniería del Ejército "Gral. Div. Manuel N. Savio", Tecnología Electrónica (098R),
+  Prof. Ing. Juan M. Dominici, J.T.P. Ing. Fernanda J. Zapata (2026). Diapositivas
+  <em>"01 - U2 - Componentes pasivos"</em> (<span id="f1">[U2]</span>) y el Trabajo Práctico
+  <em>"02 - U2 - TP componentes pasivos"</em> (<span id="f2">[U2·TP]</span>).
+</div>
+
+<p class="profe">
+  <strong>¿Algo no cierra?</strong> Preguntámelo — soy tu profe en esta materia. Puedo repasar de nuevo
+  por qué la bobina resuena distinto que el capacitor, tomarte de memoria los 4 elementos de cada circuito
+  equivalente, o simularte cómo te lo preguntarían en el oral. Solo pedímelo.
+</p>
+
+<nav class="nav">
+  <a class="izq" href="0001-confiabilidad.html">← Anterior: Confiabilidad</a>
+  <a href="../reference/indice.html">Índice del curso</a>
+  <a class="der" href="0003-resistencias.html">Siguiente: Resistencias →</a>
+</nav>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

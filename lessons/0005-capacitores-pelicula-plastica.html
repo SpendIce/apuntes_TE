@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 · Capacitores de película plástica — Tecnología Electrónica</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <p class="unidad">Unidad 4 · Lección 5 de 14</p>
+  <h1>Capacitores de película plástica: dos maneras de armar el mismo sándwich</h1>
+</header>
+
+<p class="mision">Acá no hay fórmula que memorizar: es puro <strong>comparar</strong>, que es lo que mejor
+sabés hacer si venís de sistemas. Dos familias constructivas, dos plásticos que se llevan el 90% del
+mercado, y una tabla de "quién gana" en frecuencia y temperatura. Cuatro preguntas, ninguna cuenta.</p>
+
+<div class="preguntas">
+  <span class="rotulo">Preguntas del final que cubre esta lección (sección 5)</span>
+  <ol>
+    <li>¿Cuáles son las dos grandes familias de capacitores de película plástica y cómo es <em>por
+    dentro</em> cada una? (la estructura de los electrodos, no el tipo de plástico)</li>
+    <li>¿Cuál es el uso distintivo de los capacitores de película plástica, y en qué familia es más
+    destacable?</li>
+    <li>¿Cuáles son los dos tipos de película plástica usados en la gran mayoría de estos capacitores?</li>
+    <li>Entre el polipropileno (PP) y el poliéster (PET), ¿cuál presenta mejores características
+    capacitancia vs. frecuencia y vs. temperatura?</li>
+  </ol>
+</div>
+
+<h2>1 · Dos familias, un mismo sándwich (electrodo–plástico–electrodo)</h2>
+
+<p>Todo capacitor de película es lo mismo en esencia: dos electrodos con una película plástica finísima
+de dieléctrico en el medio, enrollados en un cilindro tipo "arrollado de gelatina" (jelly roll). Lo que
+cambia entre las dos familias es <strong>cómo está hecho el electrodo</strong> <sup class="cita"><a href="#f1">[U4·12-14]</a></sup>:</p>
+
+<figure>
+<svg viewBox="0 0 600 230" role="img" aria-label="Comparación de corte transversal: lámina metálica vs película metalizada">
+  <text x="150" y="24" font-size="13" fill="#1c3f75" text-anchor="middle" font-weight="bold">Lámina metálica (film/foil)</text>
+  <rect x="40" y="40" width="220" height="18" fill="#8a8f99"/>
+  <rect x="40" y="58" width="220" height="14" fill="#e2c078"/>
+  <rect x="40" y="72" width="220" height="18" fill="#8a8f99"/>
+  <rect x="40" y="90" width="220" height="14" fill="#e2c078"/>
+  <rect x="40" y="104" width="220" height="18" fill="#8a8f99"/>
+  <text x="150" y="135" font-size="10" fill="#3d3d3d" text-anchor="middle">electrodo = lámina de Al/Zn (4–25 µm)</text>
+  <text x="150" y="150" font-size="10" fill="#3d3d3d" text-anchor="middle">tipo papel de aluminio de cocina</text>
+  <text x="150" y="170" font-size="10" fill="#a12828" text-anchor="middle" font-weight="bold">+ resistencia a picos de corriente</text>
+
+  <text x="450" y="24" font-size="13" fill="#1c3f75" text-anchor="middle" font-weight="bold">Película metalizada</text>
+  <rect x="340" y="40" width="220" height="4" fill="#8a8f99"/>
+  <rect x="340" y="44" width="220" height="24" fill="#e2c078"/>
+  <rect x="340" y="68" width="220" height="4" fill="#8a8f99"/>
+  <rect x="340" y="72" width="220" height="24" fill="#e2c078"/>
+  <rect x="340" y="96" width="220" height="4" fill="#8a8f99"/>
+  <rect x="340" y="100" width="220" height="24" fill="#e2c078"/>
+  <text x="450" y="135" font-size="10" fill="#3d3d3d" text-anchor="middle">electrodo = Al depositado al vacío (~0,02–0,05 µm)</text>
+  <text x="450" y="150" font-size="10" fill="#3d3d3d" text-anchor="middle">sobre una o ambas caras del film</text>
+  <text x="450" y="170" font-size="10" fill="#1c3f75" text-anchor="middle" font-weight="bold">+ capacitancia, − tamaño</text>
+</svg>
+<figcaption>Mismo dieléctrico (amarillo), distinto electrodo (gris): lámina gruesa enrollada vs. metal
+depositado al vacío sobre el propio film.</figcaption>
+</figure>
+
+<div class="clave">
+  <span class="rotulo">Familia 1 — Lámina metálica (film/foil)</span>
+  Cada electrodo es una <strong>lámina metálica</strong> (aluminio o zinc), del espesor del papel de
+  aluminio de cocina (4 a 25 µm). Se enrolla junto con la película plástica formando el cilindro, que a
+  veces se prensa para que quede ovalado y ocupe menos lugar en el PCB <sup class="cita"><a href="#f1">[U4·13]</a></sup>.
+</div>
+
+<div class="clave">
+  <span class="rotulo">Familia 2 — Película metalizada</span>
+  El electrodo es <strong>aluminio depositado al vacío</strong> directamente sobre la película plástica
+  (o sobre papel), con un espesor muchísimo menor (~0,02–0,05 µm). Puede metalizarse una sola cara o
+  ambas. Con esto se logra <strong>mayor capacitancia en menor tamaño</strong> que con lámina metálica
+  <sup class="cita"><a href="#f1">[U4·14]</a></sup>.
+</div>
+
+<p>Ojo con la trampa: <strong>PP, PET, PEN, PPS, PTFE</strong> son los <em>tipos de plástico</em>
+del dieléctrico, y cualquiera de ellos se puede fabricar con cualquiera de las dos estructuras de
+electrodo. La familia no la define el plástico, la define cómo está armado el electrodo
+<sup class="cita"><a href="#f1">[U4·6, 12]</a></sup>.</p>
+
+<h2>2 · El uso distintivo: aguantar picos, y ahí gana la lámina metálica</h2>
+
+<p>Lo que más caracteriza a los capacitores de película, frente a cerámicos y electrolíticos, es su
+<strong>resistencia a los picos de tensión y corriente</strong>. Se conectan lateralmente en ambos
+extremos del rollo (no al inicio/fin como un electrolítico), así que la corriente recorre un camino
+corto, como si fueran muchos capacitores chicos en paralelo → muy baja ESR y ESL, buena respuesta en
+frecuencia <sup class="cita"><a href="#f1">[U4·17]</a></sup>.</p>
+
+<div class="clave">
+  <span class="rotulo">¿En qué familia se nota más?</span>
+  En la de <strong>lámina metálica</strong>. La fuente lo remarca explícitamente: por tener el electrodo
+  mucho más grueso (4–25 µm contra 0,02–0,05 µm del metalizado), es <em>particularmente</em> la más
+  resistente a picos de corriente <sup class="cita"><a href="#f1">[U4·13, 25]</a></sup>. Por eso es la
+  preferida para <strong>snubbers</strong> (absorber picos al abrir un IGBT/MOSFET/tiristor) y para
+  capacitores de potencia <sup class="cita"><a href="#f1">[U4·48]</a></sup>.
+</div>
+
+<h2>3 · PP y PET: los dos plásticos que se comen el mercado</h2>
+
+<p>Existen varios tipos de película (PP, PET, PEN, PPS, PTFE, papel...), pero en la práctica dos
+concentran más del 90% de las unidades vendidas <sup class="cita"><a href="#f1">[U4·26-27]</a></sup>:</p>
+
+<table>
+<thead><tr><th>Plástico</th><th>Nombre comercial</th><th>% de mercado</th></tr></thead>
+<tbody>
+<tr><td><strong>Polipropileno (PP)</strong></td><td>Treofan</td><td>≈ 67%</td></tr>
+<tr><td><strong>Poliéster (PET)</strong></td><td>Mylar</td><td>≈ 27%</td></tr>
+<tr><td>PEN, PPS, papel, otros</td><td>Kaladex, Torelina, MP...</td><td>≈ 6% (resto)</td></tr>
+</tbody>
+</table>
+
+<h2>4 · PP vs. PET: quién es más estable con frecuencia y temperatura</h2>
+
+<p>Acá el ganador es claro y consistente en todas las curvas de la fuente: el <strong>polipropileno
+(PP)</strong> es más estable que el poliéster (PET) tanto con la temperatura como con la frecuencia
+<sup class="cita"><a href="#f1">[U4·33-37]</a></sup>.</p>
+
+<table>
+<thead><tr><th>Característica</th><th>PP</th><th>PET</th></tr></thead>
+<tbody>
+<tr><td>ΔC/C vs. temperatura</td><td>±2,5% (lineal, suave)</td><td>±5% (curva en "U", dispara en calor)</td></tr>
+<tr><td>ΔC/C vs. frecuencia</td><td>casi plana, ~0%</td><td>cae hasta −2,5/−3% a 100 kHz</td></tr>
+<tr><td>Factor de disipación (tan δ)</td><td>el más bajo de todos</td><td>el más alto de todos</td></tr>
+<tr><td>Rango de temperatura de uso</td><td>hasta 105 °C</td><td>hasta 125/150 °C</td></tr>
+<tr><td>Tamaño a igual C×V</td><td>mayor (baja capacitancia específica)</td><td>menor (capacitancia específica alta)</td></tr>
+</tbody>
+</table>
+
+<div class="clave">
+  <span class="rotulo">Cómo memorizarlo para el oral</span>
+  PP = <strong>estabilidad</strong> (variación mínima con T y f, casi Clase&nbsp;1 cerámico). PET =
+  <strong>compacidad y costo</strong> (más chico, más barato, aguanta más temperatura, pero varía más).
+  Por eso el PP se usa en muestreo/VCO/snubbers donde importa la precisión, y el PET en propósito general
+  donde importa el tamaño y el precio <sup class="cita"><a href="#f1">[U4·28, 30, 43-45]</a></sup>.
+</div>
+
+<h2>Autoevaluación</h2>
+<div class="quiz">
+  <h3>Recuperá de memoria (sin volver a leer)</h3>
+
+  <div class="q" data-correcta="1">
+    <p>1. ¿Qué diferencia estructural define a las dos familias de capacitores de película plástica?</p>
+    <button class="opt">El tipo de plástico usado como dieléctrico (PP o PET)</button>
+    <button class="opt">Cómo está construido el electrodo: lámina metálica o metal depositado</button>
+    <button class="opt">La forma del encapsulado: cilíndrico u ovalado</button>
+    <div class="fb" data-for="ok">Exacto. Lámina metálica (film/foil) vs. película metalizada: la diferencia está en el electrodo, no en el plástico.</div>
+    <div class="fb" data-for="mal">Es la construcción del electrodo. El tipo de plástico (PP, PET, etc.) es independiente de esa clasificación.</div>
+  </div>
+
+  <div class="q" data-correcta="0">
+    <p>2. La alta resistencia a picos de corriente de los capacitores de película es más notable en...</p>
+    <button class="opt">La familia de lámina metálica, por su electrodo más grueso</button>
+    <button class="opt">La familia de película metalizada, por su menor tamaño</button>
+    <button class="opt">Es igual en ambas familias, no depende del electrodo</button>
+    <div class="fb" data-for="ok">Correcto. El electrodo grueso (4-25 µm) de la lámina metálica aguanta mucho más pico que el metalizado (0,02-0,05 µm).</div>
+    <div class="fb" data-for="mal">Es la de lámina metálica. Su electrodo es mucho más grueso, y por eso resiste más los picos.</div>
+  </div>
+
+  <div class="q" data-correcta="2">
+    <p>3. En estabilidad de capacitancia frente a frecuencia y temperatura, ¿quién le gana a quién?</p>
+    <button class="opt">PET le gana a PP en ambas variables</button>
+    <button class="opt">Empatan, la fuente no marca diferencias</button>
+    <button class="opt">PP le gana a PET en ambas variables</button>
+    <div class="fb" data-for="ok">Bien. El PP es más lineal y estable con T y con f; el PET varía más en las dos (±5% vs ±2,5% en temperatura, por ejemplo).</div>
+    <div class="fb" data-for="mal">Gana el PP. El PET tiene curvas menos estables tanto con la temperatura (forma de "U") como con la frecuencia.</div>
+  </div>
+</div>
+
+<div class="fuente">
+  <span class="rotulo">Fuente primaria recomendada</span>
+  Apunte de cátedra <em>02 - U4 - Capacitores Película Plástica</em>, Prof. Ing. Juan M. Dominici,
+  J.T.P. Ing. Fernanda J. Zapata (FIE, Tecnología Electrónica 098R). Para la tabla comparativa completa
+  de películas, revisá la página 33 del PDF; para las curvas de ΔC/C, las páginas 34-37.
+</div>
+
+<p class="profe">
+  <strong>¿Algo no cierra?</strong> Preguntámelo — soy tu profe en esta materia. Te puedo tomar de nuevo
+  la diferencia entre las dos familias, comparar PP y PET contra los cerámicos Clase 1/2, o simularte
+  cómo te lo preguntarían en el oral. Solo pedímelo.
+</p>
+
+<nav class="nav">
+  <a class="izq" href="0004-capacitores-ceramicos.html">← Anterior: Capacitores cerámicos</a>
+  <a class="der" href="0006-capacitores-electroliticos.html">Siguiente: Capacitores electrolíticos →</a>
+</nav>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

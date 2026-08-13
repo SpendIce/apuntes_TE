@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machete de defensa · PCB estación meteorológica</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  body { max-width: 980px; }
+  .compacto { font-size: 0.86rem; line-height: 1.42; }
+  .dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ficha {
+    border: 1px solid var(--linea); border-radius: 7px; padding: 0.7rem 0.85rem;
+    background: #fff; break-inside: avoid;
+  }
+  .ficha h2 { font-size: 1rem; margin: 0 0 0.35rem; }
+  .ficha p, .ficha ul { margin: 0.3rem 0; }
+  .ficha ul { padding-left: 1.15rem; }
+  .frase {
+    border: 2px solid var(--acento); border-radius: 8px; padding: 0.75rem 0.9rem;
+    background: var(--acento-cl); font-weight: 650; margin: 0.9rem 0;
+  }
+  .peligro { border-color: var(--rojo); background: #fbf0f0; }
+  .numeros {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.45rem;
+    margin: 0.7rem 0;
+  }
+  .numero {
+    border: 1px solid var(--linea); border-radius: 6px; padding: 0.5rem;
+    text-align: center; background: #fff;
+  }
+  .numero strong { display: block; color: var(--acento); font-size: 1.02rem; }
+  .numero span { font-size: 0.72rem; color: var(--tinta-soft); }
+  @media (max-width: 700px) {
+    .dos-columnas { grid-template-columns: 1fr; }
+    .numeros { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media print {
+    body { font-size: 9pt; max-width: none; }
+    .cabecera { margin-bottom: 0.7rem; }
+    .cabecera h1 { font-size: 1.5rem; }
+    .dos-columnas { gap: 0.4rem; }
+    .ficha { padding: 0.45rem 0.6rem; }
+    .nav, .profe { display: none; }
+  }
+</style>
+</head>
+<body class="compacto">
+
+<header class="cabecera">
+  <p class="unidad">Referencia rápida · TP Final TD2 + DFM</p>
+  <h1>PCB estación meteorológica — defensa oral</h1>
+</header>
+
+<div class="frase">
+  Baseboard Rev A de dos capas que reemplaza el protoboard por una solución modular, fabricable,
+  inspeccionable y comprobable. Prioriza montaje manual y diagnóstico sobre miniaturización.
+</div>
+
+<div class="numeros">
+  <div class="numero"><strong>160 × 110 mm</strong><span>11,1 % menos área</span></div>
+  <div class="numero"><strong>2 capas</strong><span>FR4 1,6 mm / 1 oz</span></div>
+  <div class="numero"><strong>0,35 mm</strong><span>señal</span></div>
+  <div class="numero"><strong>0,8–1,2 mm</strong><span>alimentación</span></div>
+  <div class="numero"><strong>0,268 mm</strong><span>separación medida mínima</span></div>
+  <div class="numero"><strong>1,00/1,50 mm</strong><span>taladros PTH normalizados</span></div>
+  <div class="numero"><strong>53 footprints</strong><span>49 THT + 4 otros</span></div>
+  <div class="numero"><strong>40 vías</strong><span>0,45 mm, sin microvías</span></div>
+  <div class="numero"><strong>12 TP</strong><span>diseño para prueba</span></div>
+  <div class="numero"><strong>4 × M3</strong><span>NPTH 3,2 mm</span></div>
+</div>
+
+<div class="dos-columnas">
+  <section class="ficha">
+    <h2>1 · Recorrido físico</h2>
+    <ol>
+      <li>J1 panel + J2 batería.</li>
+      <li>J3 TP4056 protegido.</li>
+      <li>SW1 + J4 boost 5,00 V.</li>
+      <li>J5/J6 ESP32 removible.</li>
+      <li>ADC + J7 BME280.</li>
+      <li>J8/J9 + LM393.</li>
+      <li>J10 buzzer + LED + UART.</li>
+      <li>TP1–TP12 y M3.</li>
+    </ol>
+  </section>
+
+  <section class="ficha">
+    <h2>2 · Alimentación</h2>
+    <ul>
+      <li>Una sola 18650: TP4056 es 1S.</li>
+      <li>BAT− separado de OUT−: no puentear protección.</li>
+      <li>Boost a 5 V porque el DevKit entra por VIN.</li>
+      <li>GPIO y señales externas: máximo 3,3 V.</li>
+      <li>Limitación: sin MPPT ni power path solar.</li>
+    </ul>
+  </section>
+
+  <section class="ficha">
+    <h2>3 · ADC</h2>
+    <ul>
+      <li>Batería: 100k/100k → ×2; 4,2 V → 2,1 V.</li>
+      <li>Panel: 100k/47k → ×3,1277; máximo 10,32 V.</li>
+      <li>C1/C2: ruido + reserva de carga del ADC.</li>
+      <li>JP1/JP2: retirar consumo de divisores.</li>
+      <li>Calibrar pendiente/offset con multímetro.</li>
+    </ul>
+  </section>
+
+  <section class="ficha">
+    <h2>4 · Anemómetro</h2>
+    <ul>
+      <li>R5 limita IR a ≈9 mA.</li>
+      <li>R6 convierte corriente óptica en tensión.</li>
+      <li>C3 filtra ruido rápido.</li>
+      <li>RV1 ajusta umbral.</li>
+      <li>R8 agrega histéresis.</li>
+      <li>LM393 a 5 V; salida open collector a 3V3 por R7.</li>
+      <li>GPIO27 cuenta flancos por interrupción.</li>
+    </ul>
+  </section>
+
+  <section class="ficha">
+    <h2>5 · Actuación e interfaces</h2>
+    <ul>
+      <li>BME280: I2C GPIO21/22; pull-ups R12/R13 DNP.</li>
+      <li>Q1 conmuta buzzer 5 V sin cargar GPIO25.</li>
+      <li>R9 gate; R10 apagado en reset.</li>
+      <li>D1 DNP: sólo carga magnética.</li>
+      <li>JP3 desconecta LED de estado.</li>
+      <li>J11 UART 3V3 + USB accesible.</li>
+    </ul>
+  </section>
+
+  <section class="ficha">
+    <h2>6 · DFM visible</h2>
+    <ul>
+      <li>Stackup y materiales estándar.</li>
+      <li>THT de una cara: montaje y reparación manual.</li>
+      <li>Conectores en bordes; bloques agrupados.</li>
+      <li>Seis bloques numerados para inspección y defensa.</li>
+      <li>Planos GND en ambas caras.</li>
+      <li>Footprints locales con courtyards completos.</li>
+      <li>Taladros PTH reducidos a 1,00/1,50 mm.</li>
+      <li>Antena hacia borde con cobre excluido.</li>
+      <li>Serigrafía, polaridades, avisos y test points.</li>
+      <li>Gerbers, Excellon, BOM, posiciones y planos.</li>
+      <li>ERC 0, DRC 0 y paridad SCH–PCB 0.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="frase peligro">
+  <strong>No sobreafirmar:</strong> ERC/DRC = reglas digitales cumplidas. No prueban pinout físico,
+  funcionamiento, autonomía, RF, térmica, calibración ni intemperie. También hay checks ignorados
+  La revisión actual agrega paridad SCH–PCB, courtyards y auditoría de vías, pero impresión 1:1
+  y prototipo siguen siendo obligatorios.
+</div>
+
+<div class="dos-columnas">
+  <section class="ficha">
+    <h2>Fortalezas defendibles</h2>
+    <ul>
+      <li>Arquitectura modular y reparable.</li>
+      <li>Protección de batería preservada.</li>
+      <li>Anemómetro digitalizado por hardware.</li>
+      <li>Entradas ADC escaladas y filtradas.</li>
+      <li>DFT fuerte: 12 TP + jumpers.</li>
+      <li>Fabricación convencional, sin procesos especiales.</li>
+      <li>Biblioteca local portable con courtyards verificados.</li>
+    </ul>
+  </section>
+
+  <section class="ficha">
+    <h2>Rev B / límites</h2>
+    <ul>
+      <li>Cargador solar con power path.</li>
+      <li>Protección de polaridad, ESD y sobretensión.</li>
+      <li>MOSFET garantizado a VGS=3,3 V.</li>
+      <li>Menor tamaño y más SMD para volumen.</li>
+      <li>Validación física, térmica y de autonomía.</li>
+      <li>Gabinete, sellado y pruebas ambientales/RF.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="memorizar">
+  <span class="rotulo">Cierre en una frase</span>
+  Fabricable por procesos estándar, coherente por ERC/DRC/paridad, comprobable por diseño y todavía
+  pendiente de validación física: ésa es la diferencia entre una Rev A seria y una promesa.
+</div>
+
+<p class="profe"><strong>Práctica:</strong> tapá esta hoja y explicá cada bloque mirando únicamente
+el render de la placa. Si dudás, volvé a la <a href="../lessons/0015-defensa-pcb-estacion.html">guía completa</a>.</p>
+
+<nav class="nav">
+  <a class="izq" href="../lessons/0015-defensa-pcb-estacion.html">← Guía completa</a>
+  <a href="indice.html">Índice</a>
+  <a class="der" href="../../TD2/TP_Final/PCB_Estacion_Meteorologica/documentacion/MEMORIA_TECNICA_PCB.md">Memoria técnica →</a>
+</nav>
+
+</body>
+</html>

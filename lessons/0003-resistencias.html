@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · Resistencias — Tecnología Electrónica</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <p class="unidad">Unidad 3 · Lección 3 de 14</p>
+  <h1>Resistores: familias, construcción interna y código SMD</h1>
+</header>
+
+<p class="mision">Acá no hay fórmulas para despejar: hay que <strong>reconocer familias</strong> y saber
+<strong>cómo están hechas por dentro</strong>. Para un perfil de informática la unidad se resuelve con
+comparación cualitativa, no con cálculo. Lo único que se memoriza es la guía de selección — el resto es
+entender el criterio de construcción.</p>
+
+<div class="preguntas">
+  <span class="rotulo">Preguntas del final que cubre esta lección (sección 3)</span>
+  <ol>
+    <li>Mencioná al menos 5 tipos o familias de resistencias.</li>
+    <li>¿Cómo son por dentro los resistores de película (en general), tanto SMD como de orificio?</li>
+    <li>¿Cómo es por dentro un resistor de alambre y uno de composición?</li>
+    <li>¿Cómo se construye el código de dimensiones del cuerpo SMD en mm y en pulgadas?</li>
+    <li>¡¡¡Guía básica para selección de un resistor!!! <strong>MEMORIZAR</strong> (diapositiva 53).</li>
+  </ol>
+</div>
+
+<h2>1 · Cinco familias, no una sola</h2>
+
+<p>El 99&nbsp;% de los resistores del mercado se fabrica con cinco técnicas. Cuatro son fijas y una es la
+familia "paraguas" que más se subdivide <sup class="cita"><a href="#f1">[U3·2–3]</a></sup>:</p>
+
+<table>
+  <thead><tr><th>Familia</th><th>Subtipos</th><th>Idea del material resistivo</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Alambre bobinado</strong></td><td>—</td><td>alambre de aleación enrollado</td></tr>
+    <tr><td><strong>Elemento metálico</strong></td><td>—</td><td>metal macizo, sin bobinar</td></tr>
+    <tr><td><strong>Hoja metálica (foil)</strong></td><td>—</td><td>lámina delgada adherida a cerámica</td></tr>
+    <tr><td><strong>Composición</strong></td><td>carbón / cerámica (cermet)</td><td>cuerpo sólido aglutinado</td></tr>
+    <tr><td><strong>Película</strong></td><td>gruesa, delgada, metálica, óxido metálico, carbón</td><td>capa depositada sobre base aislante</td></tr>
+  </tbody>
+</table>
+
+<p>Con esas cinco (y sus subtipos de película) ya cubrís la pregunta. Dato para el oral: un mismo
+proceso de fabricación aparece en encapsulados muy distintos —axial, radial, SMD, potencia con carcasa
+de aluminio, redes integradas—; la tecnología no define el encapsulado <sup class="cita"><a href="#f1">[U3·2]</a></sup>.</p>
+
+<h2>2 · Por dentro: los resistores de película</h2>
+
+<p>El principio es el mismo para <strong>todos</strong> los subtipos de película, sea SMD o de orificio:
+se <strong>deposita</strong> material resistivo sobre una base aislante (cerámica) y después se
+<strong>talla</strong> para ajustar el valor final. Cambia la composición, el espesor, el método de
+depósito y la técnica de tallado — no la idea de fondo <sup class="cita"><a href="#f1">[U3·24]</a></sup>.</p>
+
+<p><strong>De orificio (axial / MELF):</strong> la película recubre un núcleo cerámico cilíndrico y se
+talla <em>en espiral</em>, como una rosca. A mayor resistencia buscada, más vueltas de espiral hacen
+falta <sup class="cita"><a href="#f1">[U3·25–26]</a></sup>.</p>
+
+<figure>
+<svg viewBox="0 0 720 280" role="img" aria-labelledby="titulo-axial descripcion-axial">
+  <title id="titulo-axial">Construcción de un resistor axial de película</title>
+  <desc id="descripcion-axial">Corte longitudinal fiel a la diapositiva: terminales, casquetes, núcleo cerámico, película resistiva, pista helicoidal y cubierta protectora.</desc>
+  <defs>
+    <marker id="flecha-axial" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#3d3d3d"/>
+    </marker>
+    <clipPath id="clip-cuerpo-axial">
+      <rect x="170" y="92" width="380" height="92" rx="44"/>
+    </clipPath>
+  </defs>
+
+  <text x="360" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#1c3f75">RESISTOR DE PELÍCULA — CUERPO CILÍNDRICO</text>
+  <line x1="45" y1="138" x2="170" y2="138" stroke="#6b6b6b" stroke-width="8"/>
+  <line x1="550" y1="138" x2="675" y2="138" stroke="#6b6b6b" stroke-width="8"/>
+  <rect x="150" y="103" width="42" height="70" rx="8" fill="#9da4ad" stroke="#3d3d3d" stroke-width="2"/>
+  <rect x="528" y="103" width="42" height="70" rx="8" fill="#9da4ad" stroke="#3d3d3d" stroke-width="2"/>
+
+  <rect x="170" y="92" width="380" height="92" rx="44" fill="#d7d7d7" stroke="#1a1a1a" stroke-width="2"/>
+  <path d="M170 138 A46 46 0 0 1 216 92 H504 A46 46 0 0 1 550 138"
+        fill="#c9d7e9" stroke="none"/>
+  <rect x="220" y="110" width="280" height="56" rx="27" fill="#eee7d7" stroke="#8a6d1a" stroke-width="1.5"/>
+  <rect x="238" y="118" width="244" height="40" rx="19" fill="#474747"/>
+
+  <g clip-path="url(#clip-cuerpo-axial)" stroke="#f2efe8" stroke-width="7">
+    <line x1="250" y1="93" x2="222" y2="183"/>
+    <line x1="286" y1="93" x2="258" y2="183"/>
+    <line x1="322" y1="93" x2="294" y2="183"/>
+    <line x1="358" y1="93" x2="330" y2="183"/>
+    <line x1="394" y1="93" x2="366" y2="183"/>
+    <line x1="430" y1="93" x2="402" y2="183"/>
+    <line x1="466" y1="93" x2="438" y2="183"/>
+    <line x1="502" y1="93" x2="474" y2="183"/>
+  </g>
+
+  <g fill="#3d3d3d" font-size="11">
+    <text x="52" y="81">Terminal</text>
+    <line x1="92" y1="84" x2="118" y2="126" stroke="#3d3d3d" marker-end="url(#flecha-axial)"/>
+    <text x="112" y="224">Casquete metálico</text>
+    <line x1="175" y1="214" x2="174" y2="176" stroke="#3d3d3d" marker-end="url(#flecha-axial)"/>
+    <text x="265" y="58">Cubierta protectora</text>
+    <line x1="340" y1="64" x2="340" y2="94" stroke="#3d3d3d" marker-end="url(#flecha-axial)"/>
+    <text x="465" y="66">Película resistiva</text>
+    <line x1="515" y1="70" x2="470" y2="120" stroke="#3d3d3d" marker-end="url(#flecha-axial)"/>
+    <text x="274" y="248">Pista en espiral</text>
+    <line x1="337" y1="235" x2="355" y2="177" stroke="#3d3d3d" marker-end="url(#flecha-axial)"/>
+    <text x="485" y="226">Sustrato cerámico</text>
+    <line x1="525" y1="214" x2="485" y2="158" stroke="#3d3d3d" marker-end="url(#flecha-axial)"/>
+  </g>
+</svg>
+<figcaption>La talla helicoidal alarga y angosta la pista resistiva. Más espiras implican mayor resistencia, pero también mayores inductancia y capacitancia parásitas.</figcaption>
+</figure>
+
+<p><strong>SMD:</strong> se parte de un sustrato de alúmina tipo oblea (hasta ~7000 chips por panel).
+Sobre él se depositan, en secuencia, los terminales de cobre, la película resistiva, una primera
+cubierta, el tallado (láser o mecánico) que corta parte de la película para subir el valor, el retiro
+del material sobrante, una segunda cubierta, la cubierta externa y el código impreso; recién al final se
+corta cada resistor individual del panel <sup class="cita"><a href="#f1">[U3·27–28]</a></sup>.</p>
+
+<figure>
+<svg viewBox="0 0 760 330" role="img" aria-labelledby="titulo-smd descripcion-smd">
+  <title id="titulo-smd">Secuencia de fabricación de un resistor SMD de película</title>
+  <desc id="descripcion-smd">Nueve etapas como en la fuente: terminales, película, cubiertas, ajuste láser, limpieza, impresión y cortes del panel.</desc>
+  <defs>
+    <marker id="flecha-smd" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#1c3f75"/>
+    </marker>
+  </defs>
+  <text x="380" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#1c3f75">EL PROCESO SE REALIZA SOBRE TODO EL PANEL DE ALÚMINA</text>
+
+  <g font-size="9.5" text-anchor="middle" fill="#3d3d3d">
+    <text x="78" y="48">1 · Terminales de cobre</text>
+    <text x="226" y="48">2 · Película resistiva</text>
+    <text x="374" y="48">3 · Primera cubierta</text>
+    <text x="522" y="48">4 · Tallado láser</text>
+    <text x="670" y="48">5 · Retiro + 2.ª cubierta</text>
+    <text x="92" y="194">6 · Cubierta externa</text>
+    <text x="276" y="194">7 · Impresión del código</text>
+    <text x="460" y="194">8 · Corte en tiras</text>
+    <text x="644" y="194">9 · Corte individual</text>
+  </g>
+
+  <g stroke="#3d3d3d" stroke-width="1">
+    <g transform="translate(28 66)">
+      <rect width="100" height="65" fill="#e8eef7"/>
+      <rect x="5" y="8" width="24" height="49" fill="#b46b45"/>
+      <rect x="71" y="8" width="24" height="49" fill="#b46b45"/>
+    </g>
+    <g transform="translate(176 66)">
+      <rect width="100" height="65" fill="#e8eef7"/>
+      <rect x="5" y="8" width="24" height="49" fill="#b46b45"/>
+      <rect x="71" y="8" width="24" height="49" fill="#b46b45"/>
+      <rect x="20" y="14" width="60" height="37" fill="#a12828"/>
+    </g>
+    <g transform="translate(324 66)">
+      <rect width="100" height="65" fill="#e8eef7"/>
+      <rect x="5" y="8" width="24" height="49" fill="#b46b45"/>
+      <rect x="71" y="8" width="24" height="49" fill="#b46b45"/>
+      <rect x="20" y="14" width="60" height="37" fill="#a12828"/>
+      <rect x="26" y="20" width="48" height="25" fill="#f2efe8"/>
+    </g>
+    <g transform="translate(472 66)">
+      <rect width="100" height="65" fill="#e8eef7"/>
+      <rect x="5" y="8" width="24" height="49" fill="#b46b45"/>
+      <rect x="71" y="8" width="24" height="49" fill="#b46b45"/>
+      <rect x="20" y="14" width="60" height="37" fill="#a12828"/>
+      <path d="M48 14 V30 H64 V51" fill="none" stroke="#f7c948" stroke-width="5"/>
+    </g>
+    <g transform="translate(620 66)">
+      <rect width="100" height="65" fill="#e8eef7"/>
+      <rect x="5" y="8" width="24" height="49" fill="#b46b45"/>
+      <rect x="71" y="8" width="24" height="49" fill="#b46b45"/>
+      <rect x="18" y="12" width="64" height="41" fill="#d9d5cf"/>
+    </g>
+    <g transform="translate(42 210)">
+      <rect width="100" height="65" rx="4" fill="#dadada"/>
+      <rect x="3" y="8" width="20" height="49" fill="#9da4ad"/>
+      <rect x="77" y="8" width="20" height="49" fill="#9da4ad"/>
+    </g>
+    <g transform="translate(226 210)">
+      <rect width="100" height="65" rx="4" fill="#dadada"/>
+      <rect x="3" y="8" width="20" height="49" fill="#9da4ad"/>
+      <rect x="77" y="8" width="20" height="49" fill="#9da4ad"/>
+      <text x="50" y="40" font-size="16" text-anchor="middle" fill="#8a6d1a" stroke="none">101</text>
+    </g>
+    <g transform="translate(410 210)">
+      <rect width="100" height="65" fill="#e8eef7"/>
+      <g stroke="#9da4ad" stroke-width="1">
+        <line x1="0" y1="13" x2="100" y2="13"/><line x1="0" y1="26" x2="100" y2="26"/>
+        <line x1="0" y1="39" x2="100" y2="39"/><line x1="0" y1="52" x2="100" y2="52"/>
+        <line x1="20" y1="0" x2="20" y2="65"/><line x1="40" y1="0" x2="40" y2="65"/>
+        <line x1="60" y1="0" x2="60" y2="65"/><line x1="80" y1="0" x2="80" y2="65"/>
+      </g>
+      <path d="M-8 32 H108" stroke="#f7c948" stroke-width="5"/>
+    </g>
+    <g transform="translate(594 210)">
+      <g fill="#dadada">
+        <rect x="0" y="5" width="28" height="20"/><rect x="36" y="5" width="28" height="20"/><rect x="72" y="5" width="28" height="20"/>
+        <rect x="0" y="38" width="28" height="20"/><rect x="36" y="38" width="28" height="20"/><rect x="72" y="38" width="28" height="20"/>
+      </g>
+      <path d="M31 0 V65 M67 0 V65" stroke="#f7c948" stroke-width="4"/>
+    </g>
+  </g>
+
+  <g stroke="#1c3f75" stroke-width="1.6" marker-end="url(#flecha-smd)">
+    <line x1="134" y1="100" x2="166" y2="100"/><line x1="282" y1="100" x2="314" y2="100"/>
+    <line x1="430" y1="100" x2="462" y2="100"/><line x1="578" y1="100" x2="610" y2="100"/>
+    <line x1="670" y1="138" x2="670" y2="174"/><line x1="584" y1="242" x2="520" y2="242"/>
+    <line x1="400" y1="242" x2="336" y2="242"/><line x1="216" y1="242" x2="152" y2="242"/>
+  </g>
+  <text x="380" y="310" text-anchor="middle" font-size="10" fill="#3d3d3d">El panel se corta recién al final: primero en tiras y después en resistores individuales.</text>
+</svg>
+<figcaption>La figura ahora reproduce la secuencia de la diapositiva: no es un corte genérico del chip, sino el proceso real de fabricación sobre la oblea de alúmina.</figcaption>
+</figure>
+
+<h2>3 · Por dentro: alambre y composición</h2>
+
+<p><strong>Alambre bobinado:</strong> se enrolla alambre de aleación níquel‑cromo sobre un tubo cerámico,
+plástico o de fibra de vidrio, y se protege con esmalte vítreo o cemento. Es literalmente una bobina con
+funda protectora <sup class="cita"><a href="#f1">[U3·6]</a></sup>.</p>
+
+<p><strong>Composición (carbón o cerámica/cermet):</strong> acá no hay "capa" ni "bobina". Un
+<strong>aglutinado sólido</strong> (polvo de carbón o polvo metálico mezclado con cerámica y resina)
+incorpora los terminales en su masa y después recibe una cubierta aislante exterior. El cuerpo
+<strong>completo</strong> es el elemento resistivo, no una película superficial <sup class="cita"><a href="#f1">[U3·7, 9, 12]</a></sup>.</p>
+
+<figure>
+<svg viewBox="0 0 720 250" role="img" aria-label="Comparación constructiva entre resistor bobinado y resistor de composición">
+  <line x1="360" y1="22" x2="360" y2="225" stroke="#d8d3c7" stroke-dasharray="4 4"/>
+  <text x="180" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#1c3f75">ALAMBRE BOBINADO</text>
+  <line x1="25" y1="115" x2="90" y2="115" stroke="#6b6b6b" stroke-width="7"/>
+  <line x1="270" y1="115" x2="335" y2="115" stroke="#6b6b6b" stroke-width="7"/>
+  <rect x="82" y="72" width="196" height="86" rx="40" fill="#eee7d7" stroke="#8a6d1a" stroke-width="2"/>
+  <g stroke="#a12828" stroke-width="5">
+    <line x1="112" y1="74" x2="91" y2="156"/><line x1="138" y1="74" x2="117" y2="156"/>
+    <line x1="164" y1="74" x2="143" y2="156"/><line x1="190" y1="74" x2="169" y2="156"/>
+    <line x1="216" y1="74" x2="195" y2="156"/><line x1="242" y1="74" x2="221" y2="156"/>
+    <line x1="268" y1="74" x2="247" y2="156"/>
+  </g>
+  <text x="180" y="188" text-anchor="middle" font-size="10.5" fill="#3d3d3d">alambre NiCr sobre tubo aislante</text>
+  <text x="180" y="203" text-anchor="middle" font-size="10.5" fill="#3d3d3d">+ esmalte vítreo o cemento</text>
+
+  <text x="540" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#1c3f75">COMPOSICIÓN</text>
+  <line x1="385" y1="115" x2="450" y2="115" stroke="#6b6b6b" stroke-width="7"/>
+  <line x1="630" y1="115" x2="695" y2="115" stroke="#6b6b6b" stroke-width="7"/>
+  <rect x="442" y="72" width="196" height="86" rx="40" fill="#59544d" stroke="#1a1a1a" stroke-width="2"/>
+  <g fill="#a9a39a">
+    <circle cx="470" cy="96" r="5"/><circle cx="500" cy="129" r="7"/><circle cx="535" cy="93" r="6"/>
+    <circle cx="570" cy="132" r="5"/><circle cx="606" cy="101" r="7"/><circle cx="548" cy="145" r="4"/>
+    <circle cx="610" cy="143" r="4"/><circle cx="468" cy="142" r="4"/>
+  </g>
+  <text x="540" y="188" text-anchor="middle" font-size="10.5" fill="#3d3d3d">aglutinado resistivo sólido</text>
+  <text x="540" y="203" text-anchor="middle" font-size="10.5" fill="#3d3d3d">los terminales quedan incorporados en la masa</text>
+</svg>
+<figcaption>La diferencia constructiva de la fuente queda visible: un hilo enrollado sobre soporte frente a un cuerpo macizo que es resistivo en todo su volumen.</figcaption>
+</figure>
+
+<div class="clave">
+  <span class="rotulo">La diferencia que hay que poder decir en el oral</span>
+  Película = capa fina sobre un soporte. Alambre = hilo conductor bobinado. Composición = bloque sólido
+  que <em>es</em> el resistor de punta a punta. Tres criterios de construcción distintos para el mismo
+  objetivo: dar una R.
+</div>
+
+<h2>4 · Código de dimensiones SMD: el criterio</h2>
+
+<p>Hay dos estándares para nombrar el tamaño del cuerpo SMD, y el mismo número de código
+<strong>no</strong> significa lo mismo en uno que en otro <sup class="cita"><a href="#f1">[U3·47–48]</a></sup>:</p>
+
+<ul>
+  <li><strong>IEC (métrico):</strong> el código de 4 dígitos se lee de a pares — los dos primeros son el
+  <em>largo</em> y los dos últimos el <em>ancho</em>, y cada par expresa el valor en <strong>décimas de
+  milímetro</strong> (dígitos ÷ 10 = mm).</li>
+  <li><strong>EIA (imperial):</strong> mismo esquema de dos pares (largo, ancho), pero el resultado se lee
+  en <strong>centésimas de pulgada</strong> (dígitos ÷ 100 = pulgadas). Los valores reales de catálogo
+  suelen redondear un poco respecto del cálculo exacto, pero el criterio de armado es ese.</li>
+</ul>
+
+<div class="clave">
+  <span class="rotulo">Ejemplo del criterio (no memorizar la tabla completa)</span>
+  Código IEC <strong>1608</strong>: "16" → 1,6&nbsp;mm de largo; "08" → 0,8&nbsp;mm de ancho.
+  Su equivalente EIA es <strong>0603</strong>: "06" → 0,06&nbsp;in de largo; "03" → 0,03&nbsp;in de ancho.
+  Fijate que es <em>el mismo chip físico</em> nombrado con dos criterios numéricos distintos.
+</div>
+
+<h2>5 · Guía básica de selección — <em>esto se memoriza</em></h2>
+
+<p>La fuente arranca con una advertencia honesta: <em>"los límites no son precisos y muchas veces se
+superponen entre sí"</em> <sup class="cita"><a href="#f1">[U3·53]</a></sup>. No es una tabla de verdades
+cerradas: es un <strong>árbol de decisión</strong>. Y todo el árbol gira alrededor de un solo concepto que
+conviene entender antes de memorizar nada.</p>
+
+<div class="clave">
+  <span class="rotulo">El concepto que ordena toda la diapositiva: "requerimientos técnicos"</span>
+  <p>No es sinónimo de "precisión". Es el <strong>paquete completo de exigencias de calidad</strong> que la
+  aplicación le pone al resistor: tolerancia, <strong>TCR</strong> (cuánto deriva con la temperatura),
+  estabilidad/envejecimiento, ruido bajo y comportamiento <strong>no inductivo</strong> / en frecuencia.</p>
+  <p><strong>Sin requerimientos técnicos</strong> = uso commodity, no crítico (un <em>pull-up</em>, un equipo
+  económico donde el valor exacto y la deriva dan igual). <strong>Con requerimientos técnicos</strong> = la
+  app exige controlar ese paquete.</p>
+  <p>Prueba de que <em>no</em> es "precisión": la propia diapo lista <strong>"Para resistores de precisión"</strong>
+  como categoría aparte, y <em>dentro</em> de ella vuelve a subdividir en sin/con requerimientos técnicos. Si
+  fueran lo mismo diría "precisión con precisión" — círculo vicioso. La precisión (tolerancia) es <em>uno</em>
+  de los parámetros del paquete, no el paquete entero.</p>
+</div>
+
+<p>Con eso en la cabeza, la guía se memoriza sola porque cada elección tiene un <em>porqué</em>. Memorizá la
+columna del medio; la de la derecha es para que no se te borre.</p>
+
+<div class="memorizar">
+  <span class="rotulo">Guía de selección (diapositiva 53) — situación → elección → porqué</span>
+  <table>
+    <thead><tr><th>Situación</th><th>Elección</th><th>Por qué (justificación)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>1.ª opción general</strong><br>equipo económico, <em>sin</em> req. técnicos</td>
+        <td>Película gruesa (SMD)</td>
+        <td>La más barata y de fabricación masiva. "Suficientemente buena" para lo no crítico (pull-up, electrónica de consumo). Es tu default: si nada te obliga a otra cosa, esta.</td>
+      </tr>
+      <tr>
+        <td><strong>2.ª opción</strong><br>equipo delicado, o punto exigente de uno económico (<em>con</em> req. técnicos)</td>
+        <td>Película delgada (si es SMD)<br>Película metálica (si es de orificio)</td>
+        <td>Delgada/metálica dan mejor tolerancia, TCR y estabilidad que la gruesa, sin irse de precio. Es el "un escalón más de calidad" sin salir de uso general.</td>
+      </tr>
+      <tr>
+        <td><strong>Corrientes elevadas</strong><br>+ sin req. técnicos<br>+ con req. técnicos</td>
+        <td>→ Alambre<br>→ Hoja metálica (foil)</td>
+        <td>Los dos disipan potencia. El alambre es barato y robusto para potencia, pero <strong>inductivo</strong> y con más deriva. El foil suma TCR bajísimo (±0,2 ppm/°C), no inductivo y estable: por eso entra sólo cuando la app además exige el paquete técnico.</td>
+      </tr>
+      <tr>
+        <td><strong>Resistores de precisión</strong><br>+ sin req. técnicos<br>+ con req. técnicos</td>
+        <td>→ Alambre<br>→ Hoja metálica (foil)</td>
+        <td>Misma dupla que en corriente alta, y <em>por la misma razón</em>: el alambre logra tolerancia ajustada pero es inductivo (malo en frecuencia); el foil es preciso <em>y</em> no inductivo <em>y</em> el mejor en TCR/estabilidad. La precisión sola no decide — decide el resto del paquete.</td>
+      </tr>
+      <tr>
+        <td><strong>Sensado de corriente</strong></td>
+        <td>Elemento metálico o hoja metálica</td>
+        <td>Necesitás R muy baja (mΩ) y muy estable para medir corriente por la caída de tensión. Metal macizo o foil: baja R, bajo TCR, aguantan la potencia. (Coincide con lo visto: elemento metálico es "sensado de corriente" en la pág. 51.)</td>
+      </tr>
+      <tr>
+        <td><strong>Picos de tensión / sobrecargas</strong></td>
+        <td>1.º Óxido metálico o composición de cerámica<br>2.º Película de carbón<br>3.º Composición de carbón</td>
+        <td>Acá manda soportar la <strong>energía del pulso</strong> sin degradarse, no la precisión. <strong>Ojo: no es película vs. másico</strong> — el óxido metálico es <em>película</em> y va 1.º. Lo que decide es la robustez del <strong>material</strong>: techo de temperatura, potencia y estabilidad tras el golpe. El orden sigue casi exacto la temperatura máxima (pág. 50–51): óxido metálico +275 °C y cermet +220 °C aguantan más; la <strong>película de carbón (+155 °C, 3 W)</strong> tiene más margen que la <strong>composición de carbón (+125 °C, 1 W)</strong>, que además deriva mucho tras el pulso → último recurso.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="clave">
+  <span class="rotulo">Regla mnemotécnica para el oral</span>
+  Foil (hoja metálica) es el "todoterreno caro": aparece cada vez que la respuesta es <em>"…con requerimientos
+  técnicos"</em> — corriente alta, precisión y sensado. Si en el oral dudás y la situación pide calidad, foil
+  casi nunca es respuesta incorrecta. El alambre es su versión barata cuando la calidad no importa.
+</div>
+
+<div class="errata">
+  <span class="rotulo">Ojo, errata de la cátedra:</span> en la lámina de deriva térmica de hoja metálica
+  (U3·17) se rotula el mismo dato como "±2&nbsp;ppm/°C", "±2&nbsp;µΩ/°C" y "±0,000002&nbsp;Ω/°C" a la vez.
+  Para un resistor de 1&nbsp;kΩ, 2&nbsp;ppm equivalen a 2&nbsp;mΩ por °C, no a µΩ. Es un error de unidad
+  de la fuente: quedate con el dato en ppm/°C.
+</div>
+
+<h2>Autoevaluación</h2>
+<div class="quiz">
+  <h3>Recuperá de memoria (sin volver a leer)</h3>
+
+  <div class="q" data-correcta="1">
+    <p>1. ¿Cuál de estas es una de las cinco técnicas de fabricación que cubren el 99&nbsp;% de los resistores?</p>
+    <button class="opt">Fusión directa de óxidos sobre plástico reciclado</button>
+    <button class="opt">Elemento metálico macizo, sin bobinar</button>
+    <button class="opt">Impresión 3D de polímero conductor puro</button>
+    <div class="fb" data-for="ok">Correcto. Las cinco son: alambre bobinado, elemento metálico, hoja metálica, composición y película.</div>
+    <div class="fb" data-for="mal">Es elemento metálico. Las cinco familias son: alambre bobinado, elemento metálico, hoja metálica, composición y película.</div>
+  </div>
+
+  <div class="q" data-correcta="1">
+    <p>2. En un resistor de composición de carbón, ¿qué parte del cuerpo actúa como elemento resistivo?</p>
+    <button class="opt">Sólo una fina capa depositada en la superficie externa</button>
+    <button class="opt">El bloque aglutinado completo, de punta a punta</button>
+    <button class="opt">Únicamente el alambre bobinado en su interior</button>
+    <div class="fb" data-for="ok">Exacto. A diferencia de película, en composición todo el cuerpo sólido es el elemento resistivo.</div>
+    <div class="fb" data-for="mal">Es el bloque aglutinado completo. Eso es justo lo que distingue composición de película (que sí es una capa superficial).</div>
+  </div>
+
+  <div class="q" data-correcta="0">
+    <p>3. En el código IEC de 4 dígitos de un chip SMD, ¿cómo se arma el valor?</p>
+    <button class="opt">Dos pares de dígitos: largo y ancho, cada uno en décimas de milímetro</button>
+    <button class="opt">Cuatro dígitos que indican directamente la resistencia en ohms</button>
+    <button class="opt">Un solo número que da el volumen total del cuerpo en mm³</button>
+    <div class="fb" data-for="ok">Bien. Primer par = largo ÷10 en mm, segundo par = ancho ÷10 en mm. En EIA es igual pero ÷100 en pulgadas.</div>
+    <div class="fb" data-for="mal">Son dos pares de dígitos (largo, ancho) en décimas de milímetro. El código de resistencia (ohms) es un código aparte, no éste.</div>
+  </div>
+
+  <div class="q" data-correcta="2">
+    <p>4. En la guía de selección, ¿qué abarca "requerimientos técnicos"?</p>
+    <button class="opt">Únicamente la precisión, es decir la tolerancia del valor</button>
+    <button class="opt">Sólo el encapsulado físico y el tamaño del cuerpo</button>
+    <button class="opt">Tolerancia, TCR, estabilidad, ruido y no inductivo juntos</button>
+    <div class="fb" data-for="ok">Exacto. Es el paquete de calidad completo. Por eso "precisión" figura como categoría aparte: es sólo uno de esos parámetros.</div>
+    <div class="fb" data-for="mal">Es el paquete completo: tolerancia, TCR, estabilidad, ruido, no inductivo. La precisión es sólo uno; por eso la diapo la lista aparte.</div>
+  </div>
+</div>
+
+<div class="fuente">
+  <span class="rotulo">Fuente primaria recomendada</span>
+  Presentación de cátedra <em>Resistores</em> (Prof. Ing. J. M. Dominici, J.T.P. Ing. F. J. Zapata),
+  Unidad 3, 2026. Para familias y taxonomía, páginas 2–3; para construcción interna, 6–9, 12, 24–28;
+  para el código de dimensiones SMD, páginas 47–48; para la guía de selección, página 53.
+</div>
+
+<p class="profe">
+  <strong>¿Algo no cierra?</strong> Preguntámelo — soy tu profe en esta materia. Puedo mostrarte más
+  ejemplos de conversión de código IEC/EIA, repasar de nuevo la diferencia entre película y composición,
+  o simular cómo te lo preguntarían en el oral. Solo pedímelo.
+</p>
+
+<nav class="nav">
+  <a class="izq" href="0002-circuitos-equivalentes.html">← Anterior: Circuitos equivalentes</a>
+  <a href="../reference/indice.html" style="text-align:center;">Índice del curso</a>
+  <a class="der" href="0004-capacitores-ceramicos.html">Siguiente: Capacitores cerámicos →</a>
+</nav>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

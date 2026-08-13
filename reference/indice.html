@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Índice — Tecnología Electrónica · Repaso para el final</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .lista { list-style: none; padding: 0; }
+  .lista li { display: flex; align-items: baseline; gap: 0.7rem; padding: 0.55rem 0; border-bottom: 1px solid var(--linea); }
+  .lista .num { font-family: -apple-system, system-ui, sans-serif; font-size: 0.75rem; color: var(--acento); font-weight: 700; min-width: 2.2rem; }
+  .lista .tit { flex: 1; }
+  .lista .sec { font-size: 0.78rem; color: var(--tinta-soft); }
+  .grupo { margin-top: 1.8rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--acento); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <p class="unidad">Guía de estudio · UNDEF – FIE · 2026</p>
+  <h1>Tecnología Electrónica — Repaso para el final</h1>
+</header>
+
+<p class="mision">Curso de repaso pensado para <strong>perfil informático</strong>: cubre únicamente las
+preguntas <strong>negras</strong> de la guía de autoevaluación 2026 (las rojas son la versión exigente
+para electrónicos y quedan fuera). El foco está en <strong>conceptos y comparaciones</strong>, no en
+valores exactos. Lo único que se memoriza son las fórmulas de confiabilidad y la guía de selección de resistor.</p>
+
+<div class="clave">
+  <span class="rotulo">Cómo usar estas lecciones</span>
+  Son cortas a propósito: una victoria por lección. Leé, hacé la autoevaluación (recuperación activa) y,
+  si algo no cierra, <strong>preguntámelo</strong> — soy tu profe en esta materia. Volvé a la autoevaluación
+  unos días después: repasar espaciado es lo que hace que quede.
+</div>
+
+<p class="grupo">Fundamentos</p>
+<ul class="lista">
+  <li><span class="num">01</span><span class="tit"><a href="../lessons/0001-confiabilidad.html">Confiabilidad: la bañera y el cálculo de sistemas</a></span><span class="sec">Sec. 1</span></li>
+  <li><span class="num">02</span><span class="tit"><a href="../lessons/0002-circuitos-equivalentes.html">Circuitos equivalentes: R, L, C · ESR · |Z| vs f</a></span><span class="sec">Sec. 2</span></li>
+</ul>
+
+<p class="grupo">Resistencias</p>
+<ul class="lista">
+  <li><span class="num">03</span><span class="tit"><a href="../lessons/0003-resistencias.html">Resistencias: familias, construcción y selección</a></span><span class="sec">Sec. 3</span></li>
+</ul>
+
+<p class="grupo">Capacitores</p>
+<ul class="lista">
+  <li><span class="num">04</span><span class="tit"><a href="../lessons/0004-capacitores-ceramicos.html">Capacitores cerámicos: disco, MLCC y clases</a></span><span class="sec">Sec. 4</span></li>
+  <li><span class="num">05</span><span class="tit"><a href="../lessons/0005-capacitores-pelicula-plastica.html">Capacitores de película plástica: film/foil y PP vs PET</a></span><span class="sec">Sec. 5</span></li>
+  <li><span class="num">06</span><span class="tit"><a href="../lessons/0006-capacitores-electroliticos.html">Capacitores electrolíticos: aluminio, tantalio, niobio</a></span><span class="sec">Sec. 6</span></li>
+  <li><span class="num">07</span><span class="tit"><a href="../lessons/0007-capacitores-electroquimicos.html">Capacitores electroquímicos y supercapacitores</a></span><span class="sec">Sec. 7</span></li>
+</ul>
+
+<p class="grupo">Bobinas y magnetismo</p>
+<ul class="lista">
+  <li><span class="num">08</span><span class="tit"><a href="../lessons/0008-bobinas-magnetismo.html">Curva B-H e histéresis</a></span><span class="sec">Sec. 8</span></li>
+  <li><span class="num">09</span><span class="tit"><a href="../lessons/0009-bobinas-materiales.html">Materiales magnéticos, pérdidas y transformador</a></span><span class="sec">Sec. 8</span></li>
+</ul>
+
+<p class="grupo">Protección, ruido y diseño</p>
+<ul class="lista">
+  <li><span class="num">10</span><span class="tit"><a href="../lessons/0010-proteccion-transitorios.html">Protección de transitorios: MOV, gaseoso, TVS, PPTC</a></span><span class="sec">Sec. 9</span></li>
+  <li><span class="num">11</span><span class="tit"><a href="../lessons/0011-snubbers.html">Snubbers: tres tipos y su principio</a></span><span class="sec">Sec. 10</span></li>
+  <li><span class="num">12</span><span class="tit"><a href="../lessons/0012-ruido-emc.html">Ruido y EMC: modo común/diferencial, filtros, tierra</a></span><span class="sec">Sec. 11</span></li>
+  <li><span class="num">13</span><span class="tit"><a href="../lessons/0013-diseno-manufactura.html">Diseño para manufactura (DFM)</a></span><span class="sec">Sec. 12</span></li>
+</ul>
+
+<p class="grupo">Cierre</p>
+<ul class="lista">
+  <li><span class="num">14</span><span class="tit"><a href="../lessons/0014-sintesis-seleccion.html">Síntesis: cómo elegir el componente correcto</a></span><span class="sec">Sec. 13</span></li>
+</ul>
+
+<p class="grupo">Defensa práctica</p>
+<ul class="lista">
+  <li><span class="num">PCB</span><span class="tit"><a href="../lessons/0015-defensa-pcb-estacion.html">Cómo defender la PCB de la estación meteorológica</a></span><span class="sec">Anexo</span></li>
+  <li><span class="num">1 pág.</span><span class="tit"><a href="defensa-pcb-estacion.html">Machete de repaso: recorrido, números y repreguntas</a></span><span class="sec">Referencia</span></li>
+</ul>
+
+<div class="fuente">
+  <span class="rotulo">Material de apoyo</span>
+  Glosario de términos: <a href="glosario.html">glosario.html</a>.
+  Fuente de todo el temario: transcripciones en <code>Presentaciones/*.notes.md</code> y la
+  <code>Guía de Preguntas de Autoevaluación 2026</code>.
+</div>
+
+<p class="profe">
+  <strong>¿Por dónde empiezo?</strong> Si venís de cero, seguí el orden. Si querés atacar lo que más pesa,
+  arrancá por Confiabilidad (01, con fórmulas) y la Síntesis (14, la que integra todo). Cualquier duda,
+  escribime y la vemos.
+</p>
+
+</body>
+</html>

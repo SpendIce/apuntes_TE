@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14 · Síntesis — Tecnología Electrónica</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <p class="unidad">Síntesis · Lección 14 de 14</p>
+  <h1>Cómo elegir el capacitor correcto: las preguntas que integran todo</h1>
+</header>
+
+<p class="mision">Esta lección no trae teoría nueva. Es la <strong>chuleta mental</strong> para el oral:
+toma todo lo que ya viste de cerámicos, película y electrolíticos, y lo convierte en reglas de
+decisión del tipo "si necesitás X → usá Y porque Z". El profesor no pregunta fórmulas acá — pregunta
+si sabés <em>elegir</em>. Si podés contestar estas ocho sin dudar, cerraste la materia.</p>
+
+<div class="preguntas">
+  <span class="rotulo">Preguntas del final que cubre esta lección (sección 13, preguntas generales)</span>
+  <ol>
+    <li>Independientemente del tipo de capacitor, ¿cuál se comporta mejor en frecuencia: uno de bajo valor de capacitancia o uno de alto valor?</li>
+    <li>Independientemente del tipo, ¿cuál se comporta mejor en frecuencia: cuerpo SMD o de orificio?</li>
+    <li>¿Cuál es el tipo de capacitor que permite mayores capacidades (excluyendo los electroquímicos)?</li>
+    <li>Para una aplicación donde importa el desempeño en alta frecuencia, ¿qué tipo de capacitor usarías y en qué cuerpo?</li>
+    <li>Para eliminar sobrepicos de tensión o de corriente (ejemplo: snubbers), ¿qué tipo de capacitor usarías?</li>
+    <li>Para un filtro EMI a la entrada de 220V de un equipo, ¿qué tipo de capacitor usarías?</li>
+    <li>¿Por qué es frecuente usar varios capacitores electrolíticos del mismo valor en paralelo en el filtro de ripple a la salida de una fuente?</li>
+    <li>¿Qué es la absorción dieléctrica?</li>
+  </ol>
+</div>
+
+<h2>1 · La regla madre de la frecuencia: valor bajo y cuerpo SMD ganan siempre</h2>
+
+<p>Las preguntas 1 y 2 son, en realidad, la misma idea aplicada dos veces. Todo capacitor real es
+un circuito <strong>C + ESR + ESL</strong> en serie <sup class="cita"><a href="#f1">[U2·3]</a></sup>. A alta frecuencia,
+quien manda no es la capacidad nominal sino esa ESL: por eso el capacitor real se comporta como una
+"V" en el gráfico de |Z| vs frecuencia — capacitivo, mínimo resonante, inductivo <sup class="cita"><a href="#f1">[U2·4]</a></sup>.</p>
+
+<figure>
+<svg viewBox="0 0 720 330" role="img" aria-labelledby="titulo-z-sintesis descripcion-z-sintesis">
+  <title id="titulo-z-sintesis">Impedancia de un capacitor real en función de la frecuencia</title>
+  <desc id="descripcion-z-sintesis">Curva logarítmica en forma de valle: reactancia capacitiva decreciente, mínimo en la autorresonancia y crecimiento inductivo por ESL.</desc>
+  <defs>
+    <marker id="flecha-z14" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <line x1="80" y1="270" x2="680" y2="270" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#flecha-z14)"/>
+  <line x1="80" y1="270" x2="80" y2="40" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#flecha-z14)"/>
+  <text x="690" y="275" font-size="11">f [Hz]</text><text x="54" y="35" font-size="11">|Z| [Ω]</text>
+  <g stroke="#d8d3c7" stroke-width="1">
+    <line x1="80" y1="70" x2="660" y2="70"/><line x1="80" y1="130" x2="660" y2="130"/>
+    <line x1="80" y1="190" x2="660" y2="190"/><line x1="80" y1="250" x2="660" y2="250"/>
+    <line x1="160" y1="40" x2="160" y2="270"/><line x1="260" y1="40" x2="260" y2="270"/>
+    <line x1="360" y1="40" x2="360" y2="270"/><line x1="460" y1="40" x2="460" y2="270"/>
+    <line x1="560" y1="40" x2="560" y2="270"/><line x1="660" y1="40" x2="660" y2="270"/>
+  </g>
+  <g font-size="9.5" fill="#3d3d3d" text-anchor="end">
+    <text x="72" y="74">10²</text><text x="72" y="134">10¹</text><text x="72" y="194">10⁰</text><text x="72" y="254">10⁻¹</text>
+  </g>
+  <g font-size="9.5" fill="#3d3d3d" text-anchor="middle">
+    <text x="160" y="290">10¹</text><text x="260" y="290">10²</text><text x="360" y="290">10³</text>
+    <text x="460" y="290">10⁴</text><text x="560" y="290">10⁵</text><text x="660" y="290">10⁶</text>
+  </g>
+  <path d="M105 55 C180 105 250 165 330 220 C380 252 420 258 460 255 C510 249 575 175 650 80"
+        fill="none" stroke="#1a1a1a" stroke-width="3"/>
+  <path d="M105 55 C180 105 250 165 390 245" fill="none" stroke="#1c3f75" stroke-width="1.7" stroke-dasharray="6 4"/>
+  <path d="M430 250 C500 230 575 160 650 80" fill="none" stroke="#a12828" stroke-width="1.7" stroke-dasharray="6 4"/>
+  <line x1="450" y1="255" x2="450" y2="270" stroke="#8a6d1a" stroke-width="2"/>
+  <text x="278" y="150" font-size="11" fill="#1c3f75">|X<tspan baseline-shift="sub" font-size="8">C</tspan>| domina</text>
+  <text x="558" y="148" font-size="11" fill="#a12828">X<tspan baseline-shift="sub" font-size="8">L</tspan> domina</text>
+  <text x="450" y="312" font-size="10.5" fill="#8a6d1a" text-anchor="middle">SRF: X<tspan baseline-shift="sub" font-size="8">C</tspan> = X<tspan baseline-shift="sub" font-size="8">L</tspan></text>
+  <text x="450" y="237" font-size="10" fill="#3d3d3d" text-anchor="middle">mínimo ≈ ESR</text>
+</svg>
+<figcaption>La síntesis reutiliza la forma y las escalas de U2: caída capacitiva, mínimo de autorresonancia y subida inductiva por ESL.</figcaption>
+</figure>
+
+<p><strong>Pregunta 1 — valor bajo vs valor alto:</strong> a igual tecnología y cuerpo, un capacitor
+de <strong>menor capacitancia</strong> se comporta mejor en frecuencia. La frecuencia de
+autorresonancia (SRF) va como 1/√(L·C): con menos C, la resonancia se corre más arriba, y el rango
+donde el capacitor se comporta como capacitor puro es más ancho. Se ve en los resistores SMD de
+distinto valor de la Unidad 2: a mayor valor nominal, antes cae el |Z|/R<sub>dc</sub> con la
+frecuencia — la misma lógica aplica a capacitores <sup class="cita"><a href="#f1">[U2·25]</a></sup>.</p>
+
+<p><strong>Pregunta 2 — SMD vs orificio:</strong> a igual valor y tecnología, el <strong>cuerpo
+SMD</strong> gana. La razón es geométrica: un capacitor de orificio (leaded) tiene dos alambres largos
+que aportan inductancia serie extra; el SMD no tiene leads, solo casquetes pegados al cuerpo, así que
+su ESL de partida es mucho menor. Por eso el X2Y —diseñado específicamente para HF— es SMD y su gran
+logro es bajar la ESL de ~880 pH a ~110 pH corriendo la SRF de 17 MHz a 34 MHz
+<sup class="cita"><a href="#f1">[U4·Cer·43]</a></sup>.</p>
+
+<div class="clave">
+  <span class="rotulo">Regla que sirve para cualquier pasivo, no solo capacitores</span>
+  Menor valor + menor cuerpo (SMD) = menos parásitos = mejor comportamiento en frecuencia. Es la misma
+  conclusión que sacaste con resistores en la Unidad 2 <sup class="cita"><a href="#f1">[U2·25–27]</a></sup>: la
+  geometría, no la tecnología, es lo primero que decide el rango útil de frecuencia.
+</div>
+
+<h2>2 · ¿Quién gana en capacidad máxima? (excluyendo electroquímicos)</h2>
+
+<p>Los supercapacitores (electroquímicos) quedan afuera de esta comparación a propósito: llegan a
+kF/MF, pero a costa de trabajar a muy pocos volts y por un mecanismo distinto (doble capa + redox), no
+puramente electrostático <sup class="cita"><a href="#f1">[U4·Elec·9]</a></sup>. Entre los capacitores "normales", la
+tabla de rangos de catálogo lo deja claro:</p>
+
+<table>
+  <thead><tr><th>Tipo</th><th>Capacidad máxima típica</th><th>Voltaje máx.</th></tr></thead>
+  <tbody>
+    <tr><td>Cerámico Clase 1 (NP0)</td><td>hasta ~2 µF</td><td>hasta ~50.000 V</td></tr>
+    <tr><td>Cerámico Clase 2 (X7R/Y5V)</td><td>hasta ~470 µF</td><td>hasta ~30.000 V</td></tr>
+    <tr><td>Película plástica (PP/PET)</td><td>hasta ~10–22 µF</td><td>hasta ~2.000 V (más en potencia)</td></tr>
+    <tr><td>Tantalio (MnO₂ / polímero)</td><td>hasta ~18.000 µF</td><td>hasta ~630 V</td></tr>
+    <tr><td><strong>Aluminio electrolítico</strong></td><td><strong>hasta ~2.700.000 µF (2,7 F)</strong></td><td>hasta ~630 V</td></tr>
+  </tbody>
+</table>
+
+<p>El <strong>aluminio electrolítico</strong> (electrolito no sólido, tipo bórax/glicol) gana por lejos
+<sup class="cita"><a href="#f1">[U4·Elec·48]</a></sup>. Tiene sentido con lo que ya sabés de su construcción: la lámina de
+aluminio se ataca electroquímicamente para volverla porosa y multiplicar el área efectiva A, y el óxido
+dieléctrico es finísimo (d chico) — y C = ε·A/d se dispara con área grande y espesor mínimo
+<sup class="cita"><a href="#f1">[U4·Elec·11]</a></sup>.</p>
+
+<h2>3 · Tabla de decisión: "si necesitás X → usá Y porque Z"</h2>
+
+<p>Acá se junta todo lo que viste en las tres lecciones de capacitores. Memorizá la tabla, no el porqué
+de memoria — el porqué lo vas a poder reconstruir en el momento si entendés la construcción de cada
+familia.</p>
+
+<table>
+  <thead><tr><th>Necesitás…</th><th>Usá…</th><th>Porque…</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>Buen desempeño en alta frecuencia</strong> (desacople, osciladores, RF)</td>
+      <td>Cerámico <strong>Clase 1 (NP0/C0G)</strong>, <strong>cuerpo SMD</strong> (chip MLCC), bajo valor</td>
+      <td>NP0 es el dieléctrico más plano con la frecuencia de todos <sup class="cita"><a href="#f1">[U4·Cer·31]</a></sup>; el cuerpo SMD sin leads minimiza la ESL — misma regla de la sección 1</td>
+    </tr>
+    <tr>
+      <td><strong>Eliminar sobrepicos de tensión/corriente</strong> (snubbers)</td>
+      <td>Película de <strong>polipropileno (PP)</strong>, de lámina metálica o metalizada de ambas caras</td>
+      <td>Contacto lateral en todo el ancho del rollo → ESR y ESL bajísimas, como muchos capacitores en paralelo; soporta di/dt altísimos <sup class="cita"><a href="#f1">[U4·Film·17, 28, 48]</a></sup></td>
+    </tr>
+    <tr>
+      <td><strong>Filtro EMI a la entrada de 220V</strong></td>
+      <td>Película plástica <strong>clase X2</strong> (línea–neutro) y <strong>clase Y2</strong> (línea–tierra/gabinete), con certificación de seguridad</td>
+      <td>Diseñados por norma para fallar en <em>abierto</em> (nunca en corto), no inflamables, y soportar 20+ años en la red con transitorios <sup class="cita"><a href="#f1">[U4·Film·52–54]</a></sup></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="clave">
+  <span class="rotulo">Ojo con no confundir "X2Y" con "X2/Y2"</span>
+  El cerámico <strong>X2Y</strong> (feedthrough, visto en la lección de cerámicos) es un nombre
+  comercial de una topología de 4 terminales para desacople de ESL ultra baja. Los capacitores
+  <strong>X2</strong> y <strong>Y2</strong> de esta sección son categorías de <em>seguridad eléctrica</em>
+  para capacitores de película conectados directamente a la red de 220V — no tienen nada que ver entre
+  sí más que el nombre parecido. Si te confundís en el oral, aclaralo vos mismo: demuestra que entendiste
+  la diferencia.
+</div>
+
+<h2>4 · Por qué varios electrolíticos en paralelo en el filtro de ripple</h2>
+
+<p>En el filtro de salida de una fuente, la corriente de ripple atraviesa la ESR del capacitor y
+disipa una potencia (I<sub>ripple</sub>)² × ESR <sup class="cita"><a href="#f1">[U2·7]</a></sup>. Poner <strong>n</strong>
+electrolíticos iguales en paralelo en vez de uno solo hace tres cosas a la vez:</p>
+
+<div class="formula">ESR<sub>equivalente</sub> = ESR / n</div>
+
+<ol>
+  <li><strong>Baja la ESR del conjunto</strong> (resistencias en paralelo), lo que reduce la pérdida
+  de energía y la temperatura que alcanza el filtro <sup class="cita"><a href="#f1">[U2·7]</a></sup>.</li>
+  <li><strong>Reparte la corriente de ripple</strong> entre varios capacitores: cada uno disipa menos,
+  aunque la corriente total sea la misma — por eso los chips de tantalio multiánodo hacen exactamente
+  esto adentro de un solo encapsulado <sup class="cita"><a href="#f1">[U4·Elec·35]</a></sup>.</li>
+  <li><strong>Mejora la confiabilidad del conjunto</strong>, en el mismo sentido que viste en la
+  Lección 1: varios elementos en paralelo hacen que el sistema sobreviva aunque uno falle
+  <sup class="cita"><a href="#f1">[U1·31–32]</a></sup>.</li>
+</ol>
+
+<h2>5 · ¿Qué es la absorción dieléctrica?</h2>
+
+<p>Es el efecto por el cual un capacitor que fue descargado completamente a 0 V <strong>retoma
+carga espontáneamente</strong> al dejarlo en circuito abierto, por relajación del dieléctrico
+(también llamado <em>soakage</em>) <sup class="cita"><a href="#f1">[U4·Cer·33]</a></sup><sup class="cita"><a href="#f1">[U4·Film·46]</a></sup>.
+No es una falla: es una propiedad del material dieléctrico, y varía muchísimo según la tecnología:</p>
+
+<table>
+  <thead><tr><th>Tecnología</th><th>Absorción dieléctrica típica</th></tr></thead>
+  <tbody>
+    <tr><td>Película de PP / PPS</td><td>0,01 % – 0,1 % (la mejor)</td></tr>
+    <tr><td>Cerámico Clase 1 (NP0)</td><td>0,3 % – 0,6 %</td></tr>
+    <tr><td>Tantalio con electrolito sólido</td><td>2 % – 3 % (hasta 10 %)</td></tr>
+    <tr><td>Cerámico Clase 2 (X7R)</td><td>2 % – 2,5 %</td></tr>
+    <tr><td>Aluminio electrolítico (no sólido)</td><td>10 % – 15 % (la peor)</td></tr>
+  </tbody>
+</table>
+
+<div class="clave">
+  <span class="rotulo">Por qué importa en la práctica</span>
+  En circuitos integradores, sample-and-hold o de temporizado, esa tensión "fantasma" que reaparece
+  introduce error. Y en capacitores grandes —sobre todo supercapacitores de muchos faradios— ese
+  rebote de tensión puede generar corrientes altísimas si se cortocircuitan los bornes por accidente;
+  por eso se entregan de fábrica con un alambre en cortocircuito <sup class="cita"><a href="#f1">[U4·Cer·33]</a></sup>.
+</div>
+
+<h2>Autoevaluación</h2>
+<div class="quiz">
+  <h3>Recuperá de memoria (sin volver a leer)</h3>
+
+  <div class="q" data-correcta="1">
+    <p>1. Necesitás un capacitor para una aplicación de alta frecuencia. ¿Qué combinación tipo/cuerpo elegís?</p>
+    <button class="opt">Aluminio electrolítico híbrido, cuerpo de orificio</button>
+    <button class="opt">Cerámico Clase 1 (NP0), cuerpo SMD (chip MLCC)</button>
+    <button class="opt">Cerámico Clase 2 (Y5V), cuerpo de orificio</button>
+    <div class="fb" data-for="ok">Exacto. NP0 es el dieléctrico más estable en frecuencia, y el SMD elimina la inductancia de los leads.</div>
+    <div class="fb" data-for="mal">Es NP0 (Clase 1) en SMD: baja variación con la frecuencia + baja ESL por no tener leads.</div>
+  </div>
+
+  <div class="q" data-correcta="2">
+    <p>2. ¿Por qué se conectan varios electrolíticos iguales en paralelo en el filtro de ripple de una fuente?</p>
+    <button class="opt">Porque un solo electrolítico nunca alcanza el voltaje nominal necesario</button>
+    <button class="opt">Porque en paralelo la absorción dieléctrica del conjunto desaparece</button>
+    <button class="opt">Porque baja la ESR equivalente, reparte la corriente de ripple y suma confiabilidad</button>
+    <div class="fb" data-for="ok">Bien. ESR/n, menos disipación por unidad, y redundancia — igual lógica que la confiabilidad de sistemas en paralelo.</div>
+    <div class="fb" data-for="mal">Es para bajar la ESR del conjunto (ESR/n), repartir la corriente de ripple y ganar confiabilidad por redundancia.</div>
+  </div>
+
+  <div class="q" data-correcta="0">
+    <p>3. ¿Qué es la absorción dieléctrica?</p>
+    <button class="opt">Que un capacitor descargado a 0V recupera tensión solo, por relajación del dieléctrico</button>
+    <button class="opt">Que la capacidad nominal cae al aumentar la tensión aplicada (efecto del bias DC)</button>
+    <button class="opt">Que el dieléctrico absorbe humedad del ambiente y pierde aislación</button>
+    <div class="fb" data-for="ok">Correcto. Por eso los capacitores grandes se entregan cortocircuitados: ese "rebote" de tensión puede generar corrientes peligrosas.</div>
+    <div class="fb" data-for="mal">Es el rebote de tensión espontáneo tras una descarga total a 0V (soakage), por relajación dieléctrica.</div>
+  </div>
+</div>
+
+<div class="fuente">
+  <span class="rotulo">Fuente primaria recomendada</span>
+  Presentaciones de cátedra <em>Capacitores Cerámicos</em>, <em>Capacitores de Película Plástica</em> y
+  <em>Capacitores Electrolíticos</em> (Unidad 4), y <em>Componentes Pasivos: Circuito Equivalente</em>
+  (Unidad 2), Prof. Ing. Juan M. Dominici — J.T.P. Ing. Fernanda J. Zapata, Tecnología Electrónica
+  (098R). Para las tablas de rangos de catálogo, contrastá con las páginas 34 y 48 de los PDF de
+  cerámicos y electrolíticos; para X2/Y2, con las páginas 52–54 del PDF de película plástica.
+</div>
+
+<p class="profe">
+  <strong>¿Algo no cierra?</strong> Preguntámelo — soy tu profe en esta materia. Puedo tomarte de nuevo
+  cualquiera de estas ocho preguntas en formato oral, armar más ejemplos de "necesito X → uso Y", o
+  repasar juntos alguna de las lecciones anteriores si una de estas reglas no te cierra del todo.
+  Solo pedímelo.
+</p>
+
+<nav class="nav">
+  <a class="izq" href="0013-diseno-manufactura.html">← Anterior: Diseño para manufactura</a>
+  <a class="der" href="../reference/indice.html">Volver al índice →</a>
+</nav>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

@@ -21,6 +21,10 @@ Repositorio para compartir las presentaciones, apuntes y material de estudio tra
 
 Los PDFs son la fuente primaria; los apuntes Markdown y las lecciones son material de apoyo para estudiar.
 
+## Versión web
+
+Si GitHub Pages está habilitado para este repositorio, el material navegable se abre desde [`index.html`](index.html), que redirige al índice completo.
+
 ## Licencia y uso
 
 Material de estudio personal para compartir con fines educativos. Los PDFs y documentos de la cátedra mantienen sus derechos correspondientes.
